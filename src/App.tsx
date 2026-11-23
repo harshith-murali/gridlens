@@ -1,32 +1,385 @@
-import {useEffect,useState,useRef} from 'react';
-import {Zap,LayoutDashboard,Database,Layers3,Activity,BookOpen,ArrowRight,ArrowDownToLine,Play,Upload,Check,ChevronRight,FlaskConical,ShieldCheck,LoaderCircle,X,HelpCircle} from 'lucide-react';
-// @ts-ignore Shared JS engine is independently tested in Node.
-import {demo,run,parseCSV,csv} from '../lib/engine.mjs';
-const fmt=(n:number,d=2)=>Number.isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
-const time=(s:string)=>new Date(s).toLocaleString('en-GB',{timeZone:'UTC',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});
-function download(name:string,text:string,type='text/csv'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
-const tabs=[['Overview',LayoutDashboard],['Dataset',Database],['Model comparison',Layers3],['Anomaly review',Activity],['Research & improvements',BookOpen]] as const;
-const improvements=[
- ['Missing or invalid readings','Paper §6.1A: interpolation and aggregation reduced usable training data.','Causal forward-fill for up to 4 missing loads, quality flags, exclusion of filled evaluation targets, and rejection of long gaps or invalid timestamps.','Implemented','Forward-fill may flatten genuine changes. Test better imputation and sensor-quality checks.'],
- ['Limited building diversity','Paper §6.1A and §6.3: mainly office-style buildings; residential generalization remains uncertain.','Office and residential synthetic scenarios plus CSV upload for independent experiments.','Partial','Evaluate on real residential, office, and industrial buildings with building-held-out tests. Synthetic scenarios do not prove generalization.'],
- ['Temperature and PV dependency','Paper §6.1B: older buildings may lack these measurements.','Optional lagged weather/PV inputs with missing indicators; load-only mode provides a feature-ablation experiment.','Implemented','Measure the accuracy loss on real buildings. Supporting absent features does not guarantee equal performance.'],
- ['Single-step horizon','Paper §3.4.2 forecasts one hour ahead.','Preserve this scope and clearly label test predictions as rolling one-step forecasts.','Future work','Train direct 6-hour and 24-hour models. The test chart is not a day-ahead forecast.'],
- ['Uncertainty and unusual usage','Project extensions beyond the paper’s point-forecast evaluation.','Separate calibration block for a nominal 90% residual band, observed coverage, and a configurable residual review queue.','Implemented','Drift can reduce coverage. Validate alerts with labeled faults; a residual is not proof of equipment failure.'],
- ['Full model deployment cost','Project trade-off: the paper combines six heterogeneous base learners and three meta learners.','A lightweight browser-local stack: ridge, random forest and gradient boosting, followed by three meta models and an average vote.','Adaptation','Implement the exact XGBoost, RF, LightGBM, CatBoost, MLP and LSTM bases with CatBoost/LGBM/RF meta voting in Python. Compare accuracy and latency on identical real data.']
-];
-function Chart({points,q,mult}:{points:any[],q:number,mult:number}){const [hover,setHover]=useState<number|null>(null);const W=1000,H=270,L=45,R=18,T=18,B=30,max=Math.max(...points.map(p=>p.upper),1)*1.1;const x=(i:number)=>L+i*(W-L-R)/Math.max(1,points.length-1),y=(v:number)=>H-B-v/max*(H-T-B);const path=(k:string)=>points.map((p,i)=>`${i?'L':'M'}${x(i)},${y(p[k])}`).join(' ');const band=path('upper')+points.map((p,i)=>({p,i})).reverse().map(({p,i})=>`L${x(i)},${y(p.lower)}`).join(' ')+'Z';return <div className="chart"><svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Actual load, rolling one-hour forecasts, nominal 90 percent band and residual alerts" onMouseLeave={()=>setHover(null)} onMouseMove={e=>{const r=e.currentTarget.getBoundingClientRect();setHover(Math.max(0,Math.min(points.length-1,Math.round(((e.clientX-r.left)/r.width*W-L)/(W-L-R)*(points.length-1)))));}}>{[0,1,2,3,4].map(i=><g key={i}><line x1={L} x2={W-R} y1={y(max*i/4)} y2={y(max*i/4)} stroke="#e7eee8" strokeDasharray="3 5"/><text x={L-10} y={y(max*i/4)+4} textAnchor="end">{Math.round(max*i/4)}</text></g>)}<path d={band} fill="#dceee5" opacity=".7"/><path d={path('load')} stroke="#8e9e96" strokeWidth="2" fill="none"/><path d={path('pred')} stroke="#0f8970" strokeWidth="2.5" fill="none"/>{points.map((p,i)=>Math.abs(p.load-p.pred)>q*mult&&<circle key={i} cx={x(i)} cy={y(p.load)} r="4" fill="#d69a46" stroke="white" strokeWidth="2"/>)}{[0,.25,.5,.75,1].map((f,i)=>{const j=Math.round((points.length-1)*f);return <text key={i} x={x(j)} y={H-8} textAnchor={i===0?'start':i===4?'end':'middle'}>{time(points[j].timestamp)}</text>;})}{hover!==null&&hover<points.length&&<line x1={x(hover)} x2={x(hover)} y1={T} y2={H-B} stroke="#3d7160" strokeDasharray="4 3"/>}</svg><div className="chart-caption">{hover!==null&&hover<points.length?`${time(points[hover].timestamp)} UTC · Actual ${fmt(points[hover].load)} · Forecast ${fmt(points[hover].pred)} kWh`:'Hover to inspect · UTC timestamps · energy per one-hour interval (kWh)'}</div></div>;}
-export default function Home(){const [tab,setTab]=useState('Overview'),[rows,setRows]=useState<any[]>([]),[result,setResult]=useState<any>(null),[busy,setBusy]=useState(false),[source,setSource]=useState('Synthetic office'),[exo,setExo]=useState(true),[windowSize,setWindowSize]=useState(72),[mult,setMult]=useState(1.5),[message,setMessage]=useState(''),[error,setError]=useState(''),[reviewed,setReviewed]=useState<string[]>([]);const input=useRef<HTMLInputElement>(null);
-function analyze(data:any[],features=exo){setBusy(true);setError('');setTimeout(()=>{try{setResult(run(data,features));setReviewed([]);}catch(e:any){setError(e.message);}finally{setBusy(false);}},50);}
-useEffect(()=>{const data=demo();setRows(data);analyze(data,true);},[]);
-function useDemo(kind:string){const data=demo(kind);setRows(data);setSource(`Synthetic ${kind}`);setMessage('Reproducible synthetic data loaded. These are not the paper’s observations.');analyze(data);}
-async function upload(file?:File){if(!file)return;try{if(file.size>2e6)throw Error('Use a CSV smaller than 2 MB.');const data=parseCSV(await file.text());setRows(data);setSource(file.name);setMessage('CSV validated. Data stays in this browser tab.');analyze(data);}catch(e:any){setError(e.message);}if(input.current)input.current.value='';}
-const points=result?.points||[],alerts=points.filter((p:any)=>Math.abs(p.load-p.pred)>result.q*mult),hybrid=result?.results[0],baseline=result?.results[4],gain=baseline?.mae>0?(1-hybrid.mae/baseline.mae)*100:null;
-function exportCSV(){if(!result)return;download('gridlens-predictions.csv','timestamp,actual_kwh,forecast_kwh,lower_90,upper_90,residual_alert\n'+points.map((p:any)=>[p.timestamp,p.load,p.pred,p.lower,p.upper,Math.abs(p.load-p.pred)>result.q*mult].join(',')).join('\n'));setMessage('Test predictions exported.');}
-function report(){download('gridlens-experiment.json',JSON.stringify({project:'GridLens',paper:'10.1007/s00607-023-01217-2',scope:'Research-inspired adaptation, not exact reproduction',source,rows:rows.length,features:result.exo?'Load + lagged optional weather/PV':'Load only',split:result.split,trainEnd:result.trainEnd,testStart:result.testStart,metrics:result.results,nominalCoverage:90,observedCoverage:result.coverage,calibrationRadius:result.q,alertMultiplier:mult,improvements},null,2),'application/json');setMessage('Experiment report exported.');}
-return <div className="app"><aside className="sidebar"><a href="#" className="brand" onClick={e=>{e.preventDefault();setTab('Overview');}}><span className="brand-icon"><Zap size={22} fill="currentColor"/></span>gridlens<span className="brand-dot">.</span></a><div className="workspace"><FlaskConical size={20}/><div>Energy research lab<small>PROJECT WORKSPACE</small></div><ChevronRight size={15}/></div><div className="nav-label">WORKSPACE</div><nav>{tabs.map(([name,Icon])=><button key={name} className={tab===name?'active':''} onClick={()=>setTab(name)}><Icon size={18}/>{name}{name==='Anomaly review'&&result&&<b className="nav-count">{alerts.length}</b>}</button>)}</nav><div className="side-bottom"><div className="research-note"><span className="tiny-label">BUILT ON RESEARCH</span><p>Better forecasts.<br/>More transparent decisions.</p><button onClick={()=>setTab('Research & improvements')}>Explore the methodology <ArrowRight size={14}/></button></div><div className="profile"><span>EL</span><div>Energy Load Project<small>Academic prototype · v1.0</small></div></div></div></aside><div className="main-shell"><header className="topbar"><div>Workspace <ChevronRight size={13}/><strong>{tab}</strong></div><span className="local-badge"><i/>Browser-local processing</span></header><main><div className="page-head"><div><div className="eyebrow">ENERGY INTELLIGENCE / RESEARCH PROTOTYPE</div><h1>{tab==='Overview'?'See the next hour clearly.':tab}</h1><p>{tab==='Overview'?'Forecast demand, spot unusual usage, and understand the evidence.':tab==='Dataset'?'Bring your hourly readings. Keep the experiment reproducible.':tab==='Model comparison'?'Compare every learner on the same chronological test block.':tab==='Anomaly review'?'A flag is a prompt to investigate, not a diagnosis.':'From the original paper to a transparent, testable project.'}</p></div><div className="head-actions"><button className="button" onClick={exportCSV} disabled={busy||!result}><ArrowDownToLine size={15}/>Export results</button><button className="button primary" onClick={()=>analyze(rows)} disabled={busy||!rows.length}>{busy?<LoaderCircle className="spin" size={15}/>:<Play size={14} fill="currentColor"/>}{busy?'Training…':'Run experiment'}</button></div></div><input ref={input} type="file" hidden accept=".csv,text/csv" onChange={e=>upload(e.target.files?.[0])}/>{(error||message)&&<div role={error?'alert':'status'} className={`message ${error?'error':''}`}>{error||message}<button aria-label="Dismiss message" onClick={()=>{setError('');setMessage('');}}><X size={15}/></button></div>}{result&&<div className="data-strip"><Database size={16}/><strong>{source}</strong><span className="pill">{source.startsWith('Synthetic')?'DEMO DATA':'UPLOADED CSV'}</span><span className="strip-details">{rows.length.toLocaleString()} hourly readings <b>·</b> {result.exo?'Load + weather / PV':'Load only'} <b>·</b> One-hour horizon</span><button onClick={()=>setTab('Dataset')}>Manage data <ArrowRight size={14}/></button></div>}{!result?<div className="loading"><LoaderCircle className="spin"/><h2>Preparing your experiment</h2><p>Training models and evaluating held-out hours.</p></div>:<>
-{tab==='Overview'&&<><div className="metrics"><div className="metric accent"><div className="metric-title">Next-hour forecast <Zap size={15}/></div><div className="metric-value">{fmt(result.next)} <span>kWh</span></div><div className="metric-foot">{time(result.nextTimestamp)} UTC</div><div className="range">90% nominal band: {fmt(Math.max(0,result.next-result.q))}–{fmt(result.next+result.q)} kWh</div></div><div className="metric"><div className="metric-title">Test mean absolute error <Layers3 size={15}/></div><div className="metric-value">{fmt(hybrid.mae)} <span>kWh</span></div><div className="metric-foot positive">{gain===null?'Baseline comparison unavailable':`${fmt(Math.abs(gain),1)}% ${gain>=0?'lower':'higher'} error`}</div><div className="range">vs. previous-hour baseline</div></div><div className="metric"><div className="metric-title">Interval coverage <ShieldCheck size={15}/></div><div className="metric-value">{fmt(result.coverage,1)}<span>%</span></div><div className="metric-foot">Observed on {points.length} test hours</div><div className="range">90% nominal target · not a guarantee</div></div><div className="metric"><div className="metric-title">Flagged observations <Activity size={15}/></div><div className="metric-value">{alerts.length}<span className="amber-dot"/></div><div className="metric-foot">{alerts.filter((p:any)=>!reviewed.includes(p.timestamp)).length} awaiting review</div><button className="text-link" onClick={()=>setTab('Anomaly review')}>View observations <ArrowRight size={13}/></button></div></div><section className="panel"><div className="section-heading"><div><h2>Actual vs. forecast</h2><p>Rolling one-step predictions on held-out observations</p></div><div className="segmented">{[24,72,168].map(n=><button key={n} className={windowSize===n?'selected':''} onClick={()=>setWindowSize(n)}>{n===168?'7 days':`${n} hours`}</button>)}</div></div><div className="legend"><span><i style={{background:'#8e9e96'}}/>Actual load</span><span><i style={{background:'#0f8970'}}/>Hybrid forecast</span><span><i style={{background:'#dceee5'}}/>90% nominal band</span><span><i className="dot"/>Flagged residual</span><em>kWh</em></div><Chart points={points.slice(-windowSize)} q={result.q} mult={mult}/></section><div className="bottom-grid"><section className="panel"><div className="section-heading"><div><h2>Model performance</h2><p>Lower MAE is better · same test set</p></div><button aria-label="Open model comparison" onClick={()=>setTab('Model comparison')}><ArrowRight size={18}/></button></div>{result.results.slice(0,4).map((r:any,i:number)=><div className="bar-row" key={r.name}><span>{r.name}{i===0&&<b>ENSEMBLE</b>}</span><div className="bar-track"><div style={{width:`${Math.max(2,r.mae/Math.max(...result.results.map((v:any)=>v.mae))*100)}%`,background:i===0?'#168b70':'#c7dacf'}}/></div><strong>{fmt(r.mae)}</strong></div>)}</section><section className="panel insight"><BookOpen className="insight-icon" size={25}/><span className="tiny-label">RESEARCH, MADE PRACTICAL</span><h2>A forecast you can<br/>explain and evaluate.</h2><p>Inspired by Tsalikidis et al. (2024). Adding data checks, uncertainty bands, and reviewable anomaly signals.</p><button className="text-link" onClick={()=>setTab('Research & improvements')}>See advantages & limitations <ArrowRight size={15}/></button></section></div><div className="footnote"><HelpCircle size={14}/><span>Live metrics on {source.startsWith('Synthetic')?'synthetic':'uploaded'} data. This adaptation does not reproduce the paper’s reported 5.39% MAPE.</span></div></>}
-{tab==='Dataset'&&<><div className="two-col"><section className="panel"><h2>Choose a dataset</h2><p className="muted">Use a deterministic scenario or upload your own readings.</p><div className="scenario-grid">{['office','residential'].map(k=><button key={k} disabled={busy} className={`scenario ${source===`Synthetic ${k}`?'chosen':''}`} onClick={()=>useDemo(k)}><Database size={22}/><strong>{k==='office'?'Office building':'Residential building'}</strong><span>70 days · 1,680 hourly rows</span><small>Synthetic demo · seed 42</small></button>)}</div><button className="upload-area" disabled={busy} onClick={()=>input.current?.click()}><Upload size={26}/><strong>Upload an hourly CSV</strong><span>504–5,000 rows · up to 2 MB · processed locally</span></button><button className="text-link" onClick={()=>download('gridlens-sample.csv',csv(demo()))}>Download sample CSV <ArrowDownToLine size={15}/></button></section><section className="panel"><h2>Experiment settings</h2><label className="toggle-row"><div><strong>Use temperature & PV</strong><p>Lagged readings only; missing fields get indicators.</p></div><input type="checkbox" checked={exo} disabled={busy} onChange={e=>{setExo(e.target.checked);analyze(rows,e.target.checked);}}/></label><div className="info-box"><ShieldCheck size={19}/><div><strong>Time order is preserved</strong><p>The final 20% is used only for evaluation.</p></div></div><div className="split-bar">{['50% Base','20% Meta','10% Cal.','20% Test'].map((s,i)=><span key={s} style={{flex:[5,2,1,2][i],background:['#176c52','#539b7e','#98c4ac','#d2e5d6'][i],color:i>1?'#315a3c':'white'}}>{s}</span>)}</div><p className="muted small">After 168-hour warm-up and exclusion of filled targets. Base learners remain fixed while fitting the meta models.</p><dl className="facts"><div><dt>Targets in each block</dt><dd>{result.split.join(' / ')}</dd></div><div><dt>Forward-filled load rows</dt><dd>{result.imputed}</dd></div><div><dt>Missing temperature / PV</dt><dd>{rows.filter(r=>r.temperature==null).length} / {rows.filter(r=>r.pv==null).length}</dd></div></dl></section></div><section className="panel"><h2>CSV contract & preview</h2><p className="muted">Required: <code>timestamp, load_kwh</code>. Optional: <code>temperature_c, pv_kwh</code>. Use ISO timestamps with a timezone, in ascending hourly order. Supply interval energy (kWh), not cumulative meter readings. Blank loads are forward-filled for at most 4 hours; long gaps are rejected.</p><div className="table-wrap"><table><thead><tr><th>Timestamp (UTC)</th><th>Load (kWh)</th><th>Temperature (°C)</th><th>PV (kWh)</th><th>Quality</th></tr></thead><tbody>{rows.slice(0,8).map(r=><tr key={r.timestamp}><td>{time(r.timestamp)}</td><td>{fmt(r.load)}</td><td>{r.temperature==null?'Missing':fmt(r.temperature)}</td><td>{r.pv==null?'Missing':fmt(r.pv)}</td><td><span className="pill">{r.imputed?'Filled':'Observed'}</span></td></tr>)}</tbody></table></div></section></>}
-{tab==='Model comparison'&&<><div className="two-col"><section className="panel"><span className="tiny-label">IMPLEMENTED ARCHITECTURE</span><h2 className="mt">A compact two-level ensemble</h2><div className="architecture"><div>Load history + calendar + optional lagged temperature / PV</div><ChevronRight/><div className="model-chips"><span>Ridge</span><span>Random forest</span><span>Gradient boosting</span></div><ChevronRight/><div>Meta ridge + meta forest + meta boosting → mean vote</div><ChevronRight/><div className="final-node">Next-hour energy forecast</div></div><p className="muted small">18 bootstrap trees (depth 5), 35 boosting trees (depth 2), ridge λ = 5 with training-only standardization. This adaptation does not implement CatBoost/LightGBM or the paper’s full six base learners.</p></section><section className="panel"><h2>Evaluation discipline</h2><ul className="check-list">{['Chronological 50 / 20 / 10 / 20 split','Scaling fitted only on each training block','No current or future actual load in features','Identical observed test targets across models','Zero loads excluded from MAPE, retained in MAE/RMSE','Filled targets excluded; historical fills remain'].map(s=><li key={s}><Check size={15}/>{s}</li>)}</ul><p className="muted small">Test starts {time(result.testStart)} UTC. Each rolling prediction may use earlier observed test loads. This is not multi-step forecasting.</p><button className="button" onClick={report}><ArrowDownToLine size={15}/>Download experiment report</button></section></div><section className="panel"><div className="section-heading"><div><h2>Held-out benchmark</h2><p>{points.length} observed targets · calculated in your browser</p></div><span className="pill">LOWER IS BETTER</span></div><div className="table-wrap"><table><thead><tr><th>Model</th><th>MAE (kWh)</th><th>RMSE (kWh)</th><th>MAPE (%)</th><th>Role</th></tr></thead><tbody>{result.results.map((r:any,i:number)=><tr className={i===0?'highlight':''} key={r.name}><td><strong>{r.name}</strong></td><td>{fmt(r.mae)}</td><td>{fmt(r.rmse)}</td><td>{r.mape==null?'N/A':fmt(r.mape)}</td><td>{i===0?'Two-level ensemble':i<4?'Base learner':'Naive baseline'}</td></tr>)}</tbody></table></div><p className="muted small">MAPE excludes {hybrid.mapeExcluded} zero/near-zero actuals (≤10⁻⁶ kWh). Percentage error is unstable at low loads. The hybrid is not guaranteed to beat simpler models.</p></section></>}
-{tab==='Anomaly review'&&<><section className="panel threshold-panel"><div><h2>Residual-based review queue</h2><p className="muted">Flag if |actual − forecast| &gt; {mult.toFixed(1)} × calibration radius ({fmt(result.q)} kWh).</p></div><label>Sensitivity multiplier <strong>{mult.toFixed(2)}×</strong><input type="range" min="1" max="3" step=".25" value={mult} onChange={e=>setMult(+e.target.value)}/><small>Lower multiplier → more flags</small></label></section><div className="info-box"><HelpCircle size={20}/><p>These are review signals, not validated fault diagnoses. Review status lasts only for this session. Synthetic spike labels are not used in training or threshold tuning.</p></div><section className="panel"><div className="section-heading"><h2>Flagged observations <span className="count">{alerts.length}</span></h2><span className="small muted">Newest first</span></div><div className="table-wrap"><table><thead><tr><th>Timestamp (UTC)</th><th>Actual</th><th>Forecast</th><th>Residual</th><th>Possible signal</th><th>Review</th></tr></thead><tbody>{[...alerts].reverse().map((p:any)=><tr key={p.timestamp}><td>{time(p.timestamp)}</td><td>{fmt(p.load)} kWh</td><td>{fmt(p.pred)} kWh</td><td className="warning">{p.load>p.pred?'+':''}{fmt(p.load-p.pred)}</td><td>{p.load>p.pred?'Unexpected demand':'Lower than expected'}{p.injected&&<small className="block muted">Known synthetic spike</small>}</td><td><button className={`review-button ${reviewed.includes(p.timestamp)?'done':''}`} onClick={()=>setReviewed(reviewed.includes(p.timestamp)?reviewed.filter(t=>t!==p.timestamp):[...reviewed,p.timestamp])}>{reviewed.includes(p.timestamp)?'✓ Reviewed':'Mark reviewed'}</button></td></tr>)}</tbody></table>{!alerts.length&&<div className="empty"><ShieldCheck/><h3>No observations exceed this threshold</h3><p>Try a lower multiplier or another dataset.</p></div>}</div></section></>}
-{tab==='Research & improvements'&&<><section className="paper-card"><div><span className="tiny-label">SOURCE PAPER · COMPUTING 106, 241–273 (2024)</span><h2>Energy load forecasting: one-step ahead<br/>hybrid model utilizing ensembling</h2><p>N. Tsalikidis, A. Mystakidis, C. Tjortjis, P. Koukaras & D. Ioannidis</p><a href="https://doi.org/10.1007/s00607-023-01217-2" target="_blank" rel="noreferrer">Read the source paper <ArrowRight size={15}/></a></div><div className="paper-stat"><strong>5.39<span>%</span></strong><span>MAPE reported on unseen data</span><small>Paper result · not our prototype’s score</small></div></section><div className="two-col"><section className="panel"><h2>Advantages of the paper’s approach</h2><ul className="prose-list"><li><strong>Complementary learners.</strong> Neural networks and tree models capture different predictive patterns.</li><li><strong>Practical short-term planning.</strong> One-hour forecasts can inform building energy scheduling.</li><li><strong>Context-aware inputs.</strong> Demand history, temperature, PV and calendar patterns.</li><li><strong>External validation.</strong> Tested beyond CERTH/ITI on a selected Building Data Genome 2 building with similar properties.</li></ul></section><section className="panel"><h2>What this project implements</h2><ul className="prose-list"><li><strong>Real local training.</strong> Ridge, random forest, gradient boosting, and second-stage voting.</li><li><strong>Practical additions.</strong> Data checks, feature ablation, uncertainty bands, baselines and residual triage.</li><li><strong>Clear boundaries.</strong> Synthetic demos; no live meters, proven savings, or reproduction of paper accuracy.</li><li><strong>Private processing.</strong> Data stays in the tab. Refresh resets experiments and review status.</li></ul></section></div><section className="panel"><div className="section-heading"><div><h2>Shortcomings → our response</h2><p>Implemented improvements are separated from future work.</p></div><button className="button" onClick={report}><ArrowDownToLine size={15}/>Export report</button></div><div className="improvements">{improvements.map(([title,limitation,response,status,next],i)=><article key={title}><div className="improvement-number">{String(i+1).padStart(2,'0')}</div><div><h3>{title}<span className={`pill ${status==='Future work'?'future':''}`}>{status}</span></h3><p><strong>Limitation.</strong> {limitation}</p><p><strong>Our response.</strong> {response}</p><p className="next"><strong>Remaining work.</strong> {next}</p></div></article>)}</div></section><section className="panel"><div className="section-heading"><h2>Project presentation guide</h2><a className="button" href="/PROJECT_GUIDE.md" download><ArrowDownToLine size={15}/>Download project guide</a></div><p className="muted">Problem → paper’s ensemble → limitations → our adaptation → live experiment → measured results → future validation.</p><div className="two-col compact"><div><h3>Demonstrate now</h3><p>Load office data, compare baselines, switch weather/PV off, inspect a flagged reading, and export predictions. Upload a real hourly CSV when available.</p></div><div><h3>Claims to avoid</h3><p>Do not claim 94.61% “accuracy”, guaranteed savings, proven fault detection, or superiority to the paper. Establish improvement by comparing the full original model and our additions on identical real data and splits.</p></div></div></section></>}
-</>}<footer><span><Zap size={13}/> GridLens · Energy forecasting research lab</span><span>Research-inspired. Evidence-led.</span></footer></main></div></div>;}
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import {
+  Activity, ArrowDownToLine, ArrowRight, BarChart3, BookOpen, CalendarDays, Check,
+  ChevronRight, CircleHelp, Clock3, CloudSun, Database, Droplets, FlaskConical,
+  Gauge, LayoutDashboard, LoaderCircle, Play, ShieldCheck, Sun, Thermometer,
+  Upload, X, Zap,
+} from 'lucide-react';
+// @ts-ignore The parsing and forecasting modules are shared with the browser worker.
+import { parseCSV, seasonalSummary, summarizeRows } from '../lib/engine.mjs';
+
+const navigation = [
+  ['Overview', LayoutDashboard],
+  ['Data & quality', Database],
+  ['Model comparison', BarChart3],
+  ['Seasonality', CalendarDays],
+  ['Methodology', BookOpen],
+] as const;
+
+const fmt = (value: number | null | undefined, digits = 2) => Number.isFinite(value)
+  ? Number(value).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })
+  : '—';
+
+function clockLabel(value: string) {
+  const date = new Date(`${value}:00Z`);
+  return new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'UTC', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false,
+  }).format(date);
+}
+
+function fullDate(value: string) {
+  const date = new Date(`${value}:00Z`);
+  return new Intl.DateTimeFormat('en-IN', { timeZone: 'UTC', day: '2-digit', month: 'short', year: 'numeric' }).format(date);
+}
+
+function saveFile(name: string, value: string, type = 'text/csv') {
+  const url = URL.createObjectURL(new Blob([value], { type }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function Chart({ points, windowSize }: { points: any[]; windowSize: number }) {
+  const [hover, setHover] = useState<number | null>(null);
+  const view = points.slice(-windowSize);
+  if (!view.length) return <div className="empty-chart">Run the experiment to see the held-out forecast.</div>;
+  const W = 1060; const H = 300; const L = 58; const R = 20; const T = 22; const B = 38;
+  const max = Math.max(...view.flatMap(point => [point.actual, point.forecast]), 1) * 1.12;
+  const x = (index: number) => L + index * (W - L - R) / Math.max(1, view.length - 1);
+  const y = (value: number) => H - B - value / max * (H - T - B);
+  const path = (key: string) => view.map((point, index) => `${index ? 'L' : 'M'}${x(index)},${y(point[key])}`).join(' ');
+  const pick = (event: MouseEvent<SVGSVGElement>) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    const svgX = (event.clientX - box.left) * W / box.width;
+    setHover(Math.max(0, Math.min(view.length - 1, Math.round((svgX - L) * (view.length - 1) / (W - L - R)))));
+  };
+  const selected = hover == null ? null : view[hover];
+  return <div className="chart-shell">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Observed household electricity demand and weighted ensemble forecast" onMouseMove={pick} onMouseLeave={() => setHover(null)}>
+      {[0, 1, 2, 3, 4].map(tick => {
+        const value = max * tick / 4;
+        return <g key={tick}>
+          <line x1={L} x2={W - R} y1={y(value)} y2={y(value)} className="chart-grid" />
+          <text x={L - 10} y={y(value) + 4} textAnchor="end">{fmt(value, 1)}</text>
+        </g>;
+      })}
+      <path d={path('actual')} className="line-actual" />
+      <path d={path('forecast')} className="line-forecast" />
+      {[0, .25, .5, .75, 1].map((fraction, index) => {
+        const pointIndex = Math.round((view.length - 1) * fraction);
+        return <text key={index} x={x(pointIndex)} y={H - 9} textAnchor={index === 0 ? 'start' : index === 4 ? 'end' : 'middle'}>{clockLabel(view[pointIndex].timestamp)}</text>;
+      })}
+      {selected && <line x1={x(hover!)} x2={x(hover!)} y1={T} y2={H - B} className="chart-crosshair" />}
+    </svg>
+    <div className="chart-caption">{selected
+      ? <><strong>{clockLabel(selected.timestamp)} IST</strong><span>Observed {fmt(selected.actual)} kWh</span><span>Forecast {fmt(selected.forecast)} kWh</span></>
+      : <span>Hover over the chart to inspect an hour · energy per hourly interval (kWh)</span>}</div>
+  </div>;
+}
+
+function MiniBars({ values, labels, emphasis = -1 }: { values: number[]; labels: string[]; emphasis?: number }) {
+  const max = Math.max(...values, 1);
+  return <div className="mini-bars">{values.map((value, index) => <div className="mini-bar-column" key={index} title={`${labels[index] || `Hour ${index}`} · ${fmt(value)} kWh`}>
+    <div className={`mini-bar ${index === emphasis ? 'emphasis' : ''}`} style={{ height: `${Math.max(4, value / max * 100)}%` }} />
+    <span>{labels[index]}</span>
+  </div>)}</div>;
+}
+
+function MetricCard({ label, value, unit, detail, icon: Icon, tone = '' }: any) {
+  return <article className={`metric-card ${tone}`}>
+    <div className="metric-card-head"><span>{label}</span><Icon size={17} /></div>
+    <div className="metric-card-value">{value}<span>{unit}</span></div>
+    <div className="metric-card-detail">{detail}</div>
+  </article>;
+}
+
+function DataStrip({ source, sourceInfo, count, includeContext, openData }: any) {
+  return <div className="data-strip">
+    <div className="strip-icon"><Database size={17} /></div>
+    <div className="strip-main"><strong>{source}</strong><span>{count.toLocaleString()} hourly readings · {sourceInfo.cadenceMinutes}-minute source resampled to hourly energy</span></div>
+    <span className="status-pill"><i />{includeContext ? 'Context features on' : 'Calendar features only'}</span>
+    <button className="quiet-button" onClick={openData}>Manage data <ArrowRight size={14} /></button>
+  </div>;
+}
+
+function Methodology({ onExport }: { onExport: () => void }) {
+  return <>
+    <section className="paper-banner">
+      <div>
+        <div className="eyebrow">SOURCE RESEARCH · INTERNATIONAL JOURNAL OF AI AND MACHINE LEARNING</div>
+        <h2>A Hybrid Ensemble Machine Learning Framework for Short-Term Energy Demand Forecasting with Seasonal Consumption Analysis</h2>
+        <p>Swati Anil Patil · Mukund Kulkarni · Volume 6, Issue 8s (2026), pages 995–1010</p>
+      </div>
+      <div className="paper-callout"><span>Paper’s reported hybrid</span><strong>145 <small>RMSE</small></strong><strong>95 <small>MAE</small></strong><small>R² ≈ 0.98 · paper results only</small></div>
+    </section>
+    <div className="two-col">
+      <section className="panel">
+        <div className="panel-title"><div><span className="eyebrow">RESEARCH PIPELINE</span><h2>How the paper builds a forecast</h2></div><FlaskConical size={20} /></div>
+        <div className="method-steps">
+          <article><b>01</b><div><strong>Prepare hourly demand</strong><p>Check readings, derive hour, weekday, month, year and day-of-year fields, and inspect unusual peaks.</p></div></article>
+          <article><b>02</b><div><strong>Train three complementary models</strong><p>Linear Regression, Random Forest and XGBoost learn from calendar and weather context.</p></div></article>
+          <article><b>03</b><div><strong>Choose ensemble weights on validation</strong><p>Search nonnegative weights that sum to one, then select the combination with the lowest validation RMSE.</p></div></article>
+          <article><b>04</b><div><strong>Evaluate the later time block</strong><p>The paper reserves the final 20% of the timeline for testing and reports RMSE, MAE and R².</p></div></article>
+        </div>
+      </section>
+      <section className="panel">
+        <div className="panel-title"><div><span className="eyebrow">THIS PROJECT</span><h2>Faithful workflow, different data</h2></div><ShieldCheck size={20} /></div>
+        <div className="scope-callout"><strong>Important dataset distinction</strong><p>The paper describes city-level hourly demand for Kolhapur from 2020–2024. Its data is not bundled. The provided file is household-level data from 2023–2024 at 15-minute resolution.</p></div>
+        <ul className="scope-list">
+          <li><Check size={15} /><span>Quarter-hour energy is summed into hourly kWh; weather and occupancy are averaged.</span></li>
+          <li><Check size={15} /><span>The timeline is split 64% training, 16% validation and 20% held-out test.</span></li>
+          <li><Check size={15} /><span>Validation chooses a nonnegative weighted blend; final scores come from the later 20% only.</span></li>
+          <li><Check size={15} /><span>The browser uses compact histogram tree learners; this is an adaptation, not an exact Python/XGBoost reproduction.</span></li>
+        </ul>
+        <button className="button" onClick={onExport}><ArrowDownToLine size={15} />Export experiment report</button>
+      </section>
+    </div>
+    <section className="panel">
+      <div className="panel-title"><div><span className="eyebrow">HOW TO READ THE RESULTS</span><h2>Separate the paper’s claims from this run</h2></div><CircleHelp size={20} /></div>
+      <div className="caveat-grid">
+        <article><strong>Published benchmark</strong><p>The paper reports about 145 RMSE, 95 MAE and 0.98 R² for its hybrid on its city demand data. Those values are context, not a target score for this project.</p></article>
+        <article><strong>Measured here</strong><p>All live metrics are recalculated from the supplied household dataset and its chronological test block. They are shown in kWh and are not directly comparable to the paper’s demand scale.</p></article>
+        <article><strong>Missing context</strong><p>Relative humidity, irradiance and solar generation are absent for 2024 in the supplied file. The model uses training-only median fill plus missing-value flags when context features are enabled.</p></article>
+      </div>
+    </section>
+  </>;
+}
+
+export default function App() {
+  const [page, setPage] = useState('Overview');
+  const [rows, setRows] = useState<any[]>([]);
+  const [source, setSource] = useState('Included household dataset');
+  const [sourceInfo, setSourceInfo] = useState({ sourceRows: 70176, cadenceMinutes: 15 });
+  const [result, setResult] = useState<any>(null);
+  const [includeContext, setIncludeContext] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState({ stage: 'Loading the included dataset', done: 0, total: 1 });
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const [windowSize, setWindowSize] = useState(168);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const workerRef = useRef<Worker | null>(null);
+  const summary = useMemo(() => rows.length ? summarizeRows(rows) : null, [rows]);
+  const seasonality = useMemo(() => rows.length ? seasonalSummary(rows) : null, [rows]);
+
+  function runExperiment(data: any[], useContext: boolean) {
+    workerRef.current?.terminate();
+    const worker = new Worker(new URL('../lib/forecast-worker.mjs', import.meta.url), { type: 'module' });
+    workerRef.current = worker;
+    setBusy(true);
+    setError('');
+    setProgress({ stage: 'Preparing model features', done: 0, total: 1 });
+    worker.onmessage = event => {
+      if (event.data.type === 'progress') setProgress(event.data.progress);
+      if (event.data.type === 'result') {
+        setResult(event.data.result);
+        setBusy(false);
+        setMessage('Experiment complete. Scores use the final chronological 20% test block.');
+        worker.terminate();
+        workerRef.current = null;
+      }
+      if (event.data.type === 'error') {
+        setBusy(false);
+        setError(event.data.message);
+        worker.terminate();
+        workerRef.current = null;
+      }
+    };
+    worker.onerror = () => {
+      setBusy(false);
+      setError('The browser worker stopped unexpectedly. Try reloading the data and running again.');
+      worker.terminate();
+      workerRef.current = null;
+    };
+    worker.postMessage({ rows: data, includeContext: useContext });
+  }
+
+  useEffect(() => {
+    let alive = true;
+    fetch('/data/household-hourly.csv')
+      .then(response => { if (!response.ok) throw new Error('The included dataset could not be loaded.'); return response.text(); })
+      .then(text => {
+        if (!alive) return;
+        const parsed = parseCSV(text);
+        setRows(parsed.rows);
+        runExperiment(parsed.rows, true);
+      })
+      .catch(reason => { if (alive) { setError(reason instanceof Error ? reason.message : 'Could not load the dataset.'); setBusy(false); } });
+    return () => { alive = false; workerRef.current?.terminate(); };
+  }, []);
+
+  async function upload(file?: File) {
+    if (!file) return;
+    try {
+      if (file.size > 25 * 1024 * 1024) throw new Error('Choose a CSV smaller than 25 MB.');
+      const parsed = parseCSV(await file.text());
+      workerRef.current?.terminate();
+      setRows(parsed.rows);
+      setSource(file.name);
+      setSourceInfo({ sourceRows: parsed.sourceRows, cadenceMinutes: parsed.cadenceMinutes });
+      setMessage(`${parsed.sourceRows.toLocaleString()} source rows converted to ${parsed.rows.length.toLocaleString()} hourly readings. Data stays in this browser tab.`);
+      runExperiment(parsed.rows, includeContext);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'This CSV could not be read.');
+    }
+    if (fileInput.current) fileInput.current.value = '';
+  }
+
+  function exportPredictions() {
+    if (!result) return;
+    const header = 'timestamp,actual_kwh,linear_regression,random_forest,xgboost_style,weighted_ensemble\n';
+    const body = result.points.map((point: any) => [point.timestamp, point.actual, point.linear, point.forest, point.boosting, point.forecast].join(',')).join('\n');
+    saveFile('gridlens-held-out-forecasts.csv', header + body);
+    setMessage('Held-out forecasts exported.');
+  }
+
+  function exportReport() {
+    if (!result) return;
+    const report = {
+      project: 'GridLens',
+      paper: 'A Hybrid Ensemble Machine Learning Framework for Short-Term Energy Demand Forecasting with Seasonal Consumption Analysis',
+      paperAuthors: ['Swati Anil Patil', 'Mukund Kulkarni'],
+      scope: 'Research-inspired adaptation; supplied household data is not the paper dataset.',
+      data: { source, sourceRows: sourceInfo.sourceRows, sourceCadenceMinutes: sourceInfo.cadenceMinutes, hourlyRows: rows.length, first: summary?.first, last: summary?.last },
+      features: result.includeContext ? 'Calendar, lagged weather, occupancy and solar context with missingness flags' : 'Calendar features only',
+      split: result.split,
+      trainEnd: result.trainEnd,
+      validationStart: result.validationStart,
+      testStart: result.testStart,
+      validationRmse: result.validationRmse,
+      selectedWeights: { linearRegression: result.weights[0], randomForest: result.weights[1], xgboostStyle: result.weights[2] },
+      modelSettings: result.modelSettings,
+      heldOutMetrics: result.metrics,
+      missingFeatures: summary?.missing,
+      interpretation: 'This experiment uses a household dataset aggregated from 15-minute records. It does not reproduce the paper’s city-level data or claim comparable scores.',
+    };
+    saveFile('gridlens-experiment-report.json', JSON.stringify(report, null, 2), 'application/json');
+    setMessage('Experiment report exported.');
+  }
+
+  const hybrid = result?.metrics.find((metric: any) => metric.name === 'Weighted ensemble');
+  const previous = result?.metrics.find((metric: any) => metric.name === 'Previous hour baseline');
+  const improvement = previous?.mae ? (1 - hybrid.mae / previous.mae) * 100 : null;
+  const pending = progress.total > 1 ? `${progress.done} / ${progress.total}` : 'In progress';
+
+  const heading: Record<string, [string, string]> = {
+    Overview: ['Understand the next hour.', 'A transparent, research-led view of household electricity demand.'],
+    'Data & quality': ['Your data, clearly described.', 'Review the hourly series, source resolution and missing context before interpreting results.'],
+    'Model comparison': ['Compare the learners fairly.', 'Every score uses the same later time block, with weights selected before testing.'],
+    Seasonality: ['See how demand changes over time.', 'Compare the household’s hourly, weekly and monthly consumption patterns.'],
+    Methodology: ['Follow the evidence to the forecast.', 'See how the paper’s method maps onto the dataset supplied with this project.'],
+  };
+
+  return <div className="app">
+    <aside className="sidebar">
+      <a href="#overview" className="brand" onClick={event => { event.preventDefault(); setPage('Overview'); }}><span className="brand-icon"><Zap size={20} fill="currentColor" /></span>gridlens<span className="brand-dot">.</span></a>
+      <div className="workspace"><FlaskConical size={19} /><div><strong>Energy research lab</strong><small>HOUSEHOLD FORECASTING</small></div><ChevronRight size={14} /></div>
+      <div className="nav-label">WORKSPACE</div>
+      <nav>{navigation.map(([name, Icon]) => <button key={name} className={page === name ? 'active' : ''} onClick={() => setPage(name)}><Icon size={17} />{name}{name === 'Model comparison' && result && <span className="nav-marker">3</span>}</button>)}</nav>
+      <div className="side-bottom"><div className="research-note"><span className="tiny-label">RESEARCH IN CONTEXT</span><p>Model the pattern.<br />Show the evidence.</p><button onClick={() => setPage('Methodology')}>View the paper workflow <ArrowRight size={14} /></button></div><div className="profile"><span>GL</span><div>GridLens project<small>Local research prototype</small></div></div></div>
+    </aside>
+
+    <div className="main-shell">
+      <header className="topbar"><div>Workspace <ChevronRight size={13} /><strong>{page}</strong></div><span className="local-badge"><i />Runs in your browser</span></header>
+      <main>
+        <div className="page-head"><div><div className="eyebrow">SHORT-TERM ENERGY DEMAND · RESEARCH PROTOTYPE</div><h1>{heading[page][0]}</h1><p>{heading[page][1]}</p></div><div className="head-actions">
+          <input ref={fileInput} type="file" hidden accept=".csv,text/csv" onChange={event => upload(event.target.files?.[0])} />
+          <button className="button" disabled={busy} onClick={() => fileInput.current?.click()}><Upload size={15} />Upload CSV</button>
+          <button className="button" disabled={!result} onClick={exportPredictions}><ArrowDownToLine size={15} />Export forecasts</button>
+          <button className="button primary" disabled={busy || !rows.length} onClick={() => runExperiment(rows, includeContext)}>{busy ? <LoaderCircle size={15} className="spin" /> : <Play size={14} fill="currentColor" />}{busy ? 'Training…' : 'Run experiment'}</button>
+        </div></div>
+
+        {(message || error) && <div className={`message ${error ? 'error' : ''}`} role={error ? 'alert' : 'status'}>{error || message}<button aria-label="Dismiss message" onClick={() => { setError(''); setMessage(''); }}><X size={15} /></button></div>}
+        {rows.length > 0 && <DataStrip source={source} sourceInfo={sourceInfo} count={rows.length} includeContext={includeContext} openData={() => setPage('Data & quality')} />}
+        {busy && <div className="progress-note"><LoaderCircle size={16} className="spin" /><span><strong>{progress.stage}</strong><small>{pending} · training is running off the main page thread</small></span></div>}
+
+        {!rows.length && !error && <div className="loading"><LoaderCircle className="spin" /><h2>Loading the household dataset</h2><p>Preparing its hourly series for analysis.</p></div>}
+        {rows.length > 0 && !result && !busy && <div className="loading"><h2>Run the experiment to see results</h2><button className="button primary" onClick={() => runExperiment(rows, includeContext)}><Play size={14} />Run experiment</button></div>}
+
+        {result && page === 'Overview' && <>
+          <section className="metrics">
+            <MetricCard label="Next-hour forecast" value={fmt(result.nextHour)} unit="kWh" detail={`${clockLabel(result.nextTimestamp)} IST · weighted ensemble`} icon={Zap} tone="metric-accent" />
+            <MetricCard label="Held-out MAE" value={fmt(hybrid.mae)} unit="kWh" detail={improvement == null ? 'Test block score' : `${fmt(Math.abs(improvement), 1)}% ${improvement >= 0 ? 'lower' : 'higher'} than previous hour`} icon={Gauge} />
+            <MetricCard label="Held-out RMSE" value={fmt(hybrid.rmse)} unit="kWh" detail="Lower gives more weight to large misses" icon={Activity} />
+            <MetricCard label="Held-out R²" value={fmt(hybrid.r2, 3)} unit="" detail="Explained variation on the test block" icon={ShieldCheck} />
+          </section>
+          <section className="panel chart-panel">
+            <div className="section-heading"><div><span className="eyebrow">CHRONOLOGICAL HOLDOUT</span><h2>Observed demand and ensemble forecast</h2><p>{result.points.length.toLocaleString()} later hours · forecast evaluated one hour at a time</p></div><div className="segmented">{[[24, '24h'], [168, '7 days'], [720, '30 days']].map(([size, label]) => <button key={size} className={windowSize === size ? 'selected' : ''} onClick={() => setWindowSize(Number(size))}>{label}</button>)}</div></div>
+            <div className="legend"><span><i className="legend-actual" />Observed load</span><span><i className="legend-forecast" />Weighted ensemble</span><em>Hourly energy (kWh)</em></div>
+            <Chart points={result.points} windowSize={windowSize} />
+          </section>
+          <div className="bottom-grid">
+            <section className="panel"><div className="section-heading"><div><span className="eyebrow">SAME TEST BLOCK</span><h2>Model performance</h2><p>Lower MAE is better · measured on held-out data</p></div><button className="icon-button" aria-label="Open model comparison" onClick={() => setPage('Model comparison')}><ArrowRight size={18} /></button></div>
+              {result.metrics.slice(0, 4).map((metric: any) => <div className="performance-row" key={metric.name}><span>{metric.name}{metric.name === 'Weighted ensemble' && <b>VALIDATION WEIGHTED</b>}</span><div className="bar-track"><i style={{ width: `${Math.max(4, metric.mae / Math.max(...result.metrics.slice(0, 4).map((entry: any) => entry.mae)) * 100)}%`, background: metric.name === 'Weighted ensemble' ? '#18836a' : '#bad0c1' }} /></div><strong>{fmt(metric.mae)}</strong></div>)}
+            </section>
+            <section className="panel insight-panel"><div className="insight-top"><span className="tiny-label">ENSEMBLE WEIGHTS</span><CloudSun size={21} /></div><h2>A blend chosen before testing.</h2><p>Weights minimize validation RMSE. The final test block does not take part in choosing them.</p><div className="weight-list">{['Linear Regression', 'Random Forest', 'XGBoost-style boosting'].map((name, index) => <div key={name}><span>{name}</span><strong>{fmt(result.weights[index] * 100, 0)}%</strong></div>)}</div><button className="text-link" onClick={() => setPage('Methodology')}>How the blend works <ArrowRight size={14} /></button></section>
+          </div>
+          <div className="footnote"><CircleHelp size={14} /><span>The included file is household data aggregated from 15-minute intervals. It is not the city-level dataset used in the source paper.</span></div>
+        </>}
+
+        {result && page === 'Data & quality' && summary && <>
+          <div className="two-col data-layout">
+            <section className="panel"><div className="panel-title"><div><span className="eyebrow">ACTIVE DATASET</span><h2>{source}</h2></div><Database size={21} /></div>
+              <div className="summary-grid"><div><span>Hourly readings</span><strong>{summary.count.toLocaleString()}</strong></div><div><span>Source records</span><strong>{sourceInfo.sourceRows.toLocaleString()}</strong></div><div><span>Time range</span><strong>{fullDate(summary.first)} – {fullDate(summary.last)}</strong></div><div><span>Load range</span><strong>{fmt(summary.minLoad)}–{fmt(summary.maxLoad)} kWh</strong></div></div>
+              <div className="resample-note"><Clock3 size={17} /><p><strong>{sourceInfo.cadenceMinutes}-minute source → hourly energy</strong><br />Quarter-hour load readings are summed. Weather, occupancy and irradiance readings are averaged; solar generation is summed.</p></div>
+              <button className="upload-card" disabled={busy} onClick={() => fileInput.current?.click()}><Upload size={23} /><strong>Choose another CSV</strong><span>Accepts the included dataset schema or timestamp, load_kwh, temperature_c and humidity columns.</span><small>15-minute or hourly · at least 600 hourly readings after aggregation · up to 25 MB</small></button>
+            </section>
+            <section className="panel"><div className="panel-title"><div><span className="eyebrow">FEATURE AVAILABILITY</span><h2>Optional context by field</h2></div><CloudSun size={21} /></div>
+              <label className="context-toggle"><div><strong>Use weather, occupancy and solar context</strong><p>Values from the previous hour only, with missingness indicators.</p></div><input type="checkbox" checked={includeContext} disabled={busy} onChange={event => { setIncludeContext(event.target.checked); runExperiment(rows, event.target.checked); }} /></label>
+              <div className="quality-list">{[
+                ['Temperature', summary.missing.temperature, Thermometer],
+                ['Relative humidity', summary.missing.humidity, Droplets],
+                ['Occupancy', summary.missing.occupancy, Activity],
+                ['Irradiance', summary.missing.irradiance, Sun],
+                ['Solar generation', summary.missing.pv, Zap],
+              ].map(([label, missing, Icon]: any) => <div className="quality-row" key={label}><Icon size={16} /><span>{label}</span><div className="quality-track"><i style={{ width: `${100 - (missing as number) / summary.count * 100}%` }} /></div><strong>{fmt((1 - (missing as number) / summary.count) * 100, 0)}%</strong><small>available</small></div>)}</div>
+              <div className="info-box"><ShieldCheck size={18} /><p>Missing context is filled using training-period medians and marked with a missing-value flag. The final test period is not used to estimate those medians.</p></div>
+            </section>
+          </div>
+          <section className="panel"><div className="section-heading"><div><span className="eyebrow">DATA PREVIEW</span><h2>First hourly observations</h2><p>Times use the dataset’s local clock (IST).</p></div><span className="status-pill"><i />{rows.length.toLocaleString()} rows loaded</span></div>
+            <div className="table-wrap"><table><thead><tr><th>Timestamp (IST)</th><th>Load (kWh)</th><th>Temperature</th><th>Humidity</th><th>Occupancy</th><th>Solar generation (kWh)</th></tr></thead><tbody>{rows.slice(0, 8).map(row => <tr key={row.timestamp}><td>{clockLabel(row.timestamp)}</td><td>{fmt(row.load, 3)}</td><td>{row.temperature == null ? 'Missing' : `${fmt(row.temperature)} °C`}</td><td>{row.humidity == null ? 'Missing' : `${fmt(row.humidity, 1)}%`}</td><td>{row.occupancy == null ? 'Missing' : fmt(row.occupancy, 2)}</td><td>{row.pv == null ? 'Missing' : fmt(row.pv, 3)}</td></tr>)}</tbody></table></div>
+          </section>
+          <section className="panel data-contract"><h2>CSV structure</h2><p>For 15-minute data, use <code>Time</code> and <code>household_load(kWh)</code> from the supplied file. For a clean hourly file, use <code>timestamp</code> and <code>load_kwh</code>. Optional columns include <code>temperature_c</code>, <code>relative_humidity_pct</code>, <code>occupancy_index</code>, <code>irradiance_wm2</code> and <code>pv_kwh</code>. Timestamps must be complete, ascending and evenly spaced.</p></section>
+        </>}
+
+        {result && page === 'Model comparison' && <>
+          <div className="two-col">
+            <section className="panel"><div className="panel-title"><div><span className="eyebrow">MODEL STACK</span><h2>Three learners, one validation blend</h2></div><Layers3Icon /></div>
+              <div className="model-flow"><div>Calendar features{includeContext && ' + lagged context'}</div><span>↓</span><div className="model-chip-row"><b>Linear</b><b>Forest</b><b>Boosting</b></div><span>↓</span><div>Nonnegative weighted average</div><span>↓</span><div className="flow-output">Hourly demand forecast</div></div>
+              <p className="muted">The models follow the paper’s Linear Regression + Random Forest + XGBoost structure. Browser-local histogram trees keep training responsive; tree depth and split search are constrained for this lightweight implementation.</p>
+            </section>
+            <section className="panel"><div className="panel-title"><div><span className="eyebrow">TIME-ORDERED VALIDATION</span><h2>Hold the future back</h2></div><ShieldCheck size={20} /></div>
+              <div className="split-bar"><span style={{ flex: 64 }}>64% Train</span><span style={{ flex: 16 }}>16% Validation</span><span style={{ flex: 20 }}>20% Test</span></div>
+              <div className="split-stats"><div><span>Train</span><strong>{result.split.train.toLocaleString()}</strong></div><div><span>Validation</span><strong>{result.split.validation.toLocaleString()}</strong></div><div><span>Test</span><strong>{result.split.test.toLocaleString()}</strong></div></div>
+              <p className="muted small">Training ends {clockLabel(result.trainEnd)} IST. The untouched test block starts {clockLabel(result.testStart)} IST.</p>
+              <div className="validation-note"><Check size={16} /><span>Weights selected on validation RMSE: {result.weights.map((weight: number) => `${Math.round(weight * 100)}%`).join(' / ')}.</span></div>
+            </section>
+          </div>
+          <section className="panel"><div className="section-heading"><div><span className="eyebrow">HELD-OUT RESULTS</span><h2>Scores on the final 20%</h2><p>{result.points.length.toLocaleString()} observations · lower MAE / RMSE is better · higher R² is better</p></div><button className="button" onClick={exportReport}><ArrowDownToLine size={15} />Download report</button></div>
+            <div className="table-wrap"><table><thead><tr><th>Model</th><th>MAE (kWh)</th><th>RMSE (kWh)</th><th>R²</th><th>MAPE</th><th>Role</th></tr></thead><tbody>{result.metrics.map((metric: any) => <tr className={metric.name === 'Weighted ensemble' ? 'highlight' : ''} key={metric.name}><td><strong>{metric.name}</strong></td><td>{fmt(metric.mae)}</td><td>{fmt(metric.rmse)}</td><td>{fmt(metric.r2, 3)}</td><td>{metric.mape == null ? '—' : `${fmt(metric.mape, 1)}%`}</td><td>{metric.name === 'Weighted ensemble' ? 'Validation-selected blend' : metric.name.includes('baseline') || metric.name.includes('yesterday') ? 'Reference baseline' : 'Base learner'}</td></tr>)}</tbody></table></div>
+            <p className="muted small">The hybrid is not guaranteed to outperform each base model. MAPE is sensitive when actual demand is close to zero.</p>
+          </section>
+          <section className="panel settings-panel"><div><span className="eyebrow">IMPLEMENTATION SETTINGS</span><h2>Browser-local model configuration</h2></div><div className="setting-cards"><div><strong>Linear Regression</strong><span>Standardized least-squares fit</span></div><div><strong>Random Forest</strong><span>100 bootstrap trees · depth cap 12</span></div><div><strong>XGBoost-style boosting</strong><span>100 depth-6 trees · learning rate 0.30</span></div><div><strong>Weight selection</strong><span>Validation RMSE · 0.02 weight increments</span></div></div><p className="muted small">These compact learners represent the paper’s modeling approach; exact XGBoost library behavior and its unrestricted Random Forest defaults are not reproduced in the browser.</p></section>
+        </>}
+
+        {result && page === 'Seasonality' && seasonality && <>
+          <section className="metrics season-metrics"><MetricCard label="Mean hourly energy" value={fmt(summary?.meanLoad)} unit="kWh" detail="Across the complete household series" icon={Gauge} tone="metric-accent" /><MetricCard label="Weekday mean" value={fmt(seasonality.dayTypes[0])} unit="kWh" detail="Monday through Friday" icon={CalendarDays} /><MetricCard label="Weekend mean" value={fmt(seasonality.dayTypes[1])} unit="kWh" detail="Saturday and Sunday" icon={Activity} /><MetricCard label="Peak hour" value={`${seasonality.hours.indexOf(Math.max(...seasonality.hours)).toString().padStart(2, '0')}:00`} unit="IST" detail={`${fmt(Math.max(...seasonality.hours))} kWh average`} icon={Clock3} /></section>
+          <div className="two-col">
+            <section className="panel seasonal-panel"><div className="section-heading"><div><span className="eyebrow">INTRADAY PROFILE</span><h2>Average demand by hour</h2><p>Each bar averages all matching hours in the dataset.</p></div><Clock3 size={20} /></div><MiniBars values={seasonality.hours} labels={Array.from({ length: 24 }, (_, i) => i % 3 === 0 ? String(i).padStart(2, '0') : '')} emphasis={seasonality.hours.indexOf(Math.max(...seasonality.hours))} /><div className="chart-axis-note">Hour of day (IST) · average hourly energy in kWh</div></section>
+            <section className="panel seasonal-panel"><div className="section-heading"><div><span className="eyebrow">SEASONAL PROFILE</span><h2>Average demand by month</h2><p>Shows within-year variation in the supplied 2023–2024 series.</p></div><Sun size={20} /></div><MiniBars values={seasonality.months} labels={['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']} emphasis={seasonality.months.indexOf(Math.max(...seasonality.months))} /><div className="chart-axis-note">Calendar month · average hourly energy in kWh</div></section>
+          </div>
+          <section className="panel weekday-panel"><div className="section-heading"><div><span className="eyebrow">WEEKLY PROFILE</span><h2>Weekday and weekend pattern</h2><p>Descriptive averages from the full dataset, separate from the test metrics.</p></div><CalendarDays size={20} /></div><div className="weekday-bars">{seasonality.weekdays.map((value: number, index: number) => <div key={index}><span>{['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][index]}</span><div><i style={{ width: `${value / Math.max(...seasonality.weekdays) * 100}%` }} /></div><strong>{fmt(value)} kWh</strong></div>)}</div><div className="info-box"><CircleHelp size={18} /><p>Seasonal charts describe this household series; they do not establish city-wide or building-to-building generalization.</p></div></section>
+        </>}
+
+        {result && page === 'Methodology' && <Methodology onExport={exportReport} />}
+        <footer><span><Zap size={13} /> GridLens · energy forecasting research lab</span><span>Research-inspired · results from your data</span></footer>
+      </main>
+    </div>
+  </div>;
+}
+
+function Layers3Icon() {
+  return <BarChart3 size={20} />;
+}

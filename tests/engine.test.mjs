@@ -1,24 +1,47 @@
 import assert from 'node:assert/strict';
-import {demo,run,parseCSV,csv,metrics} from '../lib/engine.mjs';
-const rows=demo(),a=run(rows),b=run(rows);
-assert.deepEqual(a,b,'Seeded training must be reproducible');
-assert.equal(a.split.reduce((s,x)=>s+x,0),rows.length-168);
-assert.ok(a.results.every(r=>Number.isFinite(r.mae)&&Number.isFinite(r.rmse)));
-assert.equal(parseCSV(csv(rows)).length,1680);
-assert.equal(parseCSV(csv(rows.slice(0,504))).length,504,'Minimum accepted length');
-assert.throws(()=>parseCSV(csv(rows.slice(0,503))),/504/);
-const altered=structuredClone(rows);const index=a.points[0].index;altered[index].load+=100;
-const changed=run(altered);
-assert.equal(a.points[0].pred,changed.points[0].pred,'Current target cannot leak into its prediction');
-assert.equal(a.q,changed.q,'Test labels cannot change calibration');
-const later=structuredClone(rows);later[later.length-1].load+=50;
-assert.deepEqual(a.points.map(p=>p.pred),run(later).points.map(p=>p.pred),'Last test target cannot affect any test prediction');
-assert.equal(metrics([0,2],[1,1]).mape,50);assert.equal(metrics([0],[1]).mape,null);
-const missing=csv(rows).split('\n');let cols=missing[10].split(',');cols[1]='';missing[10]=cols.join(',');const filled=parseCSV(missing.join('\n'));assert.ok(filled[9].imputed);assert.equal(filled[9].load,filled[8].load);
-const longGap=csv(rows).split('\n');for(let k=10;k<15;k++){let c=longGap[k].split(',');c[1]='';longGap[k]=c.join(',');}assert.throws(()=>parseCSV(longGap.join('\n')),/4 consecutive/);
-const duplicate=csv(rows).split('\n');duplicate[2]=duplicate[1];assert.throws(()=>parseCSV(duplicate.join('\n')),/ascending/);
-const noExo=rows.map(r=>({...r,temperature:null,pv:null}));assert.ok(Number.isFinite(run(noExo,false).next));
-assert.ok(Number.isFinite(run(demo('residential')).next));
-const negative=csv(rows).split('\n');const nc=negative[10].split(',');nc[1]='-1';negative[10]=nc.join(',');assert.throws(()=>parseCSV(negative.join('\n')),/between/);
-console.log('PASS: determinism, split sizes, CSV minimum/roundtrip, current/future leakage, calibration isolation, zero MAPE, missing data, long gaps, duplicate timestamps, negative loads, load-only, residential scenario.');
-console.log(JSON.stringify({default:a.results,coverage:a.coverage},null,2));
+import { readFileSync } from 'node:fs';
+import { parseCSV, runExperiment, seasonalSummary, summarizeRows } from '../lib/engine.mjs';
+
+const asset = readFileSync(new URL('../public/data/household-hourly.csv', import.meta.url), 'utf8');
+const included = parseCSV(asset);
+assert.equal(included.sourceRows, 17544);
+assert.equal(included.rows.length, 17544);
+assert.equal(included.cadenceMinutes, 60);
+assert.equal(included.rows[0].timestamp, '2023-01-01T00:00');
+assert.equal(included.rows[0].load, 0.269423);
+assert.equal(included.rows[0].humidity, 69.2251);
+assert.equal(included.rows.at(-1).humidity, null, '2024 humidity gaps remain visible');
+assert.equal(summarizeRows(included.rows).missing.humidity, 8784);
+assert.equal(seasonalSummary(included.rows).hours.length, 24);
+
+const quarters = ['timestamp,load_kwh,temperature_c,relative_humidity_pct', ...Array.from({ length: 600 * 4 }, (_, index) => {
+  const timestamp = new Date(Date.UTC(2024, 0, 1) + index * 15 * 60_000).toISOString().slice(0, 16);
+  const hour = Math.floor(index / 4);
+  const quarterLoad = 0.4 + 0.08 * Math.sin(hour / 24 * Math.PI * 2) + 0.02 * Math.cos(hour / 168 * Math.PI * 2);
+  return `${timestamp},${quarterLoad},${20 + Math.sin(hour / 24)},${60 + Math.cos(hour / 24)}`;
+})].join('\n');
+const parsed = parseCSV(quarters);
+assert.equal(parsed.sourceRows, 2400);
+assert.equal(parsed.cadenceMinutes, 15);
+assert.equal(parsed.rows.length, 600);
+assert.ok(Math.abs(parsed.rows[0].load - 1.68) < 1e-10, 'quarter-hour energy is summed into hourly kWh');
+assert.ok(Math.abs(parsed.rows[0].temperature - 20) < 1e-10, 'weather context is averaged within the hour');
+
+const result = runExperiment(parsed.rows, false);
+assert.deepEqual(result.split, { train: 383, validation: 96, test: 120 });
+assert.equal(result.split.train + result.split.validation + result.split.test, parsed.rows.length - 1);
+assert.equal(result.points.length, 120);
+assert.ok(result.metrics.every(metric => Number.isFinite(metric.mae) && Number.isFinite(metric.rmse) && Number.isFinite(metric.r2)));
+assert.ok(result.weights.every(weight => weight >= 0 && weight <= 1));
+assert.ok(Math.abs(result.weights.reduce((sum, weight) => sum + weight, 0) - 1) < 1e-10);
+assert.equal(result.points[0].timestamp, result.testStart);
+
+const changedTestTarget = structuredClone(parsed.rows);
+const firstTestIndex = parsed.rows.findIndex(row => row.timestamp === result.points[0].timestamp);
+changedTestTarget[firstTestIndex].load += 30;
+const rerun = runExperiment(changedTestTarget, false);
+assert.equal(result.points[0].forecast, rerun.points[0].forecast, 'held-out targets do not affect their forecasts');
+assert.deepEqual(result.weights, rerun.weights, 'held-out targets do not influence validation weight selection');
+
+assert.throws(() => parseCSV(quarters.replace('2024-01-01T00:15', '2024-01-01T00:00')), /unique and ascending|complete quarter-hour/);
+console.log('PASS: included data, quarter-hour aggregation, data quality, model split, deterministic validation blend, and held-out isolation.');

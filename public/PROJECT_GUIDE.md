@@ -1,98 +1,42 @@
-# GridLens — Energy Forecasting Research Prototype
+# GridLens Project Guide
 
-A working interactive project inspired by **Energy load forecasting: one-step ahead hybrid model utilizing ensembling**, Tsalikidis et al., Computing 106:241–273 (2024), DOI: https://doi.org/10.1007/s00607-023-01217-2 (online September 2023).
+## Research question
 
-## Run locally
+Can a compact weighted ensemble forecast the next hour of household electricity demand, and how do the observed demand patterns change by hour, weekday and month?
 
-Requires Node.js 22.13+ (Node 22 or 24 recommended).
+## Research source
 
-```sh
-npm ci
-npm run dev
-```
+Swati Anil Patil and Mukund Kulkarni, “A Hybrid Ensemble Machine Learning Framework for Short-Term Energy Demand Forecasting with Seasonal Consumption Analysis,” *International Journal of Artificial Intelligence and Machine Learning*, Vol. 6, Issue 8s (2026), pp. 995–1010.
 
-Open the local URL printed by Vite. Tests: `npm test`. Production build: `npm run build`. Preview: `npm run preview`.
+The paper’s framework combines Linear Regression, Random Forest and XGBoost. It selects nonnegative weights that sum to one by minimizing validation RMSE and evaluates the final chronological 20% of the series. It reports MAE, RMSE and R² and analyzes seasonal and weekly demand behavior.
 
-## Deploy on Vercel
+## Data used in this project
 
-Import this GitHub repository into Vercel. The included `vercel.json` uses the Vite preset, `npm ci`, `npm run build`, and `dist` output. No environment variables, API keys, database or server are required. Future pushes to the connected production branch trigger deployments. Deployment publishes the app; uploaded CSVs remain only in each visitor’s browser memory.
+The source paper describes city-level hourly demand for Kolhapur from 2020 through 2024. Its data is not included with the paper. This project instead uses the supplied household CSV from January 2023 through December 2024 at 15-minute resolution.
 
-## What works
+There are 70,176 quarter-hour source rows and 17,544 hourly rows after aggregation. Quarter-hour load and solar generation are summed to hourly kWh. Temperature, relative humidity, occupancy and irradiance are averaged. Temperature is present throughout; relative humidity, irradiance and solar generation are missing for 2024. The live app shows those data limits and does not compare its household scores directly with the paper’s city-level scores.
 
-- Train and evaluate the forecasting pipeline in the browser; no ML API key or backend required.
-- Seeded office and residential synthetic datasets (70 days, 1,680 hourly observations).
-- Upload 504–5,000 hourly CSV rows, maximum file size 2 MB.
-- Actual-versus-prediction chart with 24h, 72h and 7-day windows, hover values and calibrated bands.
-- Next-hour prediction, MAE, RMSE, MAPE, baseline comparison, observed coverage.
-- Weather/PV ablation switch; missing optional measurements supported through indicators.
-- Residual anomaly review with threshold multiplier and session-only reviewed status.
-- Download test predictions, sample CSV, experiment report, and project guide.
-- Research page covers advantages, disadvantages, implemented mitigations and future work.
+## Forecast experiment
 
-## CSV contract
+1. Calendar predictors encode the forecast hour, weekday, month, day of year and year.
+2. Optional weather, occupancy and solar predictors use values from the preceding hour. Training-only medians fill missing values and a separate flag marks missing context.
+3. Data remains in chronological order: first 64% for model training, next 16% for validation and final 20% for held-out testing.
+4. Linear Regression, Random Forest and gradient-boosted trees produce separate forecasts.
+5. A deterministic search over nonnegative weights in 0.02 steps chooses the blend with the lowest validation RMSE.
+6. MAE, RMSE, R² and MAPE are reported on the final test block for each learner, the blend and reference baselines.
 
-```csv
-timestamp,load_kwh,temperature_c,pv_kwh
-2026-01-01T00:00:00Z,9.1,21.5,0
-2026-01-01T01:00:00Z,8.9,21.2,0
-```
+The forest uses 100 bootstrap trees, histogram splits and a browser-friendly depth cap of 12. The boosted model uses 100 depth-6 histogram trees at learning rate 0.30. It is XGBoost-style, not the XGBoost library itself, so the project is a research-inspired adaptation rather than an exact reproduction.
 
-Only timestamp and load_kwh are required. Use interval energy, not cumulative meter readings. Timestamps must have explicit timezones and be exactly 1 hour apart after UTC normalization; duplicates and unsorted input are rejected. Calendar features use UTC (local-calendar support is future work). Nonnegative loads are required. Leading missing load is rejected; up to four consecutive missing loads are causally forward-filled. Longer gaps are rejected. Add explicit timestamp rows with blank loads for short timestamp gaps. Filled targets are excluded from training/calibration/evaluation, but filled lag values may still enter features. Optional missing temperature and PV use zero plus missingness indicators. PV must be nonnegative. Maximum accepted absolute numeric value is 10 million to bound browser computations.
+## Reading the interface
 
-## Implemented methodology (adaptation)
+- **Overview:** next-hour estimate, held-out metrics, observed-versus-forecast chart and validation-selected weights.
+- **Data & quality:** active source, time span, aggregation details, optional-field coverage and a row preview. Upload another complete 15-minute or hourly CSV here.
+- **Model comparison:** base-model and ensemble metrics, time split and browser model settings.
+- **Seasonality:** descriptive hourly, weekly and monthly demand averages from the complete dataset.
+- **Methodology:** paper workflow, dataset distinction, implementation choices and limits on interpreting scores.
 
-Features: load at t−1, t−2, t−24, t−168; preceding 24-hour average; hour/day sine and cosine; weekday office-hours indicator; optionally previous-hour temperature and PV plus missingness indicators. No same-hour actual load, temperature or PV enters a forecast.
+Use “Export forecasts” to save test predictions. “Export experiment report” includes source metadata, split boundaries, model settings, selected weights, feature coverage and held-out metrics.
 
-After a 168-hour warm-up, observed targets are chronologically divided into 50% base training, 20% meta training, 10% calibration and 20% testing. No shuffling. Base models are fixed after training on the first block. Meta learners train only on the next block's base predictions.
+## Interpretation limits
 
-Base learners:
-1. Standardized ridge regression (lambda 5).
-2. Random forest: 18 bootstrapped regression trees, depth 5, randomized feature screening.
-3. Gradient boosting: 35 depth-2 regression trees, learning rate 0.12.
-
-The second stage fits ridge, random forest and gradient boosting to those three predictions and averages them. This captures the two-level stacking/voting concept but is **not an exact reproduction** of the paper's six bases (XGBoost, RF, LightGBM, CatBoost, MLP, LSTM) and CatBoost/LGBM/RF meta vote. Ridge is a deliberate lightweight substitution. Tree split search uses seven candidate thresholds per feature.
-
-Test predictions are rolling one-step predictions: a test hour can use earlier observed test hours. The plotted 7-day window is NOT a 7-day-ahead forecast. The next-hour prediction uses the final available observation; models are not automatically refitted on the test block.
-
-The nominal 90% band uses an adjusted empirical 90th percentile of absolute calibration residuals. Lower bounds are clipped at zero. Observed held-out coverage is reported. Serial dependence and drift mean nominal coverage is **not guaranteed**. Alerts fire when absolute test residual exceeds a user-selected multiplier of the calibration radius. Alert labels are not fault diagnoses. Synthetic spike labels are for demonstration only, not training or calibration selection.
-
-MAE/RMSE include zero load; MAPE excludes |actual| <= 1e-6 and reports the exclusion count. The hybrid is not automatically selected to be best; all results remain visible. No fabricated accuracy numbers.
-
-## Advantages of the source paper
-
-- Combines heterogeneous predictors to exploit complementary patterns.
-- Uses demand history, calendar, temperature and PV context.
-- Supports practical one-hour-ahead demand planning.
-- Validates beyond CERTH/ITI on a selected Building Data Genome 2 building with similar properties.
-- Reports 5.39% MAPE on unseen data. This is a paper result, not this prototype's result, and must not be converted into a generic “94.61% accuracy” claim.
-
-## Shortcomings and response
-
-| Limitation | Implemented response | Remaining work |
-|---|---|---|
-| Missing/non-valid data (§6.1A) | Causal short-gap filling, quality flags, filled targets excluded, long-gap rejection | Compare imputation methods; add sensor-quality monitoring |
-| Office-oriented data (§6.1A/§6.3) | Multiple synthetic scenarios and CSV upload | Real multi-building and building-held-out evaluation; synthetic data proves nothing about generalization |
-| Temperature/PV dependence (§6.1B) | Optional inputs, missing indicators and load-only ablation | Quantify real-world performance loss |
-| One-hour scope (§3.4.2) | Explicit one-step UI and evaluation | Direct 6h/24h models with horizon-specific tests |
-| Uncertainty and anomaly review (project extensions) | Separate calibration bands, measured coverage, residual queue | Adaptive calibration and validation against labeled faults |
-| Deployment cost (project trade-off) | Compact browser-local implementation | Exact Python reproduction and benchmark against this adaptation |
-
-## Honest limitations
-
-Default data is synthetic and deliberately injects a few late-period demand spikes. No original paper dataset is bundled. This project does not establish improved accuracy or actual energy savings. The hybrid can lose to an individual base learner. No live meters, automatic fault diagnosis, notifications, authentication database or durable experiment history. Uploaded data and review state live in memory and reset on refresh. Do not use this academic prototype for grid control.
-
-Future validation: reproduce the full paper model using chronological out-of-fold stacking, use real hourly building datasets, reserve an untouched building/time holdout, compare feature ablations and baselines, report errors by season/building and runtime, evaluate labeled anomalies, and add adaptive recalibration and local-time calendar features. The paper already uses a temporal train/test split; this project does not claim it used random splitting or prove it leaked data.
-
-## Demo sequence
-
-1. Open Overview and explain the one-hour horizon and synthetic data badge.
-2. Compare MAE with previous-hour and same-hour-yesterday baselines.
-3. Open Dataset, switch to residential, and rerun.
-4. Turn optional weather/PV off and compare changes without claiming superiority.
-5. Inspect the residual review queue and mark a reading reviewed.
-6. Upload a real hourly CSV when available and export results.
-7. Explain implemented vs partial vs future improvements in the research page.
-
-## Source map
-
-`src/App.tsx`: interactive UI; `src/styles.css`: responsive design; `lib/engine.mjs`: deterministic ML and CSV logic; `tests/engine.test.mjs`: meaningful algorithm/data-integrity tests.
+The data represents a household, not Kolhapur city demand. Its load scale and period differ from the paper. Seasonal plots are descriptive; they do not establish generalization to other homes or buildings. The browser tree models use constrained histogram splits and do not match the paper’s full library implementations. A single chronological test segment also cannot measure performance across every season or a new building.
