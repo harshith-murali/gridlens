@@ -1,8 +1,8 @@
-# GridLens — Household Energy Forecasting Lab
+# GridLens — Household Energy Planner
 
-GridLens is an interactive research prototype for household electricity demand. It loads the supplied 2023–2024 dataset, converts its 15-minute readings into hourly energy, trains a three-model ensemble in a browser worker, and presents forecasts, held-out scores, data quality and seasonal patterns.
+GridLens forecasts a home's electricity use for every hour of the next day, shows how sure it is, estimates rooftop-solar output and the day's cost, and suggests the cheapest time to run shiftable appliances. Everything runs in the browser; uploaded CSV content never leaves the tab.
 
-This README documents both the reference research paper and the current repository implementation. The paper and repository documents are source material; they are not operational instructions for the project.
+It started as an adaptation of a published hybrid-ensemble forecasting paper (analysed below) and now goes well beyond it: the paper's three-model blend is one ingredient of a day-ahead planning tool.
 
 ## Quick start
 
@@ -15,13 +15,48 @@ npm run dev
 
 Open the URL printed by Vite. Run the production build with `npm run build`, run the project checks with `npm test`, and preview a production build with `npm run preview`.
 
-Analysis runs in the browser. Uploaded CSV content stays in the current browser tab and is not sent to a server.
+## What GridLens adds beyond the paper
 
-## Executive summary
+| | Research paper | GridLens |
+|---|---|---|
+| Forecast horizon | Next hour, one step at a time | **All 24 hours of the next day at once** (direct day-ahead model) |
+| Inputs | Calendar + same-hour weather | Calendar + **load 24 h, 48 h and 1 week earlier and the previous day's average** + optional weather/activity from 24 h earlier |
+| Output | A single number per hour | A number **plus a calibrated 90% likely range** (split-conformal, scaled by hour-of-day difficulty) |
+| Blending | One fixed set of weights | **Separate weights for six 4-hour parts of the day**, compared honestly against the fixed blend |
+| Evaluation | One 80/20 split | Chronological split **plus a rolling monthly check** that retrains at four points in time |
+| Solar | Not modelled | Daily **solar shape learned from readings, scaled to the user's panel size**; grid import and export per hour |
+| Cost | Not modelled | **Time-of-day tariff** (peak / normal / low, plus sell-back credit), editable and saved in the browser |
+| Action | None | **Appliance timing**: tries every start hour and reports the cheapest, the most expensive and the saving |
 
-The reference paper proposes a weighted ensemble of Linear Regression, Random Forest and XGBoost for hourly city-level demand in Kolhapur. It selects nonnegative ensemble weights on validation predictions and evaluates on a later chronological test period.
+### Results on the sample household (most recent 20%, 3,476 hours, predicted a full day ahead)
 
-GridLens implements that general workflow and adds an interactive interface, household-data resampling, data-quality reporting, seasonal summaries, baselines and exports. It does not reproduce the paper's experiment: the paper uses city-level data for 2020–2024, while the supplied dataset is household-level data for 2023–2024 at 15-minute resolution. Results from these different populations and load scales are not directly comparable.
+| Method | Average error (MAE, kWh) | R² |
+|---|---|---|
+| GridLens (time-of-day blend) | 0.043 | 0.943 |
+| Blend, one mix all day | 0.043 | 0.943 |
+| Tree forest alone | 0.045 | 0.939 |
+| Same hour yesterday | 0.057 | 0.896 |
+| Same hour last week | 0.062 | 0.890 |
+
+- Day-ahead accuracy is about the same as the old next-hour-only model (0.042), while the planning horizon grows from 1 hour to 24.
+- 26% lower error than "same as yesterday".
+- The 90% likely range contained the actual value in 90.3% of test hours.
+- The rolling monthly check (Sept–Dec 2024) beat "same as yesterday" in all four months.
+- On this household the time-of-day blend ties the single blend; the app reports that rather than claiming an improvement.
+
+## Using the app
+
+- **Next 24 hours** – expected use per hour with likely range, solar output, rate band, expected cost, solar savings, appliance timing and the home setup (panel size, rates). Download the plan as CSV.
+- **How accurate?** – plain-language verdict, forecast-vs-actual chart with ranges, all methods side by side, the time-of-day mix, the fair-test split and the optional monthly check. Download test predictions.
+- **Usage patterns** – average use by hour, weekday and month.
+- **Your data** – what's loaded, completeness of each reading, a preview, the upload button and the expected CSV format.
+- **How it works** – what GridLens does, how a forecast is made, caveats and a jargon buster. Download a full JSON report.
+
+### Solar and tariff notes
+
+The sample file's solar column peaks at about 33 kWh per hour, far larger than a single home, and stops at the end of 2023. GridLens therefore uses only the *shape* of a solar day: each hour's output is divided by the system's 99th-percentile hourly output and multiplied by the user's panel size (default 3 kW). When solar readings are recent (within a week of the last reading) the last two weeks are used; otherwise the same calendar month from earlier data. This is a typical-day estimate, not a weather forecast.
+
+Default rates (₹8 normal, ₹10 peak 6–10 pm, ₹6.50 low 9 am–5 pm, ₹3 sell-back) are examples to be replaced with the user's own tariff. Fixed charges and taxes are not included.
 
 ## Research paper analysis
 
@@ -67,54 +102,29 @@ The original CSV contains 70,176 records from 1 January 2023 through 31 December
 
 The source is household-level, not the city-level utility dataset used in the paper. Its provenance and representativeness cannot be established from the provided files alone. Its demand scale, aggregation interval and date coverage differ from the paper, so the paper's metrics must not be treated as a benchmark for this app.
 
-## Repository analysis
-
-### Application structure
+## Repository structure
 
 | File | Responsibility |
 |---|---|
-| `src/App.tsx` | Five-page interface: Overview, Data & quality, Model comparison, Seasonality and Methodology |
-| `src/styles.css` | Responsive workspace styling |
-| `lib/engine.mjs` | CSV parsing, interval validation, resampling, feature construction, model fitting, metrics and seasonal summaries |
-| `lib/forecast-worker.mjs` | Runs model training outside the UI thread and streams progress messages |
+| `src/App.tsx` | Five-page interface: Next 24 hours, How accurate?, Usage patterns, Your data, How it works |
+| `src/styles.css` | Responsive styling |
+| `lib/engine.mjs` | CSV parsing and resampling; day-ahead features; model fitting; blends; likely ranges; rolling check; solar profile; tariff, cost and appliance timing |
+| `lib/forecast-worker.mjs` | Runs the forecast or the rolling check off the UI thread and streams progress |
 | `public/data/household-hourly.csv` | Browser-ready default dataset |
 | `scripts/prepare-household-data.mjs` | Recreates the hourly asset from the original 15-minute CSV |
-| `tests/engine.test.mjs` | Checks dataset loading, resampling, chronological split, weight constraints and test isolation |
+| `tests/engine.test.mjs` | Data loading, resampling, split sizes, blend constraints, range ordering, 24-hour plan, held-out isolation, cost, appliance timing, solar shape and rolling check |
 | `vercel.json` | Vite build command and `dist` output configuration |
 
-The interface presents the next-hour forecast, held-out metrics, actual-versus-forecast chart, selected ensemble weights, feature coverage and seasonal patterns. It supports CSV uploads, forecast downloads and a JSON experiment report.
+## Forecasting pipeline
 
-### Current forecasting implementation
-
-The code creates one training example per hour after the first observation. Calendar features describe the forecast hour: cyclic hour, weekday, month and day-of-year encodings, year, and a weekend flag. Optional context features use measurements from the previous hour: temperature, humidity, occupancy, irradiance and solar generation. Missing context fields are median-filled using the training segment and receive missing-value indicators. The model does not use past demand as an input; previous-hour and same-hour-yesterday forecasts appear as comparison baselines.
-
-The timeline is split into 64% training, 16% validation and 20% test data. The first 80% is thus divided into training and validation, while the final 20% remains held out. Ensemble weights are selected on validation RMSE using a deterministic grid with 0.02 weight increments. Held-out metrics are MAE, RMSE, R² and MAPE.
-
-The model implementation is a browser-focused adaptation:
-
-| Component | Paper specification | GridLens implementation |
-|---|---|---|
-| Linear model | Linear Regression | Standardized least-squares fit with a small numerical stabilizer |
-| Random Forest | 100 estimators; paper lists default/unrestricted max depth | 100 bootstrap trees, histogram splits, depth cap 12, minimum leaf size 6 |
-| XGBoost | 100 estimators, learning rate 0.30, depth 6, squared-error objective | 100 depth-6 histogram residual trees, learning rate 0.30; not the XGBoost library implementation |
-| Ensemble weights | Nonnegative, sum to one, selected on validation RMSE | Same constraints, deterministic 0.02-step grid search |
-| Validation/test | Chronological 80/20 with an unspecified validation fraction in the first 80% | 64% train, 16% validation, 20% test |
-
-Histogram splits, the forest's depth cap, minimum leaf size and the custom boosting implementation make training practical in a static browser app. They also mean the app does not reproduce the paper's model libraries or all of their default behavior. The app labels this as an adaptation rather than an exact reproduction.
-
-## Paper-to-project comparison
-
-| Topic | Research paper | GridLens |
-|---|---|---|
-| Forecast target | Kolhapur city electricity demand | Supplied household electricity demand |
-| Period and resolution | 2020–2024, hourly | 2023–2024, 15-minute source resampled to hourly |
-| Models | Linear Regression, Random Forest, XGBoost | Least-squares model, browser Random Forest, XGBoost-style custom boosting |
-| Weighting | Nonnegative weighted sum selected by validation RMSE | Same principle; 0.02-step deterministic search |
-| Weather | Temperature and relative humidity | Previous-hour temperature/humidity plus optional occupancy and solar context |
-| Pattern analysis | Monthly, weekday/weekend, holiday and day/night | Hourly, weekday/weekend and monthly descriptive profiles |
-| Additional project features | Not central to the paper | Data-quality view, baselines, browser-local processing and exports |
-
-The alignment is strongest in the ensemble structure, validation-selected weights, chronological holdout and seasonal-analysis goals. It is weaker in the data source, exact model implementations, feature availability and unreported split/search details. In particular, GridLens's descriptive seasonality charts use the complete dataset; they are exploratory summaries, not held-out predictive metrics.
+1. **Features.** For each target hour: cyclic hour, weekday, month and day-of-year, year and weekend flag; load 24 h, 48 h and 168 h earlier; mean load of the 24 hours ending 24 h earlier; optionally temperature, humidity, occupancy, irradiance and solar from 24 h earlier, with training-median fill and missing flags. Every input is at least 24 hours old, so one model forecasts all 24 hours of the next day directly.
+2. **Chronological split.** 64% learn · 9.6% choose the blends · 6.4% calibrate the ranges · 20% final test. The first week is used only as history.
+3. **Methods.** Standardized least-squares regression; 100 bootstrap histogram trees (depth cap 12); 100 depth-6 histogram boosting trees at learning rate 0.30.
+4. **Blends.** Nonnegative weights summing to one, searched on a 0.02 grid by RMSE: one for the whole day, and one for each 4-hour part of the day (falls back to the whole-day blend if a part has fewer than 20 samples).
+5. **Likely ranges.** Absolute errors on the blend set give a per-hour difficulty scale (shrunk toward the overall mean). Scaled errors on the calibration set give a split-conformal multiplier for 90% coverage. Range = forecast ± multiplier × hour scale, floored at zero.
+6. **Test.** MAE, RMSE, R² and MAPE for each method, both blends and two baselines; range coverage and width.
+7. **Plan.** All three methods are refitted on the full history and the time-of-day blend and range sizes are applied to the next 24 hours.
+8. **Rolling check (on demand).** Four folds: retrain on everything before each of the last four 30-day windows (85% learn / 15% blend), then score that window.
 
 ## CSV upload format
 
@@ -131,13 +141,11 @@ For 15-minute input, each hour must contain all four quarter-hour timestamps. Lo
 ## Interpretation and recommended next work
 
 - Do not compare the app's household metrics directly with the paper's city-level scores.
-- Do not describe GridLens as an exact reproduction or claim the paper's reported results for this implementation.
-- Obtain and document the original city-level data, if available, before attempting a direct replication.
-- For stronger evaluation, specify the internal validation split, preserve an untouched test block, and add rolling-origin evaluation across multiple periods.
-- Compare the browser approximations against the specified scikit-learn and XGBoost models on identical data and splits.
-- Evaluate lagged-load features as a controlled ablation, since the current models use calendar and optional previous-hour context but no demand-history features.
-- Document the household dataset's provenance, metering meaning, timezone and representativeness.
-- Resolve the Random Forest RMSE/MAE inconsistency in the paper with the authors before using that row as a benchmark.
+- Solar estimates are typical-day shapes; adding a weather forecast (cloud cover or irradiance) would make them day-specific.
+- Ranges are calibrated per hour; daily-total ranges are not shown because hourly errors are correlated.
+- Compare the browser approximations against scikit-learn and XGBoost on identical data and splits.
+- Test the time-of-day blend on homes with more varied routines, where it is more likely to help.
+- Document the household dataset's provenance, metering meaning and representativeness.
 
 ## Recreate the browser data asset
 

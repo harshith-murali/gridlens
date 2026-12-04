@@ -1,50 +1,63 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import {
-  Activity, ArrowDownToLine, ArrowRight, BarChart3, BookOpen, CalendarDays, Check,
-  ChevronRight, CircleHelp, Clock3, CloudSun, Database, Droplets, FlaskConical,
-  Gauge, LayoutDashboard, LoaderCircle, Play, ShieldCheck, Sun, Thermometer,
-  Upload, X, Zap, Lightbulb,
+  Activity, ArrowDownToLine, ArrowRight, BookOpen, CalendarClock, CalendarDays, ChartColumn, ChartLine, Check,
+  CircleHelp, Clock3, Database, Droplets, Gauge, House, Lightbulb, LoaderCircle, Play, PlugZap, RotateCcw,
+  ShieldCheck, SlidersHorizontal, Sparkles, Sun, Target, Thermometer, Upload, Wallet, X, Zap,
 } from 'lucide-react';
-// @ts-ignore The parsing and forecasting modules are shared with the browser worker.
-import { parseCSV, seasonalSummary, summarizeRows } from '../lib/engine.mjs';
+// @ts-ignore The forecasting module is shared with the browser worker.
+import { applianceOptions, defaultTariff, energyPlan, parseCSV, planCost, rateKind, seasonalSummary, solarProfile, summarizeRows, timeBlocks } from '../lib/engine.mjs';
 
-const navigation = [
-  ['Overview', LayoutDashboard, 'The forecast at a glance'],
-  ['Your data', Database, 'What was loaded and what is missing'],
-  ['Compare methods', BarChart3, 'Which prediction method did best'],
-  ['Usage patterns', CalendarDays, 'When electricity is used most'],
-  ['How it works', BookOpen, 'How the forecast is made'],
-] as const;
+type Page = 'Plan' | 'Accuracy' | 'Patterns' | 'Data' | 'How';
+type Tariff = typeof defaultTariff;
 
-const modelNames: Record<string, string> = {
+const pages: [Page, string, any, string][] = [
+  ['Plan', 'Next 24 hours', CalendarClock, 'Use, solar, cost and best times'],
+  ['Accuracy', 'How accurate?', Target, 'Tested on data it never saw'],
+  ['Patterns', 'Usage patterns', ChartColumn, 'When this home uses most'],
+  ['Data', 'Your data', Database, 'What is loaded and what is missing'],
+  ['How', 'How it works', BookOpen, 'Plain-language explanation'],
+];
+
+const appliances = [
+  { label: 'Washing machine', kwh: 1, hours: 2 },
+  { label: 'Dishwasher', kwh: 1.2, hours: 2 },
+  { label: 'Water heater', kwh: 2, hours: 1 },
+  { label: 'Water pump', kwh: 0.75, hours: 1 },
+  { label: 'E-scooter charging', kwh: 2, hours: 4 },
+  { label: 'Clothes iron', kwh: 1, hours: 1 },
+];
+
+const methodNames: Record<string, string> = {
   'Linear Regression': 'Simple trend line',
-  'Random Forest': 'Many decision trees (Random Forest)',
-  'XGBoost-style boosting': 'Step-by-step corrected trees (Boosting)',
-  'Weighted ensemble': 'Combined forecast',
-  'Previous hour baseline': 'Just repeat the last hour',
+  'Random Forest': 'Tree forest',
+  'XGBoost-style boosting': 'Boosting',
+  'Fixed mix': 'Blend · one mix all day',
+  'Time-of-day mix': 'GridLens forecast',
+  'Same hour yesterday': 'Guess: same as yesterday',
+  'Same hour last week': 'Guess: same as last week',
 };
-const friendly = (name: string) => modelNames[name] ?? name.replace(/^Same hour yesterday.*/i, 'Copy the same hour yesterday');
+const methodRole: Record<string, string> = {
+  'Linear Regression': 'One of the three methods',
+  'Random Forest': 'One of the three methods',
+  'XGBoost-style boosting': 'One of the three methods',
+  'Fixed mix': 'Same blend for every hour',
+  'Time-of-day mix': 'Blend tuned for each part of the day — what you see',
+  'Same hour yesterday': 'Common-sense guess, for reference',
+  'Same hour last week': 'Common-sense guess, for reference',
+};
+
+const rateLabels = { peak: 'Peak', normal: 'Normal', offPeak: 'Low' } as const;
 
 const fmt = (value: number | null | undefined, digits = 2) => Number.isFinite(value)
-  ? Number(value).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })
+  ? Number(value).toLocaleString('en-IN', { minimumFractionDigits: digits, maximumFractionDigits: digits })
   : '—';
-
-function clockLabel(value: string) {
-  const date = new Date(`${value}:00Z`);
-  return new Intl.DateTimeFormat('en-IN', {
-    timeZone: 'UTC', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: true,
-  }).format(date);
-}
-
-function fullDate(value: string) {
-  const date = new Date(`${value}:00Z`);
-  return new Intl.DateTimeFormat('en-IN', { timeZone: 'UTC', day: '2-digit', month: 'short', year: 'numeric' }).format(date);
-}
-
-function hourLabel(hour: number) {
-  const suffix = hour < 12 ? 'am' : 'pm';
-  return `${hour % 12 === 0 ? 12 : hour % 12} ${suffix}`;
-}
+const money = (value: number) => `${value < 0 ? '−' : ''}₹${fmt(Math.abs(value))}`;
+const toDate = (stamp: string) => new Date(`${stamp}:00Z`);
+const hourLabel = (hour: number) => `${hour % 12 === 0 ? 12 : hour % 12} ${hour < 12 ? 'am' : 'pm'}`;
+const clockLabel = (stamp: string) => new Intl.DateTimeFormat('en-IN', { timeZone: 'UTC', day: 'numeric', month: 'short', hour: 'numeric', hour12: true }).format(toDate(stamp));
+const dayLabel = (stamp: string) => new Intl.DateTimeFormat('en-IN', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(toDate(stamp));
+const shortDate = (stamp: string) => new Intl.DateTimeFormat('en-IN', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }).format(toDate(stamp));
+const monthName = (month: number) => ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][month];
 
 function saveFile(name: string, value: string, type = 'text/csv') {
   const url = URL.createObjectURL(new Blob([value], { type }));
@@ -55,131 +68,236 @@ function saveFile(name: string, value: string, type = 'text/csv') {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-/** A short plain-English explanation box. */
+function loadSettings() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('gridlens-settings') || '{}');
+    return { systemKw: Number.isFinite(saved.systemKw) ? saved.systemKw : 3, tariff: { ...defaultTariff, ...(saved.tariff || {}) } as Tariff };
+  } catch {
+    return { systemKw: 3, tariff: { ...defaultTariff } };
+  }
+}
+
+/* ---------- Small building blocks ---------- */
+
 function Explain({ children, title = 'What this means' }: { children: ReactNode; title?: string }) {
-  return <div className="explain"><Lightbulb size={17} /><div><strong>{title}</strong><p>{children}</p></div></div>;
+  return <div className="explain"><Lightbulb size={18} /><div><strong>{title}</strong><p>{children}</p></div></div>;
 }
 
-/** Inline help: a term with a hover/tap definition. */
 function Term({ children, tip }: { children: ReactNode; tip: string }) {
-  return <span className="term" tabIndex={0} title={tip}>{children}<CircleHelp size={12} /></span>;
+  return <span className="term" tabIndex={0} data-tip={tip}>{children}<CircleHelp size={13} /></span>;
 }
 
-function Chart({ points, windowSize }: { points: any[]; windowSize: number }) {
+function Stat({ label, value, unit, note, icon: Icon, tone = '' }: any) {
+  return <article className={`stat ${tone}`}>
+    <div className="stat-head"><span>{label}</span><Icon size={18} /></div>
+    <div className="stat-value">{value}{unit && <small>{unit}</small>}</div>
+    {note && <div className="stat-note">{note}</div>}
+  </article>;
+}
+
+function Card({ title, subtitle, icon: Icon, action, children, className = '' }: any) {
+  return <section className={`card ${className}`}>
+    {(title || action) && <header className="card-head">
+      <div>{title && <h2>{Icon && <Icon size={18} />}{title}</h2>}{subtitle && <p>{subtitle}</p>}</div>
+      {action}
+    </header>}
+    {children}
+  </section>;
+}
+
+function Segmented({ value, options, onChange, label }: any) {
+  return <div className="segmented" role="group" aria-label={label}>{options.map(([key, text]: any) => <button key={key} className={value === key ? 'on' : ''} onClick={() => onChange(key)}>{text}</button>)}</div>;
+}
+
+/* ---------- Charts ---------- */
+
+function PlanChart({ hours, tariff, hasSolar }: { hours: any[]; tariff: Tariff; hasSolar: boolean }) {
+  const [hover, setHover] = useState<number | null>(null);
+  const W = 1060; const H = 330; const L = 52; const R = 14; const T = 18; const B = 70;
+  const slot = (W - L - R) / hours.length;
+  const cx = (i: number) => L + slot * (i + 0.5);
+  const max = Math.max(...hours.flatMap(hour => [hour.upper, hour.solar]), 0.1) * 1.12;
+  const y = (value: number) => T + (1 - value / max) * (H - T - B);
+  const band = `${hours.map((hour, i) => `${i ? 'L' : 'M'}${cx(i)},${y(hour.upper)}`).join(' ')} ${[...hours].reverse().map((hour, j) => `L${cx(hours.length - 1 - j)},${y(hour.lower)}`).join(' ')} Z`;
+  const line = hours.map((hour, i) => `${i ? 'L' : 'M'}${cx(i)},${y(hour.load)}`).join(' ');
+  const selected = hover == null ? null : hours[hover];
+  return <div className="chart">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Predicted electricity use for each of the next 24 hours, with likely range, solar output and electricity rates">
+      {[0, 1, 2, 3, 4].map(tick => <g key={tick}><line x1={L} x2={W - R} y1={y(max * tick / 4)} y2={y(max * tick / 4)} className="grid" /><text x={L - 10} y={y(max * tick / 4) + 4} textAnchor="end">{fmt(max * tick / 4, 1)}</text></g>)}
+      {hasSolar && hours.map((hour, i) => hour.solar > 0.001 && <rect key={i} x={cx(i) - slot * 0.32} width={slot * 0.64} y={y(hour.solar)} height={y(0) - y(hour.solar)} rx={4} className="solar-bar" />)}
+      <path d={band} className="band" />
+      <path d={line} className="forecast-line" />
+      {hours.map((hour, i) => <circle key={i} cx={cx(i)} cy={y(hour.load)} r={hover === i ? 6 : 3.5} className="forecast-dot" />)}
+      {hover != null && <line x1={cx(hover)} x2={cx(hover)} y1={T} y2={H - B} className="crosshair" />}
+      {hours.map((hour, i) => i % 3 === 0 && <text key={i} x={cx(i)} y={H - B + 20} textAnchor="middle">{hourLabel(hour.hour)}</text>)}
+      {hours.map((hour, i) => <rect key={i} x={L + slot * i + 1} width={slot - 2} y={H - B + 34} height={10} rx={3} className={`rate-${rateKind(hour.hour, tariff)}`} />)}
+      <text x={L} y={H - 8} className="axis-note">Electricity rate each hour</text>
+      {hours.map((_, i) => <rect key={i} x={L + slot * i} width={slot} y={T} height={H - T - B + 46} fill="transparent" onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} onClick={() => setHover(i)} />)}
+    </svg>
+    <div className="chart-caption">{selected
+      ? <><strong>{hourLabel(selected.hour)}</strong><span>Expected use <b>{fmt(selected.load)} kWh</b></span><span>Likely {fmt(selected.lower)}–{fmt(selected.upper)} kWh</span>{hasSolar && <span>Solar <b>{fmt(selected.solar)} kWh</b></span>}<span>{rateLabels[rateKind(selected.hour, tariff) as keyof typeof rateLabels]} rate ₹{fmt(tariff[rateKind(selected.hour, tariff) as keyof Tariff] as number)}/kWh</span></>
+      : <span>Hover or tap any hour for details.</span>}</div>
+  </div>;
+}
+
+function HistoryChart({ points, windowSize }: { points: any[]; windowSize: number }) {
   const [hover, setHover] = useState<number | null>(null);
   const view = points.slice(-windowSize);
-  if (!view.length) return <div className="empty-chart">Press “Run forecast” to see the chart.</div>;
-  const W = 1060; const H = 300; const L = 58; const R = 20; const T = 22; const B = 38;
-  const max = Math.max(...view.flatMap(point => [point.actual, point.forecast]), 1) * 1.12;
-  const x = (index: number) => L + index * (W - L - R) / Math.max(1, view.length - 1);
-  const y = (value: number) => H - B - value / max * (H - T - B);
-  const path = (key: string) => view.map((point, index) => `${index ? 'L' : 'M'}${x(index)},${y(point[key])}`).join(' ');
+  const W = 1060; const H = 300; const L = 52; const R = 14; const T = 18; const B = 36;
+  const max = Math.max(...view.flatMap(point => [point.actual, point.upper]), 0.1) * 1.08;
+  const x = (i: number) => L + i * (W - L - R) / Math.max(1, view.length - 1);
+  const y = (value: number) => T + (1 - value / max) * (H - T - B);
+  const path = (key: string) => view.map((point, i) => `${i ? 'L' : 'M'}${x(i)},${y(point[key])}`).join(' ');
+  const band = `${path('upper')} ${[...view].reverse().map((point, j) => `L${x(view.length - 1 - j)},${y(point.lower)}`).join(' ')} Z`;
   const pick = (event: MouseEvent<SVGSVGElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
     const svgX = (event.clientX - box.left) * W / box.width;
     setHover(Math.max(0, Math.min(view.length - 1, Math.round((svgX - L) * (view.length - 1) / (W - L - R)))));
   };
   const selected = hover == null ? null : view[hover];
-  return <div className="chart-shell">
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Actual electricity use compared with the predicted use" onMouseMove={pick} onMouseLeave={() => setHover(null)}>
-      {[0, 1, 2, 3, 4].map(tick => {
-        const value = max * tick / 4;
-        return <g key={tick}>
-          <line x1={L} x2={W - R} y1={y(value)} y2={y(value)} className="chart-grid" />
-          <text x={L - 10} y={y(value) + 4} textAnchor="end">{fmt(value, 1)}</text>
-        </g>;
-      })}
-      <path d={path('actual')} className="line-actual" />
-      <path d={path('forecast')} className="line-forecast" />
-      {[0, .25, .5, .75, 1].map((fraction, index) => {
-        const pointIndex = Math.round((view.length - 1) * fraction);
-        return <text key={index} x={x(pointIndex)} y={H - 9} textAnchor={index === 0 ? 'start' : index === 4 ? 'end' : 'middle'}>{clockLabel(view[pointIndex].timestamp)}</text>;
-      })}
-      {selected && <line x1={x(hover!)} x2={x(hover!)} y1={T} y2={H - B} className="chart-crosshair" />}
+  const inside = selected && selected.actual >= selected.lower && selected.actual <= selected.upper;
+  return <div className="chart">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Actual electricity use compared with the forecast and its likely range" onMouseMove={pick} onMouseLeave={() => setHover(null)}>
+      {[0, 1, 2, 3, 4].map(tick => <g key={tick}><line x1={L} x2={W - R} y1={y(max * tick / 4)} y2={y(max * tick / 4)} className="grid" /><text x={L - 10} y={y(max * tick / 4) + 4} textAnchor="end">{fmt(max * tick / 4, 1)}</text></g>)}
+      <path d={band} className="band" />
+      <path d={path('actual')} className="actual-line" />
+      <path d={path('forecast')} className="forecast-line thin" />
+      {[0, .25, .5, .75, 1].map((fraction, i) => { const index = Math.round((view.length - 1) * fraction); return <text key={i} x={x(index)} y={H - 10} textAnchor={i === 0 ? 'start' : i === 4 ? 'end' : 'middle'}>{clockLabel(view[index].timestamp)}</text>; })}
+      {selected && <line x1={x(hover!)} x2={x(hover!)} y1={T} y2={H - B} className="crosshair" />}
     </svg>
     <div className="chart-caption">{selected
-      ? <><strong>{clockLabel(selected.timestamp)}</strong><span>Actually used {fmt(selected.actual)} kWh</span><span>Predicted {fmt(selected.forecast)} kWh</span><span>Off by {fmt(Math.abs(selected.actual - selected.forecast))} kWh</span></>
-      : <span>Move your mouse over the chart to see any hour. Numbers are electricity used in that hour (kWh).</span>}</div>
+      ? <><strong>{clockLabel(selected.timestamp)}</strong><span>Actual <b>{fmt(selected.actual)} kWh</b></span><span>Forecast <b>{fmt(selected.forecast)} kWh</b></span><span>Range {fmt(selected.lower)}–{fmt(selected.upper)}</span><span className={inside ? 'good' : 'bad'}>{inside ? 'Inside the range' : 'Outside the range'}</span></>
+      : <span>Hover over the chart to compare any hour.</span>}</div>
   </div>;
 }
 
 function MiniBars({ values, labels, emphasis = -1 }: { values: number[]; labels: string[]; emphasis?: number }) {
-  const max = Math.max(...values, 1);
-  return <div className="mini-bars">{values.map((value, index) => <div className="mini-bar-column" key={index} title={`${labels[index] || `Hour ${index}`} · ${fmt(value)} kWh`}>
-    <div className={`mini-bar ${index === emphasis ? 'emphasis' : ''}`} style={{ height: `${Math.max(4, value / max * 100)}%` }} />
-    <span>{labels[index]}</span>
+  const max = Math.max(...values, 1e-9);
+  return <div className="mini-bars">{values.map((value, i) => <div className="mini-col" key={i} title={`${labels[i] || ''} · ${fmt(value)} kWh`}>
+    <div className={`mini-bar ${i === emphasis ? 'peak' : ''}`} style={{ height: `${Math.max(3, value / max * 100)}%` }} />
+    <span>{labels[i]}</span>
   </div>)}</div>;
 }
 
-function MetricCard({ label, value, unit, detail, icon: Icon, tone = '' }: any) {
-  return <article className={`metric-card ${tone}`}>
-    <div className="metric-card-head"><span>{label}</span><Icon size={17} /></div>
-    <div className="metric-card-value">{value}<span>{unit}</span></div>
-    <div className="metric-card-detail">{detail}</div>
-  </article>;
+/* ---------- Plan page pieces ---------- */
+
+function AppliancePlanner({ hours, tariff }: { hours: any[]; tariff: Tariff }) {
+  const [choice, setChoice] = useState(0);
+  const [custom, setCustom] = useState(appliances[0]);
+  const result = useMemo(() => applianceOptions(hours, tariff, custom), [hours, tariff, custom]);
+  const saving = result.worst.cost - result.best.cost;
+  const ties = result.options.filter((option: any) => option.cost - result.best.cost < 0.01);
+  const tieRun = ties.length > 1 && ties.every((option: any, i: number) => !i || option.start === ties[i - 1].start + 1);
+  const maxCost = Math.max(...result.options.map((option: any) => option.cost), 1e-9);
+  const pick = (index: number) => { setChoice(index); setCustom(appliances[index]); };
+  return <Card title="Best time to run an appliance" icon={PlugZap} subtitle="Pick something you can run any time. GridLens finds the cheapest start in the next 24 hours.">
+    <div className="chips">{appliances.map((item, i) => <button key={item.label} className={choice === i ? 'on' : ''} onClick={() => pick(i)}>{item.label}</button>)}</div>
+    <div className="appliance-inputs">
+      <label>Energy per run<span><input type="number" min="0.1" max="20" step="0.1" value={custom.kwh} onChange={event => setCustom({ ...custom, kwh: Math.max(0.1, Number(event.target.value) || 0.1) })} /> kWh</span></label>
+      <label>Runs for<span><input type="number" min="1" max="12" step="1" value={custom.hours} onChange={event => setCustom({ ...custom, hours: Math.max(1, Math.min(12, Math.round(Number(event.target.value) || 1))) })} /> hours</span></label>
+    </div>
+    <div className="best-time">
+      <div><span>Best start</span><strong>{hourLabel(result.best.hour)}</strong><small>adds about {money(result.best.cost)}</small></div>
+      <div><span>Worst start</span><strong>{hourLabel(result.worst.hour)}</strong><small>adds about {money(result.worst.cost)}</small></div>
+      <div className="saving"><span>You save</span><strong>{money(saving)}</strong><small>by picking the best time</small></div>
+    </div>
+    <div className="cost-bars" aria-label="Extra cost for each possible start time">{result.options.map((option: any) => <div key={option.start} className={option.start === result.best.start ? 'best' : ties.includes(option) ? 'tie' : option.start === result.worst.start ? 'worst' : ''} title={`Start ${hourLabel(option.hour)} · adds ${money(option.cost)}`}>
+      <i style={{ height: `${Math.max(6, Math.max(0, option.cost) / maxCost * 100)}%` }} /><span>{option.start % 3 === 0 ? hourLabel(option.hour) : ''}</span>
+    </div>)}</div>
+    <p className="hint">{tieRun ? <>Any start from <strong>{hourLabel(ties[0].hour)}</strong> to <strong>{hourLabel(ties[ties.length - 1].hour)}</strong> costs the same, so pick whichever suits you. </> : ties.length > 1 ? <>{ties.length} start times tie for cheapest. </> : null}Each bar is the extra cost if you start at that hour. Shorter is cheaper.</p>
+  </Card>;
 }
 
-function DataStrip({ source, count, includeContext, openData }: any) {
-  return <div className="data-strip">
-    <div className="strip-icon"><Database size={17} /></div>
-    <div className="strip-main"><strong>Using: {source}</strong><span>{count.toLocaleString()} hours of electricity readings</span></div>
-    <span className="status-pill"><i />{includeContext ? 'Weather & activity included' : 'Time of day / date only'}</span>
-    <button className="quiet-button" onClick={openData}>Change data <ArrowRight size={14} /></button>
-  </div>;
+function SetupPanel({ systemKw, setSystemKw, tariff, setTariff, solar }: any) {
+  const rate = (key: keyof Tariff, label: string) => <label className="rate-input">{label}<span>₹<input type="number" min="0" max="100" step="0.1" value={tariff[key]} onChange={event => setTariff({ ...tariff, [key]: Math.max(0, Number(event.target.value) || 0) })} />/kWh</span></label>;
+  const hourSelect = (key: keyof Tariff) => <select value={tariff[key]} onChange={event => setTariff({ ...tariff, [key]: Number(event.target.value) })}>{Array.from({ length: 24 }, (_, h) => <option key={h} value={h}>{hourLabel(h)}</option>)}</select>;
+  return <Card title="Your home setup" icon={SlidersHorizontal} subtitle="Change these to match your home and bill. They are saved in this browser." action={<button className="link-button" onClick={() => { setSystemKw(3); setTariff({ ...defaultTariff }); }}><RotateCcw size={14} />Reset</button>}>
+    <div className="setup-block">
+      <div className="setup-label"><Sun size={16} /><strong>Solar panels</strong><span className="value-pill">{systemKw === 0 ? 'None' : `${fmt(systemKw, 1)} kW`}</span></div>
+      <input type="range" min="0" max="10" step="0.5" value={systemKw} disabled={!solar} onChange={event => setSystemKw(Number(event.target.value))} aria-label="Solar panel size in kilowatts" />
+      <p className="hint">{solar
+        ? <>A typical Indian rooftop system is 2–5 kW. Set 0 if you have no panels. The daily solar shape comes from {solar.basis === 'recent' ? 'the last two weeks of' : `${monthName(solar.month)} in your earlier`} solar readings.</>
+        : <>Your data has no solar readings, so solar is left out of the plan.</>}</p>
+    </div>
+    <div className="setup-block">
+      <div className="setup-label"><Wallet size={16} /><strong>Electricity rates</strong></div>
+      <div className="rate-grid">
+        <div className="rate-row"><i className="rate-peak" />{rate('peak', 'Peak')}<span className="window">{hourSelect('peakFrom')} to {hourSelect('peakTo')}</span></div>
+        <div className="rate-row"><i className="rate-offPeak" />{rate('offPeak', 'Low')}<span className="window">{hourSelect('offFrom')} to {hourSelect('offTo')}</span></div>
+        <div className="rate-row"><i className="rate-normal" />{rate('normal', 'Normal')}<span className="window muted">all other hours</span></div>
+        <div className="rate-row"><i className="rate-export" />{rate('exportRate', 'Sold back')}<span className="window muted">credit per kWh sent to the grid</span></div>
+      </div>
+      <p className="hint">These are example rates. Check your electricity bill or your supplier’s time-of-day tariff and enter yours.</p>
+    </div>
+  </Card>;
 }
 
 function GettingStarted({ onClose }: { onClose: () => void }) {
-  return <section className="panel start-guide">
-    <div className="section-heading"><div><h2>New here? GridLens in 30 seconds</h2><p>This tool looks at a home’s past electricity use and predicts how much it will use in the next hour.</p></div><button className="icon-button" aria-label="Hide this guide" onClick={onClose}><X size={16} /></button></div>
-    <ol className="start-steps">
-      <li><b>1</b><div><strong>Data is loaded</strong><span>A sample household is already loaded. You can upload your own meter readings (CSV file) any time.</span></div></li>
-      <li><b>2</b><div><strong>The forecast runs</strong><span>Three prediction methods learn from older readings, then their answers are blended. It all happens on your computer — nothing is uploaded.</span></div></li>
-      <li><b>3</b><div><strong>Check how good it is</strong><span>We test it on the most recent 20% of the data, which it never saw while learning, and show how close it got.</span></div></li>
+  return <section className="card guide">
+    <header className="card-head"><div><h2><Sparkles size={18} />New here? GridLens in 30 seconds</h2><p>GridLens predicts a home’s electricity use for the next 24 hours, then helps you spend less.</p></div><button className="icon-button" aria-label="Hide this guide" onClick={onClose}><X size={16} /></button></header>
+    <ol className="guide-steps">
+      <li><b>1</b><div><strong>See tomorrow</strong><span>Expected use each hour, with a likely range, solar output and the rate you’ll pay.</span></div></li>
+      <li><b>2</b><div><strong>Plan around it</strong><span>Set your solar size and rates, then pick an appliance to find its cheapest start time.</span></div></li>
+      <li><b>3</b><div><strong>Trust, but check</strong><span>The “How accurate?” page shows how well it did on recent data it never saw.</span></div></li>
     </ol>
   </section>;
 }
 
-function Methodology({ onExport }: { onExport: () => void }) {
+/* ---------- How it works ---------- */
+
+function HowItWorks({ onExport }: { onExport: () => void }) {
   return <>
-    <Explain title="In one sentence">The idea: instead of trusting one prediction method, train three different ones and combine their answers — the mix is usually more reliable than any single one.</Explain>
-    <div className="two-col">
-      <section className="panel">
-        <div className="panel-title"><div><span className="eyebrow">THE STEPS</span><h2>How a forecast is made</h2></div><FlaskConical size={20} /></div>
-        <div className="method-steps">
-          <article><b>01</b><div><strong>Tidy the readings</strong><p>Group readings into hours and note the hour of day, day of week and month — electricity use follows these rhythms.</p></div></article>
-          <article><b>02</b><div><strong>Train three different methods</strong><p>A simple trend line, a “forest” of decision trees, and a boosting method that keeps correcting its own mistakes.</p></div></article>
-          <article><b>03</b><div><strong>Decide how much to trust each</strong><p>On a practice slice of data, try every mix (e.g. 20% / 50% / 30%) and keep the one that was most accurate.</p></div></article>
-          <article><b>04</b><div><strong>Test on unseen data</strong><p>The last 20% of the timeline is kept hidden until the very end, so the score reflects real-world performance.</p></div></article>
-        </div>
-      </section>
-      <section className="panel">
-        <div className="panel-title"><div><span className="eyebrow">THIS APP</span><h2>Same method, different data</h2></div><ShieldCheck size={20} /></div>
-        <div className="scope-callout"><strong>Good to know</strong><p>The sample data is one household’s readings from 2023–2024. Upload your own to forecast your home.</p></div>
-        <ul className="scope-list">
-          <li><Check size={15} /><span>15-minute readings are added up into hourly totals.</span></li>
-          <li><Check size={15} /><span>Data is split by time: 64% to learn, 16% to practise and pick the mix, 20% for the final test.</span></li>
-          <li><Check size={15} /><span>The final test data is never used to make choices — keeping the score honest.</span></li>
-          <li><Check size={15} /><span>Lightweight versions of the methods run entirely in your browser.</span></li>
-        </ul>
-        <button className="button" onClick={onExport}><ArrowDownToLine size={15} />Download full report (JSON)</button>
-      </section>
-    </div>
-    <section className="panel">
-      <div className="panel-title"><div><span className="eyebrow">JARGON BUSTER</span><h2>The terms you’ll see</h2></div><CircleHelp size={20} /></div>
-      <div className="caveat-grid">
-        <article><strong>kWh</strong><p>Kilowatt-hour — the unit on your electricity bill. A 1,000-watt heater running for one hour uses 1 kWh.</p></article>
-        <article><strong>Average error (MAE)</strong><p>On average, how far the prediction was from what actually happened. Smaller is better.</p></article>
-        <article><strong>Typical error (RMSE)</strong><p>Like average error, but big misses count extra. Smaller is better.</p></article>
-        <article><strong>Fit score (R²)</strong><p>How well the forecast follows the ups and downs, from 0 (not at all) to 1 (perfectly). Bigger is better.</p></article>
-        <article><strong>% error (MAPE)</strong><p>The average miss as a percentage of actual use. Can look huge when use is near zero.</p></article>
-        <article><strong>Missing data</strong><p>Humidity, sunlight and solar readings are missing for 2024 in the sample file. Gaps are filled with typical values and flagged so the methods know.</p></article>
+    <Explain title="In one sentence">GridLens learns your home’s daily rhythm from past meter readings, predicts every hour of the next day with an honest likely range, and turns that into a cost and a best time to run your appliances.</Explain>
+    <Card title="What GridLens does" icon={Sparkles}>
+      <div className="feature-grid">
+        <article><CalendarClock size={20} /><strong>Plans a whole day ahead</strong><p>All 24 hours of tomorrow are forecast at once, using only readings from at least a day earlier, so the plan is ready before the day starts.</p></article>
+        <article><ShieldCheck size={20} /><strong>Shows how sure it is</strong><p>Every hour has a likely range. It is sized so the real value lands inside about 9 times in 10, and the Accuracy page checks that it does.</p></article>
+        <article><Clock3 size={20} /><strong>Blends by time of day</strong><p>Three methods are mixed differently for night, morning, afternoon and evening, because each one is better at different times.</p></article>
+        <article><Sun size={20} /><strong>Counts your solar</strong><p>Solar output is estimated for your panel size, so you see how much comes from the roof and how much from the grid.</p></article>
+        <article><Wallet size={20} /><strong>Puts a price on it</strong><p>Your peak, normal and low rates (and solar sold back) turn the forecast into an expected cost for the day.</p></article>
+        <article><PlugZap size={20} /><strong>Suggests the best time</strong><p>For any appliance you can shift, it tries every start time and shows the cheapest one and how much you save.</p></article>
       </div>
-    </section>
+    </Card>
+    <div className="grid-2">
+      <Card title="How a forecast is made" icon={ChartLine}>
+        <div className="steps">
+          <article><b>1</b><div><strong>Tidy the readings</strong><p>15-minute readings are added up into hours. Hour of day, weekday and month are noted.</p></div></article>
+          <article><b>2</b><div><strong>Look back a day and a week</strong><p>The same hour yesterday, two days ago and last week, plus yesterday’s average, are strong clues for tomorrow.</p></div></article>
+          <article><b>3</b><div><strong>Train three methods</strong><p>A simple trend line, a forest of decision trees, and boosting, which keeps correcting its own mistakes.</p></div></article>
+          <article><b>4</b><div><strong>Blend and size the range</strong><p>On practice data, pick the best mix for each part of the day, then measure typical misses to size the likely range.</p></div></article>
+          <article><b>5</b><div><strong>Test honestly, then relearn</strong><p>Score everything on the most recent 20% it never saw. Then relearn from all data to make the real plan.</p></div></article>
+        </div>
+      </Card>
+      <Card title="Good to know" icon={CircleHelp}>
+        <ul className="checks">
+          <li><Check size={16} /><span>Everything runs in your browser. Your data is never uploaded.</span></li>
+          <li><Check size={16} /><span>The sample is one household’s readings from 2023–2024. Upload your own to plan your home.</span></li>
+          <li><Check size={16} /><span>The sample’s solar readings come from a much larger system and stop at the end of 2023. GridLens uses only their daily shape, scaled to your panel size.</span></li>
+          <li><Check size={16} /><span>Solar is estimated from typical days, not a weather forecast, so cloudy days will produce less.</span></li>
+          <li><Check size={16} /><span>Costs are worked out hour by hour using the rates you enter. Fixed charges and taxes on your bill aren’t included.</span></li>
+        </ul>
+        <button className="button" onClick={onExport}><ArrowDownToLine size={16} />Download full report</button>
+      </Card>
+    </div>
+    <Card title="Jargon buster" icon={BookOpen}>
+      <div className="glossary">
+        <article><strong>kWh</strong><p>Kilowatt-hour, the unit on your bill. A 1,000-watt heater running for an hour uses 1 kWh.</p></article>
+        <article><strong>kW (solar size)</strong><p>How much power your panels make in full sun. A 3 kW system makes about 3 kWh in a sunny hour.</p></article>
+        <article><strong>Likely range</strong><p>The band where the real value should land about 90% of the time.</p></article>
+        <article><strong>Average error</strong><p>How far off the forecast is, on average, per hour. Smaller is better.</p></article>
+        <article><strong>Typical error</strong><p>Like average error, but big misses count extra. Smaller is better.</p></article>
+        <article><strong>Fit score</strong><p>How well the forecast follows the ups and downs, from 0 to 1. Bigger is better.</p></article>
+        <article><strong>Peak / low rates</strong><p>Many suppliers charge more in the evening peak and less at quieter times. Your bill shows yours.</p></article>
+        <article><strong>Missing readings</strong><p>Gaps are filled with typical values from the learning period and flagged so the methods aren’t misled.</p></article>
+      </div>
+    </Card>
   </>;
 }
 
+/* ---------- App ---------- */
+
 export default function App() {
-  const [page, setPage] = useState('Overview');
+  const [page, setPage] = useState<Page>('Plan');
   const [rows, setRows] = useState<any[]>([]);
   const [source, setSource] = useState('Sample household');
   const [sourceInfo, setSourceInfo] = useState({ sourceRows: 70176, cadenceMinutes: 15 });
@@ -191,43 +309,60 @@ export default function App() {
   const [error, setError] = useState('');
   const [windowSize, setWindowSize] = useState(168);
   const [showGuide, setShowGuide] = useState(() => localStorage.getItem('gridlens-guide') !== 'hidden');
+  const [settings] = useState(loadSettings);
+  const [systemKw, setSystemKw] = useState<number>(settings.systemKw);
+  const [tariff, setTariff] = useState<Tariff>(settings.tariff);
+  const [backtest, setBacktest] = useState<any>(null);
+  const [checking, setChecking] = useState(false);
+  const [checkProgress, setCheckProgress] = useState({ stage: '', done: 0, total: 1 });
   const fileInput = useRef<HTMLInputElement>(null);
   const workerRef = useRef<Worker | null>(null);
+  const checkRef = useRef<Worker | null>(null);
+
   const summary = useMemo(() => rows.length ? summarizeRows(rows) : null, [rows]);
   const seasonality = useMemo(() => rows.length ? seasonalSummary(rows) : null, [rows]);
+  const solar = useMemo(() => result && rows.length ? solarProfile(rows, result.plan.map((hour: any) => hour.timestamp)) : null, [result, rows]);
+  const hours = useMemo(() => result ? energyPlan(result.plan, solar, solar ? systemKw : 0) : [], [result, solar, systemKw]);
+  const cost = useMemo(() => hours.length ? planCost(hours, tariff) : null, [hours, tariff]);
+
+  useEffect(() => { localStorage.setItem('gridlens-settings', JSON.stringify({ systemKw, tariff })); }, [systemKw, tariff]);
+  useEffect(() => { window.scrollTo({ top: 0 }); }, [page]);
 
   function hideGuide() { localStorage.setItem('gridlens-guide', 'hidden'); setShowGuide(false); }
 
-  function runExperiment(data: any[], useContext: boolean) {
-    workerRef.current?.terminate();
+  function startWorker(kind: 'forecast' | 'backtest', data: any[], useContext: boolean) {
+    const ref = kind === 'forecast' ? workerRef : checkRef;
+    ref.current?.terminate();
     const worker = new Worker(new URL('../lib/forecast-worker.mjs', import.meta.url), { type: 'module' });
-    workerRef.current = worker;
-    setBusy(true);
+    ref.current = worker;
+    const setRunning = kind === 'forecast' ? setBusy : setChecking;
+    const setStep = kind === 'forecast' ? setProgress : setCheckProgress;
+    setRunning(true);
     setError('');
-    setProgress({ stage: 'Getting the data ready', done: 0, total: 1 });
+    setStep({ stage: 'Getting the data ready', done: 0, total: 1 });
+    const finish = () => { setRunning(false); worker.terminate(); ref.current = null; };
     worker.onmessage = event => {
-      if (event.data.type === 'progress') setProgress(event.data.progress);
+      if (event.data.type === 'progress') setStep(event.data.progress);
       if (event.data.type === 'result') {
-        setResult(event.data.result);
-        setBusy(false);
-        setMessage('Forecast ready. Accuracy is measured on the most recent 20% of the data, which the methods never saw while learning.');
-        worker.terminate();
-        workerRef.current = null;
+        if (kind === 'forecast') {
+          setResult(event.data.result);
+          setMessage('Your 24-hour plan is ready.');
+        } else {
+          setBacktest(event.data.result);
+        }
+        finish();
       }
-      if (event.data.type === 'error') {
-        setBusy(false);
-        setError(event.data.message);
-        worker.terminate();
-        workerRef.current = null;
-      }
+      if (event.data.type === 'error') { setError(event.data.message); finish(); }
     };
-    worker.onerror = () => {
-      setBusy(false);
-      setError('Something went wrong while calculating. Please reload the page and try again.');
-      worker.terminate();
-      workerRef.current = null;
-    };
-    worker.postMessage({ rows: data, includeContext: useContext });
+    worker.onerror = () => { setError('Something went wrong while calculating. Please reload the page and try again.'); finish(); };
+    worker.postMessage({ kind, rows: data, includeContext: useContext });
+  }
+
+  function runForecast(data = rows, useContext = includeContext) {
+    checkRef.current?.terminate();
+    setChecking(false);
+    setBacktest(null);
+    startWorker('forecast', data, useContext);
   }
 
   useEffect(() => {
@@ -238,197 +373,250 @@ export default function App() {
         if (!alive) return;
         const parsed = parseCSV(text);
         setRows(parsed.rows);
-        runExperiment(parsed.rows, true);
+        runForecast(parsed.rows, true);
       })
       .catch(reason => { if (alive) { setError(reason instanceof Error ? reason.message : 'Could not load the data.'); setBusy(false); } });
-    return () => { alive = false; workerRef.current?.terminate(); };
+    return () => { alive = false; workerRef.current?.terminate(); checkRef.current?.terminate(); };
   }, []);
+
+  useEffect(() => {
+    if (!message) return;
+    const timer = window.setTimeout(() => setMessage(''), 5000);
+    return () => window.clearTimeout(timer);
+  }, [message]);
 
   async function upload(file?: File) {
     if (!file) return;
     try {
       if (file.size > 25 * 1024 * 1024) throw new Error('That file is too large. Please choose a CSV smaller than 25 MB.');
       const parsed = parseCSV(await file.text());
-      workerRef.current?.terminate();
       setRows(parsed.rows);
       setSource(file.name);
       setSourceInfo({ sourceRows: parsed.sourceRows, cadenceMinutes: parsed.cadenceMinutes });
-      setMessage(`Loaded ${parsed.sourceRows.toLocaleString()} readings (${parsed.rows.length.toLocaleString()} hours). Your file stays on this computer.`);
-      runExperiment(parsed.rows, includeContext);
+      setResult(null);
+      setMessage(`Loaded ${parsed.rows.length.toLocaleString()} hours of readings. Your file stays on this computer.`);
+      runForecast(parsed.rows, includeContext);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'This CSV could not be read. See “Your data” for the expected format.');
     }
     if (fileInput.current) fileInput.current.value = '';
   }
 
+  function exportPlan() {
+    if (!hours.length) return;
+    const header = 'timestamp,expected_kwh,likely_low_kwh,likely_high_kwh,solar_kwh,from_grid_kwh,sold_back_kwh,rate_type,rate_per_kwh\n';
+    const body = hours.map((hour: any) => { const kind = rateKind(hour.hour, tariff); return [hour.timestamp, hour.load, hour.lower, hour.upper, hour.solar, hour.grid, hour.exported, kind, tariff[kind as keyof Tariff]].join(','); }).join('\n');
+    saveFile('gridlens-24-hour-plan.csv', header + body);
+    setMessage('24-hour plan downloaded as a spreadsheet (CSV).');
+  }
+
   function exportPredictions() {
     if (!result) return;
-    const header = 'timestamp,actual_kwh,linear_regression,random_forest,xgboost_style,weighted_ensemble\n';
-    const body = result.points.map((point: any) => [point.timestamp, point.actual, point.linear, point.forest, point.boosting, point.forecast].join(',')).join('\n');
-    saveFile('gridlens-held-out-forecasts.csv', header + body);
-    setMessage('Predictions downloaded as a spreadsheet (CSV).');
+    const header = 'timestamp,actual_kwh,forecast_kwh,likely_low_kwh,likely_high_kwh,one_mix_kwh,trend_line_kwh,tree_forest_kwh,boosting_kwh\n';
+    const body = result.points.map((point: any) => [point.timestamp, point.actual, point.forecast, point.lower, point.upper, point.fixed, point.linear, point.forest, point.boosting].join(',')).join('\n');
+    saveFile('gridlens-test-predictions.csv', header + body);
+    setMessage('Test predictions downloaded as a spreadsheet (CSV).');
   }
 
   function exportReport() {
     if (!result) return;
     const report = {
       project: 'GridLens',
-      data: { source, sourceRows: sourceInfo.sourceRows, sourceCadenceMinutes: sourceInfo.cadenceMinutes, hourlyRows: rows.length, first: summary?.first, last: summary?.last },
-      features: result.includeContext ? 'Calendar, lagged weather, occupancy and solar context with missingness flags' : 'Calendar features only',
-      split: result.split,
-      trainEnd: result.trainEnd,
-      validationStart: result.validationStart,
-      testStart: result.testStart,
-      validationRmse: result.validationRmse,
-      selectedWeights: { linearRegression: result.weights[0], randomForest: result.weights[1], xgboostStyle: result.weights[2] },
+      data: { source, sourceRows: sourceInfo.sourceRows, sourceCadenceMinutes: sourceInfo.cadenceMinutes, hourlyRows: rows.length, first: summary?.first, last: summary?.last, missing: summary?.missing },
+      settings: { includeWeatherAndActivity: result.includeContext, solarPanelKw: solar ? systemKw : 0, tariff },
+      plan: { hours: hours.map(({ timestamp, load, lower, upper, solar: pv, grid, exported }: any) => ({ timestamp, load, lower, upper, solar: pv, grid, exported })), cost, solarBasis: solar && { basis: solar.basis, month: solar.month, referenceKw: solar.referenceKw } },
+      evaluation: {
+        split: result.split, trainEnd: result.trainEnd, blendStart: result.blendStart, calibrationStart: result.calibrationStart, testStart: result.testStart,
+        metrics: result.metrics, likelyRange: { level: result.range.level, coverage: result.range.coverage, averageWidth: result.range.averageWidth },
+        oneMixWeights: result.weights, timeOfDayWeights: timeBlocks.map((block: any, i: number) => ({ ...block, weights: result.blockWeights[i] })),
+        rollingCheck: backtest,
+      },
       modelSettings: result.modelSettings,
-      heldOutMetrics: result.metrics,
-      missingFeatures: summary?.missing,
-      interpretation: 'Scores are measured on the most recent 20% of the data, which the methods never saw while learning.',
     };
-    saveFile('gridlens-experiment-report.json', JSON.stringify(report, null, 2), 'application/json');
+    saveFile('gridlens-report.json', JSON.stringify(report, null, 2), 'application/json');
     setMessage('Full report downloaded.');
   }
 
-  const hybrid = result?.metrics.find((metric: any) => metric.name === 'Weighted ensemble');
-  const previous = result?.metrics.find((metric: any) => metric.name === 'Previous hour baseline');
-  const improvement = previous?.mae ? (1 - hybrid.mae / previous.mae) * 100 : null;
-  const pending = progress.total > 1 ? `Step ${progress.done} of ${progress.total}` : 'Working…';
-  const meanLoad = summary?.meanLoad ?? 0;
-  const errorShare = hybrid && meanLoad ? hybrid.mae / meanLoad * 100 : null;
-  const fitWord = !hybrid ? '' : hybrid.r2 >= .8 ? 'very well' : hybrid.r2 >= .5 ? 'reasonably well' : hybrid.r2 >= .2 ? 'roughly' : 'only loosely';
+  const forecastMetric = result?.metrics.find((m: any) => m.name === 'Time-of-day mix');
+  const fixedMetric = result?.metrics.find((m: any) => m.name === 'Fixed mix');
+  const yesterdayMetric = result?.metrics.find((m: any) => m.name === 'Same hour yesterday');
+  const beatsYesterday = forecastMetric && yesterdayMetric ? (1 - forecastMetric.mae / yesterdayMetric.mae) * 100 : null;
+  const totalUse = hours.reduce((sum: number, hour: any) => sum + hour.load, 0);
+  const peakHour = hours.length ? hours.reduce((best: any, hour: any) => hour.load > best.load ? hour : best, hours[0]) : null;
+  const pending = progress.total > 1 ? Math.round(progress.done / progress.total * 100) : null;
+  const bestMae = result ? Math.min(...result.metrics.map((m: any) => m.mae)) : 0;
+  const mixDifference = forecastMetric && fixedMetric ? (1 - forecastMetric.mae / fixedMetric.mae) * 100 : 0;
 
-  const heading: Record<string, [string, string]> = {
-    Overview: ['How much electricity will this home use next hour?', 'GridLens learns from past meter readings to predict the next hour — and shows you how accurate it is.'],
-    'Your data': ['Your data', 'See what was loaded, check for gaps, or upload your own readings.'],
-    'Compare methods': ['Which prediction method works best?', 'Every method is tested on the same recent data it has never seen, so the comparison is fair.'],
-    'Usage patterns': ['When does this home use the most electricity?', 'Average use by time of day, day of week and month of year.'],
-    'How it works': ['How it works', 'How GridLens makes a forecast, in plain language.'],
+  const titles: Record<Page, [string, string]> = {
+    Plan: ['Your next 24 hours', result ? `Forecast for ${dayLabel(result.plan[0].timestamp)}` : 'Predicting electricity use, solar and cost for the coming day.'],
+    Accuracy: ['How accurate is GridLens?', 'Every number here comes from recent data the forecast never saw while learning.'],
+    Patterns: ['When does this home use the most?', 'Average use by time of day, day of week and month of year.'],
+    Data: ['Your data', 'See what was loaded, check for gaps, or upload your own readings.'],
+    How: ['How it works', 'What GridLens does and how, in plain language.'],
   };
 
   return <div className="app">
     <aside className="sidebar">
-      <a href="#overview" className="brand" onClick={event => { event.preventDefault(); setPage('Overview'); }}><span className="brand-icon"><Zap size={20} fill="currentColor" /></span>gridlens<span className="brand-dot">.</span></a>
-      <div className="workspace"><FlaskConical size={19} /><div><strong>Home electricity forecaster</strong><small>PREDICT · CHECK · EXPLORE</small></div></div>
-      <div className="nav-label">PAGES</div>
-      <nav>{navigation.map(([name, Icon, hint]) => <button key={name} title={hint} className={page === name ? 'active' : ''} onClick={() => setPage(name)}><Icon size={17} /><span className="nav-text">{name}<small>{hint}</small></span></button>)}</nav>
-      <div className="side-bottom"><div className="research-note"><span className="tiny-label">CURIOUS HOW IT WORKS?</span><p>Three methods.<br />One blended forecast.</p><button onClick={() => setPage('How it works')}>Read the simple explanation <ArrowRight size={14} /></button></div><div className="profile"><span>GL</span><div>GridLens<small>Runs privately in your browser</small></div></div></div>
+      <a href="#plan" className="brand" onClick={event => { event.preventDefault(); setPage('Plan'); }}><span className="brand-mark"><Zap size={19} fill="currentColor" /></span>gridlens</a>
+      <p className="tagline">Plan tomorrow’s electricity, privately.</p>
+      <nav>{pages.map(([key, label, Icon, hint]) => <button key={key} className={page === key ? 'active' : ''} onClick={() => setPage(key)} aria-current={page === key ? 'page' : undefined}><Icon size={18} /><span>{label}<small>{hint}</small></span></button>)}</nav>
+      <div className="side-data">
+        <span className="eyebrow">DATA IN USE</span>
+        <strong>{source}</strong>
+        <small>{rows.length ? `${rows.length.toLocaleString()} hours · ${summary ? `${shortDate(summary.first)} – ${shortDate(summary.last)}` : ''}` : 'Loading…'}</small>
+        <button className="link-button" disabled={busy} onClick={() => fileInput.current?.click()}><Upload size={14} />Upload my own</button>
+      </div>
+      <div className="privacy"><ShieldCheck size={15} />Runs only in your browser</div>
     </aside>
 
-    <div className="main-shell">
-      <header className="topbar"><div>GridLens <ChevronRight size={13} /><strong>{page}</strong></div><span className="local-badge"><i />Private: your data never leaves this computer</span></header>
-      <main>
-        <div className="page-head"><div><h1>{heading[page][0]}</h1><p>{heading[page][1]}</p></div><div className="head-actions">
+    <div className="main">
+      <header className="page-head">
+        <div><h1>{titles[page][0]}</h1><p>{titles[page][1]}</p></div>
+        <div className="head-actions">
           <input ref={fileInput} type="file" hidden accept=".csv,text/csv" onChange={event => upload(event.target.files?.[0])} />
-          <button className="button" disabled={busy} title="Load your own meter readings from a CSV file" onClick={() => fileInput.current?.click()}><Upload size={15} />Upload my data</button>
-          <button className="button" disabled={!result} title="Save actual vs predicted values as a spreadsheet" onClick={exportPredictions}><ArrowDownToLine size={15} />Download predictions</button>
-          <button className="button primary" disabled={busy || !rows.length} title="Re-calculate the forecast with the current data and settings" onClick={() => runExperiment(rows, includeContext)}>{busy ? <LoaderCircle size={15} className="spin" /> : <Play size={14} fill="currentColor" />}{busy ? 'Calculating…' : 'Run forecast'}</button>
-        </div></div>
+          <button className="button" disabled={busy} title="Load your own meter readings from a CSV file" onClick={() => fileInput.current?.click()}><Upload size={16} />Upload data</button>
+          <button className="button primary" disabled={busy || !rows.length} title="Recalculate the forecast with the current data" onClick={() => runForecast()}>{busy ? <LoaderCircle size={16} className="spin" /> : <Play size={15} fill="currentColor" />}{busy ? 'Calculating…' : 'Refresh forecast'}</button>
+        </div>
+      </header>
 
-        {(message || error) && <div className={`message ${error ? 'error' : ''}`} role={error ? 'alert' : 'status'}>{error || message}<button aria-label="Dismiss message" onClick={() => { setError(''); setMessage(''); }}><X size={15} /></button></div>}
-        {page === 'Overview' && showGuide && <GettingStarted onClose={hideGuide} />}
-        {rows.length > 0 && <DataStrip source={source} count={rows.length} includeContext={includeContext} openData={() => setPage('Your data')} />}
-        {busy && <div className="progress-note"><LoaderCircle size={16} className="spin" /><span><strong>{progress.stage}</strong><small>{pending} · this usually takes a few seconds</small></span></div>}
+      {(message || error) && <div className={`toast ${error ? 'error' : ''}`} role={error ? 'alert' : 'status'}>{error ? <X size={16} /> : <Check size={16} />}<span>{error || message}</span><button aria-label="Dismiss message" onClick={() => { setError(''); setMessage(''); }}><X size={15} /></button></div>}
+      {busy && <div className="progress-card"><LoaderCircle size={18} className="spin" /><div><strong>{progress.stage}</strong><small>{pending == null ? 'Working…' : `${pending}%`} · usually 10–20 seconds</small><div className="progress-track"><i style={{ width: `${pending ?? 8}%` }} /></div></div></div>}
+      {!result && !busy && rows.length > 0 && !error && <div className="empty"><h2>Press “Refresh forecast” to build your plan</h2><button className="button primary" onClick={() => runForecast()}><Play size={15} />Build plan</button></div>}
+      {!result && busy && <div className="skeleton"><div /><div /><div /></div>}
 
-        {!rows.length && !error && <div className="loading"><LoaderCircle className="spin" /><h2>Loading sample data…</h2><p>Getting a household’s electricity readings ready.</p></div>}
-        {rows.length > 0 && !result && !busy && <div className="loading"><h2>Press “Run forecast” to see results</h2><button className="button primary" onClick={() => runExperiment(rows, includeContext)}><Play size={14} />Run forecast</button></div>}
-
-        {result && page === 'Overview' && <>
-          <section className="verdict">
-            <div><span className="tiny-label">THE SHORT ANSWER</span>
-              <p>Next hour ({clockLabel(result.nextTimestamp)}) this home will likely use about <strong>{fmt(result.nextHour)} kWh</strong>.
-              {errorShare != null && <> When we tested on recent hours, predictions were off by <strong>{fmt(hybrid.mae)} kWh</strong> on average (about {fmt(errorShare, 0)}% of a typical hour) and followed the daily ups and downs {fitWord}.</>}
-              {improvement != null && <> That’s {fmt(Math.abs(improvement), 0)}% {improvement >= 0 ? 'better' : 'worse'} than simply guessing “same as last hour”.</>}</p>
-            </div>
-          </section>
-          <section className="metrics">
-            <MetricCard label="Next hour prediction" value={fmt(result.nextHour)} unit="kWh" detail={`Expected use at ${clockLabel(result.nextTimestamp)}`} icon={Zap} tone="metric-accent" />
-            <MetricCard label={<Term tip="Mean Absolute Error (MAE): on average, how far each prediction was from the real value. Smaller is better.">Average error</Term>} value={fmt(hybrid.mae)} unit="kWh" detail={improvement == null ? 'How far off, on average · smaller is better' : `${fmt(Math.abs(improvement), 0)}% ${improvement >= 0 ? 'better' : 'worse'} than “repeat last hour”`} icon={Gauge} />
-            <MetricCard label={<Term tip="Root Mean Square Error (RMSE): like average error, but large misses are penalised more. Smaller is better.">Typical error</Term>} value={fmt(hybrid.rmse)} unit="kWh" detail="Big misses count extra · smaller is better" icon={Activity} />
-            <MetricCard label={<Term tip="R² (R-squared): how well the forecast tracks the real ups and downs. 1 = perfect, 0 = no better than a flat average.">Fit score</Term>} value={fmt(hybrid.r2, 2)} unit="/ 1" detail="How well it follows the pattern · closer to 1 is better" icon={ShieldCheck} />
-          </section>
-          <section className="panel chart-panel">
-            <div className="section-heading"><div><h2>Predicted vs. actual use</h2><p>Recent hours the forecast had never seen. The closer the two lines, the better.</p></div><div className="segmented" aria-label="Time range">{[[24, 'Last day'], [168, 'Last week'], [720, 'Last month']].map(([size, label]) => <button key={size} className={windowSize === size ? 'selected' : ''} onClick={() => setWindowSize(Number(size))}>{label}</button>)}</div></div>
-            <div className="legend"><span><i className="legend-actual" />What actually happened</span><span><i className="legend-forecast" />What GridLens predicted</span><em>Electricity per hour (kWh)</em></div>
-            <Chart points={result.points} windowSize={windowSize} />
-          </section>
-          <div className="bottom-grid">
-            <section className="panel"><div className="section-heading"><div><h2>How each method did</h2><p>Average error per method · shorter bar = more accurate</p></div><button className="icon-button" aria-label="Open Compare methods" onClick={() => setPage('Compare methods')}><ArrowRight size={18} /></button></div>
-              {result.metrics.slice(0, 4).map((metric: any) => <div className="performance-row" key={metric.name}><span>{friendly(metric.name)}{metric.name === 'Weighted ensemble' && <b>USED FOR FORECAST</b>}</span><div className="bar-track"><i style={{ width: `${Math.max(4, metric.mae / Math.max(...result.metrics.slice(0, 4).map((entry: any) => entry.mae)) * 100)}%`, background: metric.name === 'Weighted ensemble' ? '#18836a' : '#bad0c1' }} /></div><strong>{fmt(metric.mae)} kWh</strong></div>)}
-            </section>
-            <section className="panel insight-panel"><div className="insight-top"><span className="tiny-label">THE MIX</span><CloudSun size={21} /></div><h2>How much each method counts</h2><p>The final forecast blends three methods. These shares were picked on practice data — before the final test — so the score stays fair.</p><div className="weight-list">{['Linear Regression', 'Random Forest', 'XGBoost-style boosting'].map((name, index) => <div key={name}><span>{friendly(name)}</span><strong>{fmt(result.weights[index] * 100, 0)}%</strong></div>)}</div><button className="text-link" onClick={() => setPage('How it works')}>How the blend works <ArrowRight size={14} /></button></section>
+      {result && page === 'Plan' && cost && <>
+        {showGuide && <GettingStarted onClose={hideGuide} />}
+        <section className="hero">
+          <div className="hero-text">
+            <span className="eyebrow light">THE SHORT ANSWER</span>
+            <p>This home will likely use about <strong>{fmt(totalUse, 1)} kWh</strong> over the next 24 hours, busiest around <strong>{hourLabel(peakHour.hour)}</strong>.
+              {solar && systemKw > 0 ? <> With {fmt(systemKw, 1)} kW of solar, about <strong>{fmt(cost.solarUsed, 1)} kWh</strong> comes from your roof and the day should cost around <strong>{money(cost.total)}</strong>, saving {money(cost.solarSaving)}.</> : <> At your rates the day should cost around <strong>{money(cost.total)}</strong>.</>}
+            </p>
           </div>
-          <div className="footnote"><CircleHelp size={14} /><span>Sample data comes from one household. Results for your home depend on your own readings — upload them with “Upload my data”.</span></div>
-        </>}
+          <div className="hero-figure"><span>Expected cost</span><strong>{money(cost.total)}</strong><small>for the next 24 hours</small></div>
+        </section>
+        <section className="stats">
+          <Stat label="Expected use" value={fmt(totalUse, 1)} unit="kWh" note={`Busiest hour: ${hourLabel(peakHour.hour)} (${fmt(peakHour.load)} kWh)`} icon={Zap} tone="green" />
+          <Stat label="From solar" value={fmt(cost.solarUsed, 1)} unit="kWh" note={solar && systemKw > 0 ? `${fmt(totalUse ? cost.solarUsed / totalUse * 100 : 0, 0)}% of your use · ${fmt(cost.exportKwh, 1)} kWh sold back` : solar ? 'Set your panel size below' : 'No solar readings in your data'} icon={Sun} tone="amber" />
+          <Stat label="From the grid" value={fmt(cost.gridKwh, 1)} unit="kWh" note={`${fmt(hours.filter((hour: any) => rateKind(hour.hour, tariff) === 'peak').reduce((sum: number, hour: any) => sum + hour.grid, 0), 1)} kWh of it at peak rates`} icon={PlugZap} />
+          <Stat label={<Term tip="How often the real value landed inside the likely range on recent test data.">Forecast reliability</Term>} value={fmt(result.range.coverage * 100, 0)} unit="%" note="of recent hours landed inside the likely range" icon={ShieldCheck} />
+        </section>
+        <Card title="Hour by hour" icon={ChartLine} subtitle="The line is the expected use. The shaded band is the likely range." action={<button className="button small" onClick={exportPlan}><ArrowDownToLine size={15} />Download plan</button>}>
+          <div className="legend"><span><i className="key-line" />Expected use</span><span><i className="key-band" />Likely range (9 in 10)</span>{solar && systemKw > 0 && <span><i className="key-solar" />Solar output</span>}<span className="rate-keys"><i className="rate-peak" />Peak<i className="rate-normal" />Normal<i className="rate-offPeak" />Low rate</span></div>
+          <PlanChart hours={hours} tariff={tariff} hasSolar={!!solar && systemKw > 0} />
+        </Card>
+        <div className="grid-2">
+          <AppliancePlanner hours={hours} tariff={tariff} />
+          <SetupPanel systemKw={systemKw} setSystemKw={setSystemKw} tariff={tariff} setTariff={setTariff} solar={solar} />
+        </div>
+      </>}
 
-        {result && page === 'Your data' && summary && <>
-          <div className="two-col data-layout">
-            <section className="panel"><div className="panel-title"><div><span className="eyebrow">CURRENTLY LOADED</span><h2>{source}</h2></div><Database size={21} /></div>
-              <div className="summary-grid"><div><span>Hours of data</span><strong>{summary.count.toLocaleString()}</strong></div><div><span>Original readings</span><strong>{sourceInfo.sourceRows.toLocaleString()}</strong></div><div><span>Covers</span><strong>{fullDate(summary.first)} – {fullDate(summary.last)}</strong></div><div><span>Hourly use ranges from</span><strong>{fmt(summary.minLoad)} to {fmt(summary.maxLoad)} kWh</strong></div></div>
-              <div className="resample-note"><Clock3 size={17} /><p><strong>Readings every {sourceInfo.cadenceMinutes} minutes → combined into hours</strong><br />Electricity use is added up for each hour. Temperature, humidity and similar readings are averaged.</p></div>
-              <button className="upload-card" disabled={busy} onClick={() => fileInput.current?.click()}><Upload size={23} /><strong>Upload your own readings</strong><span>A CSV file (export from a spreadsheet) with a time column and an electricity-use column. See the format below.</span><small>Readings every 15 min or every hour · at least 25 days · up to 25 MB</small></button>
-            </section>
-            <section className="panel"><div className="panel-title"><div><span className="eyebrow">EXTRA INFORMATION</span><h2>Weather & activity data</h2></div><CloudSun size={21} /></div>
-              <label className="context-toggle"><div><strong>Use weather and activity to improve the forecast</strong><p>Adds last hour’s temperature, humidity, occupancy and solar readings. Turn off to predict from time and date alone. Changing this re-runs the forecast.</p></div><input type="checkbox" checked={includeContext} disabled={busy} onChange={event => { setIncludeContext(event.target.checked); runExperiment(rows, event.target.checked); }} /></label>
-              <p className="muted small">How complete each kind of reading is:</p>
-              <div className="quality-list">{[
-                ['Temperature', summary.missing.temperature, Thermometer],
-                ['Humidity', summary.missing.humidity, Droplets],
-                ['People at home', summary.missing.occupancy, Activity],
-                ['Sunlight', summary.missing.irradiance, Sun],
-                ['Solar panel output', summary.missing.pv, Zap],
-              ].map(([label, missing, Icon]: any) => <div className="quality-row" key={label}><Icon size={16} /><span>{label}</span><div className="quality-track"><i style={{ width: `${100 - (missing as number) / summary.count * 100}%` }} /></div><strong>{fmt((1 - (missing as number) / summary.count) * 100, 0)}%</strong><small>present</small></div>)}</div>
-              <Explain>Where readings are missing, GridLens fills in a typical value (taken only from the learning period) and marks the gap so the methods aren’t misled.</Explain>
-            </section>
+      {result && page === 'Accuracy' && <>
+        <section className="hero soft">
+          <div className="hero-text">
+            <span className="eyebrow">THE SHORT ANSWER</span>
+            <p>On the most recent {result.split.test.toLocaleString()} hours ({shortDate(result.testStart)} – {shortDate(result.points[result.points.length - 1].timestamp)}), predicted a full day ahead, GridLens was off by <strong>{fmt(forecastMetric.mae)} kWh</strong> per hour on average{beatsYesterday != null && <> — <strong>{fmt(Math.abs(beatsYesterday), 0)}% {beatsYesterday >= 0 ? 'better' : 'worse'}</strong> than guessing “same as yesterday”</>}. The likely range caught the real value <strong>{fmt(result.range.coverage * 100, 0)}%</strong> of the time (aim: 90%).</p>
           </div>
-          <section className="panel"><div className="section-heading"><div><h2>A peek at the data</h2><p>The first few hours, as GridLens sees them.</p></div><span className="status-pill"><i />{rows.length.toLocaleString()} hours loaded</span></div>
-            <div className="table-wrap"><table><thead><tr><th>Time</th><th>Electricity used (kWh)</th><th>Temperature</th><th>Humidity</th><th>People at home</th><th>Solar output (kWh)</th></tr></thead><tbody>{rows.slice(0, 8).map(row => <tr key={row.timestamp}><td>{clockLabel(row.timestamp)}</td><td>{fmt(row.load, 3)}</td><td>{row.temperature == null ? '—' : `${fmt(row.temperature)} °C`}</td><td>{row.humidity == null ? '—' : `${fmt(row.humidity, 1)}%`}</td><td>{row.occupancy == null ? '—' : fmt(row.occupancy, 2)}</td><td>{row.pv == null ? '—' : fmt(row.pv, 3)}</td></tr>)}</tbody></table></div>
-            <p className="muted small">“—” means that reading is missing.</p>
-          </section>
-          <section className="panel data-contract"><h2>What your file should look like</h2>
-            <p>The simplest format is two columns: <code>timestamp</code> (date and time) and <code>load_kwh</code> (electricity used). For example:</p>
-            <pre className="csv-sample">timestamp,load_kwh{'\n'}2024-01-01 00:00,0.42{'\n'}2024-01-01 01:00,0.38</pre>
-            <p>You can optionally add <code>temperature_c</code>, <code>relative_humidity_pct</code>, <code>occupancy_index</code>, <code>irradiance_wm2</code> and <code>pv_kwh</code>. Files in the sample’s own format (<code>Time</code>, <code>household_load(kWh)</code>) also work. Rows must be in time order with no skipped intervals.</p></section>
-        </>}
+        </section>
+        <section className="stats">
+          <Stat label={<Term tip="Mean absolute error: how far off each hourly forecast was, on average. Smaller is better.">Average error</Term>} value={fmt(forecastMetric.mae)} unit="kWh" note="per hour · smaller is better" icon={Gauge} tone="green" />
+          <Stat label="Better than a simple guess" value={beatsYesterday == null ? '—' : fmt(beatsYesterday, 0)} unit="%" note="compared with “same as yesterday”" icon={Target} />
+          <Stat label={<Term tip="The share of test hours where the real value landed inside the likely range. The range is designed for 90%.">Range hit rate</Term>} value={fmt(result.range.coverage * 100, 0)} unit="%" note={`aim 90% · average width ${fmt(result.range.averageWidth)} kWh`} icon={ShieldCheck} />
+          <Stat label={<Term tip="R²: how well the forecast follows the ups and downs. 1 is perfect, 0 is no better than a flat average.">Fit score</Term>} value={fmt(forecastMetric.r2, 2)} unit="/ 1" note="closer to 1 is better" icon={Activity} />
+        </section>
+        <Card title="Forecast vs. what really happened" icon={ChartLine} subtitle="Recent hours the forecast never saw. Each was predicted at least a day ahead." action={<Segmented label="Time range" value={windowSize} onChange={setWindowSize} options={[[48, '2 days'], [168, 'Week'], [720, 'Month']]} />}>
+          <div className="legend"><span><i className="key-actual" />What really happened</span><span><i className="key-line" />GridLens forecast</span><span><i className="key-band" />Likely range</span></div>
+          <HistoryChart points={result.points} windowSize={windowSize} />
+        </Card>
+        <Card title="Every method, side by side" icon={ChartColumn} subtitle={`Scored on the same ${result.split.test.toLocaleString()} test hours. The best score in each column is in bold.`} action={<button className="button small" onClick={exportPredictions}><ArrowDownToLine size={15} />Download predictions</button>}>
+          <div className="table-wrap"><table><thead><tr><th>Method</th><th><Term tip="Average distance from the real value. Smaller is better.">Average error</Term> <small>kWh ↓</small></th><th><Term tip="Big misses count extra. Smaller is better.">Typical error</Term> <small>kWh ↓</small></th><th><Term tip="How well it follows the ups and downs, 0 to 1. Bigger is better.">Fit score</Term> <small>↑</small></th><th>What it is</th></tr></thead>
+            <tbody>{result.metrics.map((m: any) => <tr key={m.name} className={m.name === 'Time-of-day mix' ? 'highlight' : ''}><td><strong>{methodNames[m.name] ?? m.name}</strong></td><td className={m.mae === bestMae ? 'best' : ''}>{fmt(m.mae, 3)}</td><td className={m.rmse === Math.min(...result.metrics.map((x: any) => x.rmse)) ? 'best' : ''}>{fmt(m.rmse, 3)}</td><td className={m.r2 === Math.max(...result.metrics.map((x: any) => x.r2)) ? 'best' : ''}>{fmt(m.r2, 3)}</td><td className="muted">{methodRole[m.name]}</td></tr>)}</tbody></table></div>
+          <p className="hint">↓ smaller is better · ↑ bigger is better.</p>
+        </Card>
+        <div className="grid-2">
+          <Card title="How the three methods are mixed" icon={Clock3} subtitle="Each part of the day gets its own mix, chosen on practice data before the test.">
+            <div className="mix-rows">{timeBlocks.map((block: any, i: number) => <div className="mix-row" key={block.label}><span>{block.label}<small>{hourLabel(block.from)}–{hourLabel(block.to % 24)}</small></span><div className="mix-bar">{result.blockWeights[i].map((w: number, j: number) => w > 0 && <i key={j} className={`mix-${j}`} style={{ flex: w }} title={`${['Trend line', 'Tree forest', 'Boosting'][j]} ${Math.round(w * 100)}%`}>{w >= 0.12 ? `${Math.round(w * 100)}%` : ''}</i>)}</div></div>)}</div>
+            <div className="legend compact"><span><i className="mix-0" />Trend line</span><span><i className="mix-1" />Tree forest</span><span><i className="mix-2" />Boosting</span></div>
+            <p className="hint">{Math.abs(mixDifference) < 0.5
+              ? <>On this data the time-of-day mix scores about the same as one mix for the whole day ({fmt(forecastMetric.mae, 3)} vs {fmt(fixedMetric.mae, 3)} kWh). It helps more for homes whose routine changes a lot through the day.</>
+              : <>The time-of-day mix is {fmt(Math.abs(mixDifference), 1)}% {mixDifference > 0 ? 'more' : 'less'} accurate than using one mix all day ({fmt(forecastMetric.mae, 3)} vs {fmt(fixedMetric.mae, 3)} kWh).</>}</p>
+          </Card>
+          <Card title="A fair test" icon={ShieldCheck} subtitle="Data is split by time, so the forecast is always judged on the future.">
+            <div className="split-bar"><span style={{ flex: 64 }}>Learn 64%</span><span style={{ flex: 9.6 }} title="Choose the mix" /><span style={{ flex: 6.4 }} title="Size the likely range" /><span style={{ flex: 20 }}>Test 20%</span></div>
+            <ul className="split-list">
+              <li><b className="s0" />Learn from <strong>{result.split.train.toLocaleString()}</strong> hours, up to {shortDate(result.trainEnd)}</li>
+              <li><b className="s1" />Choose the mix on the next <strong>{result.split.blend.toLocaleString()}</strong> hours</li>
+              <li><b className="s2" />Size the likely range on <strong>{result.split.calibration.toLocaleString()}</strong> hours</li>
+              <li><b className="s3" />Test on the final <strong>{result.split.test.toLocaleString()}</strong> hours, from {shortDate(result.testStart)}</li>
+            </ul>
+            <p className="hint">For the real plan, GridLens then relearns from all your data with the same mix and range sizes.</p>
+          </Card>
+        </div>
+        <Card title="Does it hold up month after month?" icon={CalendarDays} subtitle="Relearn from scratch at four points in time and test on the month after each. Takes about 30 seconds." action={!backtest && <button className="button small" disabled={checking || busy} onClick={() => startWorker('backtest', rows, includeContext)}>{checking ? <LoaderCircle size={15} className="spin" /> : <Play size={14} />}{checking ? 'Checking…' : 'Run monthly check'}</button>}>
+          {checking && <div className="inline-progress"><span>{checkProgress.stage}</span><div className="progress-track"><i style={{ width: `${checkProgress.total > 1 ? checkProgress.done / checkProgress.total * 100 : 8}%` }} /></div></div>}
+          {!backtest && !checking && <p className="hint">One test period can be lucky. This check repeats the whole process on several different months.</p>}
+          {backtest && <>
+            <div className="table-wrap"><table><thead><tr><th>Tested month</th><th>GridLens</th><th>One mix all day</th><th>Same as yesterday</th><th>Same as last week</th></tr></thead>
+              <tbody>{backtest.folds.map((fold: any) => <tr key={fold.start}><td>{shortDate(fold.start)} – {shortDate(fold.end)}</td><td><strong>{fmt(fold.timeOfDayMix, 3)}</strong></td><td>{fmt(fold.fixedMix, 3)}</td><td>{fmt(fold.sameHourYesterday, 3)}</td><td>{fmt(fold.sameHourLastWeek, 3)}</td></tr>)}
+                <tr className="highlight"><td><strong>Average</strong></td><td><strong>{fmt(backtest.average.timeOfDayMix, 3)}</strong></td><td>{fmt(backtest.average.fixedMix, 3)}</td><td>{fmt(backtest.average.sameHourYesterday, 3)}</td><td>{fmt(backtest.average.sameHourLastWeek, 3)}</td></tr></tbody></table></div>
+            <p className="hint">Average error in kWh per hour, smaller is better. GridLens beat “same as yesterday” in {backtest.folds.filter((fold: any) => fold.timeOfDayMix < fold.sameHourYesterday).length} of {backtest.folds.length} months.</p>
+          </>}
+        </Card>
+        <details className="card tech">
+          <summary><SlidersHorizontal size={16} />Technical settings, for the curious</summary>
+          <div className="tech-grid">{Object.entries({ 'Clues used': result.modelSettings.features, 'Trend line': result.modelSettings.linear, 'Tree forest': result.modelSettings.randomForest, 'Boosting': result.modelSettings.boosting, 'Mixing': result.modelSettings.blend, 'Likely range': result.modelSettings.ranges }).map(([key, value]) => <div key={key}><strong>{key}</strong><span>{value as string}</span></div>)}</div>
+        </details>
+      </>}
 
-        {result && page === 'Compare methods' && <>
-          <Explain title="Why compare?">GridLens doesn’t rely on one method. It trains three, plus two “common sense” guesses for reference, then checks which is closest to reality. The combined forecast is the one shown on the Overview.</Explain>
-          <div className="two-col">
-            <section className="panel"><div className="panel-title"><div><span className="eyebrow">THE METHODS</span><h2>Three methods, one blended answer</h2></div><BarChart3 size={20} /></div>
-              <div className="model-flow"><div>Time of day, day of week, month{includeContext && ' + weather & activity'}</div><span>↓</span><div className="model-chip-row"><b>Trend line</b><b>Tree forest</b><b>Boosting</b></div><span>↓</span><div>Blend their answers</div><span>↓</span><div className="flow-output">Next-hour prediction</div></div>
-              <ul className="plain-list">
-                <li><strong>Simple trend line</strong> (Linear Regression) — draws the best straight-line relationship. Fast, but misses complex patterns.</li>
-                <li><strong>Tree forest</strong> (Random Forest) — many yes/no flowcharts vote together.</li>
-                <li><strong>Boosting</strong> (XGBoost-style) — builds trees one after another, each fixing the last one’s mistakes.</li>
-              </ul>
-            </section>
-            <section className="panel"><div className="panel-title"><div><span className="eyebrow">A FAIR TEST</span><h2>Learn on the past, test on the future</h2></div><ShieldCheck size={20} /></div>
-              <div className="split-bar"><span style={{ flex: 64 }}>64% Learn</span><span style={{ flex: 16 }}>16% Practise</span><span style={{ flex: 20 }}>20% Test</span></div>
-              <div className="split-stats"><div><span>Learn (hours)</span><strong>{result.split.train.toLocaleString()}</strong></div><div><span>Practise (hours)</span><strong>{result.split.validation.toLocaleString()}</strong></div><div><span>Test (hours)</span><strong>{result.split.test.toLocaleString()}</strong></div></div>
-              <p className="muted small">Methods learn from data up to {clockLabel(result.trainEnd)}. The hidden test period starts {clockLabel(result.testStart)}.</p>
-              <div className="validation-note"><Check size={16} /><span>Blend chosen on the practice data: {result.weights.map((weight: number, i: number) => `${['Trend line', 'Forest', 'Boosting'][i]} ${Math.round(weight * 100)}%`).join(' · ')}.</span></div>
-            </section>
-          </div>
-          <section className="panel"><div className="section-heading"><div><h2>Results on the hidden test data</h2><p>{result.points.length.toLocaleString()} hours · the best value in each column wins</p></div><button className="button" onClick={exportReport}><ArrowDownToLine size={15} />Download full report</button></div>
-            <div className="table-wrap"><table><thead><tr><th>Method</th><th><Term tip="Mean Absolute Error: average distance from the real value. Smaller is better.">Average error</Term><small> kWh ↓</small></th><th><Term tip="Root Mean Square Error: big misses count extra. Smaller is better.">Typical error</Term><small> kWh ↓</small></th><th><Term tip="R²: how well it follows the ups and downs, 0 to 1. Bigger is better.">Fit score</Term><small> ↑</small></th><th><Term tip="Mean Absolute Percentage Error: average miss as a % of actual use. Smaller is better; unreliable when use is near zero.">% error</Term><small> ↓</small></th><th>What it is</th></tr></thead><tbody>{result.metrics.map((metric: any) => <tr className={metric.name === 'Weighted ensemble' ? 'highlight' : ''} key={metric.name}><td><strong>{friendly(metric.name)}</strong></td><td>{fmt(metric.mae)}</td><td>{fmt(metric.rmse)}</td><td>{fmt(metric.r2, 3)}</td><td>{metric.mape == null ? '—' : `${fmt(metric.mape, 1)}%`}</td><td>{metric.name === 'Weighted ensemble' ? 'The forecast you see' : metric.name.includes('baseline') || metric.name.toLowerCase().includes('yesterday') ? 'Common-sense guess (for reference)' : 'One of the three methods'}</td></tr>)}</tbody></table></div>
-            <p className="muted small">↓ smaller is better · ↑ bigger is better. The blend isn’t guaranteed to beat every single method, but it’s usually the most dependable.</p>
-          </section>
-          <section className="panel settings-panel"><div><span className="eyebrow">FOR THE CURIOUS</span><h2>Technical settings</h2></div><div className="setting-cards"><div><strong>Trend line (Linear Regression)</strong><span>Standardised least-squares fit</span></div><div><strong>Tree forest (Random Forest)</strong><span>100 trees · up to 12 levels deep</span></div><div><strong>Boosting (XGBoost-style)</strong><span>100 trees · 6 levels deep · learning rate 0.30</span></div><div><strong>Choosing the blend</strong><span>Tries mixes in 2% steps · keeps the most accurate</span></div></div><p className="muted small">Lightweight browser versions of these methods; results may differ slightly from full Python libraries.</p></section>
-        </>}
+      {result && page === 'Patterns' && seasonality && summary && <>
+        <section className="stats">
+          <Stat label="Average per hour" value={fmt(summary.meanLoad)} unit="kWh" note="across all the data" icon={Gauge} tone="green" />
+          <Stat label="Weekdays" value={fmt(seasonality.dayTypes[0])} unit="kWh" note="average hour, Mon–Fri" icon={CalendarDays} />
+          <Stat label="Weekends" value={fmt(seasonality.dayTypes[1])} unit="kWh" note="average hour, Sat–Sun" icon={House} />
+          <Stat label="Busiest hour" value={hourLabel(seasonality.hours.indexOf(Math.max(...seasonality.hours)))} note={`${fmt(Math.max(...seasonality.hours))} kWh on average`} icon={Clock3} />
+        </section>
+        <Explain>Weekends use {seasonality.dayTypes[1] >= seasonality.dayTypes[0] ? 'a little more' : 'a little less'} electricity than weekdays here, and the busiest time is around {hourLabel(seasonality.hours.indexOf(Math.max(...seasonality.hours)))}. These rhythms are what the forecast learns from. The dark bar in each chart is the peak.</Explain>
+        <div className="grid-2">
+          <Card title="Through the day" icon={Clock3} subtitle="Average use for each hour of the day."><MiniBars values={seasonality.hours} labels={Array.from({ length: 24 }, (_, i) => i % 3 === 0 ? hourLabel(i) : '')} emphasis={seasonality.hours.indexOf(Math.max(...seasonality.hours))} /></Card>
+          <Card title="Through the year" icon={Sun} subtitle="Average hourly use in each month."><MiniBars values={seasonality.months} labels={['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']} emphasis={seasonality.months.indexOf(Math.max(...seasonality.months))} /></Card>
+        </div>
+        <Card title="Through the week" icon={CalendarDays} subtitle="Average hourly use on each day of the week.">
+          <div className="week-bars">{seasonality.weekdays.map((value: number, i: number) => <div key={i}><span>{['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][i]}</span><div><i style={{ width: `${value / Math.max(...seasonality.weekdays) * 100}%` }} /></div><strong>{fmt(value)} kWh</strong></div>)}</div>
+          <p className="hint">These patterns describe this one household. Other homes will look different.</p>
+        </Card>
+      </>}
 
-        {result && page === 'Usage patterns' && seasonality && <>
-          <section className="metrics season-metrics"><MetricCard label="Average per hour" value={fmt(summary?.meanLoad)} unit="kWh" detail="Across all the data" icon={Gauge} tone="metric-accent" /><MetricCard label="Weekdays" value={fmt(seasonality.dayTypes[0])} unit="kWh" detail="Average hour, Mon–Fri" icon={CalendarDays} /><MetricCard label="Weekends" value={fmt(seasonality.dayTypes[1])} unit="kWh" detail="Average hour, Sat–Sun" icon={Activity} /><MetricCard label="Busiest hour" value={hourLabel(seasonality.hours.indexOf(Math.max(...seasonality.hours)))} unit="" detail={`Uses ${fmt(Math.max(...seasonality.hours))} kWh on average`} icon={Clock3} /></section>
-          <Explain>Weekends use {seasonality.dayTypes[1] >= seasonality.dayTypes[0] ? 'more' : 'less'} electricity than weekdays here, and the busiest time of day is around {hourLabel(seasonality.hours.indexOf(Math.max(...seasonality.hours)))}. These rhythms are exactly what the forecast learns from. The tallest (dark) bar in each chart is the peak.</Explain>
-          <div className="two-col">
-            <section className="panel seasonal-panel"><div className="section-heading"><div><h2>Through the day</h2><p>Average use for each hour of the day.</p></div><Clock3 size={20} /></div><MiniBars values={seasonality.hours} labels={Array.from({ length: 24 }, (_, i) => i % 3 === 0 ? hourLabel(i) : '')} emphasis={seasonality.hours.indexOf(Math.max(...seasonality.hours))} /><div className="chart-axis-note">Time of day · average kWh per hour</div></section>
-            <section className="panel seasonal-panel"><div className="section-heading"><div><h2>Through the year</h2><p>Average hourly use in each month (2023–2024 data).</p></div><Sun size={20} /></div><MiniBars values={seasonality.months} labels={['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']} emphasis={seasonality.months.indexOf(Math.max(...seasonality.months))} /><div className="chart-axis-note">Month · average kWh per hour</div></section>
-          </div>
-          <section className="panel weekday-panel"><div className="section-heading"><div><h2>Through the week</h2><p>Average hourly use on each day of the week.</p></div><CalendarDays size={20} /></div><div className="weekday-bars">{seasonality.weekdays.map((value: number, index: number) => <div key={index}><span>{['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][index]}</span><div><i style={{ width: `${value / Math.max(...seasonality.weekdays) * 100}%` }} /></div><strong>{fmt(value)} kWh</strong></div>)}</div><div className="info-box"><CircleHelp size={18} /><p>These patterns describe this one household. Other homes will look different.</p></div></section>
-        </>}
+      {result && page === 'Data' && summary && <>
+        <div className="grid-2">
+          <Card title={source} icon={Database} subtitle="Currently loaded">
+            <div className="facts"><div><span>Hours of data</span><strong>{summary.count.toLocaleString()}</strong></div><div><span>Original readings</span><strong>{sourceInfo.sourceRows.toLocaleString()}</strong></div><div><span>Covers</span><strong>{shortDate(summary.first)} – {shortDate(summary.last)}</strong></div><div><span>Hourly use</span><strong>{fmt(summary.minLoad)} – {fmt(summary.maxLoad)} kWh</strong></div></div>
+            <p className="hint">Readings every {sourceInfo.cadenceMinutes} minutes are combined into hours: use and solar are added up, temperature and similar readings are averaged.</p>
+            <button className="upload-box" disabled={busy} onClick={() => fileInput.current?.click()}><Upload size={22} /><strong>Upload your own readings</strong><span>CSV file · readings every 15 min or every hour · at least 25 days · up to 25 MB</span></button>
+          </Card>
+          <Card title="Weather & activity" icon={Thermometer} subtitle="Extra readings that can sharpen the forecast.">
+            <label className="toggle"><div><strong>Use weather and activity readings</strong><p>Adds yesterday’s temperature, humidity, occupancy and solar readings for the same hour. Changing this rebuilds the forecast.</p></div><input type="checkbox" checked={includeContext} disabled={busy} onChange={event => { setIncludeContext(event.target.checked); runForecast(rows, event.target.checked); }} /></label>
+            <div className="quality">{[
+              ['Temperature', summary.missing.temperature, Thermometer],
+              ['Humidity', summary.missing.humidity, Droplets],
+              ['People at home', summary.missing.occupancy, Activity],
+              ['Sunlight', summary.missing.irradiance, Sun],
+              ['Solar output', summary.missing.pv, Zap],
+            ].map(([label, missing, Icon]: any) => { const present = 1 - missing / summary.count; return <div className="quality-row" key={label}><Icon size={16} /><span>{label}</span><div className="track"><i style={{ width: `${present * 100}%` }} className={present < 0.6 ? 'low' : ''} /></div><strong>{fmt(present * 100, 0)}%</strong></div>; })}</div>
+            <p className="hint">Gaps are filled with typical values from the learning period and flagged, so the methods aren’t misled.</p>
+          </Card>
+        </div>
+        <Card title="A peek at the data" icon={ChartColumn} subtitle="The first few hours, as GridLens sees them. “—” means a reading is missing.">
+          <div className="table-wrap"><table><thead><tr><th>Time</th><th>Use (kWh)</th><th>Temperature</th><th>Humidity</th><th>People at home</th><th>Solar (kWh)</th></tr></thead><tbody>{rows.slice(0, 8).map(row => <tr key={row.timestamp}><td>{clockLabel(row.timestamp)}</td><td>{fmt(row.load, 3)}</td><td>{row.temperature == null ? '—' : `${fmt(row.temperature, 1)} °C`}</td><td>{row.humidity == null ? '—' : `${fmt(row.humidity, 0)}%`}</td><td>{row.occupancy == null ? '—' : fmt(row.occupancy)}</td><td>{row.pv == null ? '—' : fmt(row.pv, 3)}</td></tr>)}</tbody></table></div>
+        </Card>
+        <Card title="What your file should look like" icon={BookOpen}>
+          <p className="body">The simplest file has two columns: <code>timestamp</code> and <code>load_kwh</code> (electricity used).</p>
+          <pre className="csv">timestamp,load_kwh{'\n'}2024-01-01 00:00,0.42{'\n'}2024-01-01 01:00,0.38</pre>
+          <p className="body">Optional columns: <code>temperature_c</code>, <code>relative_humidity_pct</code>, <code>occupancy_index</code>, <code>irradiance_wm2</code> and <code>pv_kwh</code> (solar output, needed for the solar plan). Rows must be in time order with no skipped intervals.</p>
+        </Card>
+      </>}
 
-        {result && page === 'How it works' && <Methodology onExport={exportReport} />}
-        <footer><span><Zap size={13} /> GridLens · home electricity forecasting</span><span>Everything runs privately in your browser</span></footer>
-      </main>
+      {result && page === 'How' && <HowItWorks onExport={exportReport} />}
+      <footer><span><Zap size={13} /> GridLens</span><span>Everything runs privately in your browser</span></footer>
     </div>
   </div>;
 }
