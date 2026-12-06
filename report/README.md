@@ -7,9 +7,9 @@ The report source (`GridLens_Project_Report.tex`) and PDF contain the team's nam
 | Path | What it is |
 |---|---|
 | `GridLens_Project_Report.tex` | Report source, built on the supplied BMSCE template (`../MiniProject (2)/main.tex`) |
-| `GridLens_Project_Report.pdf` | Compiled report (117 pages) |
+| `GridLens_Project_Report.pdf` | Compiled report (118 pages) |
 | `references.bib` | Bibliography: the reference paper, its cited works, method references and tool documentation |
-| `diagrams/GridLens.mdj` | Editable StarUML project containing all 24 diagrams |
+| `diagrams/GridLens.mdj` | Editable StarUML project containing all 25 diagrams |
 | `diagrams/svg/` | SVG export of every diagram |
 | `diagrams/build_uml.py`, `layout.py`, `staruml.py` | Scripts that generate `GridLens.mdj` |
 | `diagrams/render.py` | Script that draws the SVG and PNG figures from the `.mdj` geometry |

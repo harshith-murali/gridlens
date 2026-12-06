@@ -3,6 +3,7 @@
     python3 build_uml.py                          # writes GridLens.mdj
     StarUML image GridLens.mdj -f png -o "out/<%=filenamify(element.name)%>.png"
 """
+import math
 import os
 from layout import Activity, Boxes, Sequence, asyn, call, create, frag, me, tw
 from staruml import Mdj, PI2, center, clip_oval, clip_rect, ref
@@ -483,7 +484,58 @@ def flowcharts():
     b.flow('x', 'f'); b.flow('f', 'bl'); b.flow('l', 'bl', via=[(110, 180), (290, 180)], into=(290, 207)); b.flow('b', 'bl', via=[(590, 230)]); b.flow('w', 'bl'); b.chain('bl', 'z', 'rg', 'o'); b.flow('sc', 'rg')
 
 
-use_cases(); classes(); sequences(); activities(); components(); deployment(); architecture(); dfds(); flowcharts()
+# ================================================================ high-level overview (C4 notation)
+def overview():
+    model = m.own(m.root, 'C4Model', name='Architecture Overview Model')
+    d = m.own(model, 'C4Diagram', name='Architecture Overview', ownedViews=[])
+    M, V = {}, {}
+
+    def boundary(name, x, y, w, h):
+        o = m.own(model, 'UMLPackage', name=name); m.node(d, 'UMLPackageView', o, x, y, w, h)
+
+    def box(k, kind, name, tech, text, x, y, w, h=80, role=None):
+        M[k] = m.own(model, kind, name=name, technology=tech, description=text)
+        if role: M[k]['kind'] = role
+        v = V[k] = m.view(kind + 'View', d, M[k], left=x, top=y, width=w, height=h, wordWrap=True)
+        v['nameLabel'] = ref(m.label(v, name, bold=True)); v['technologyLabel'] = ref(m.label(v, f'[{tech}]' if tech else '', visible=bool(tech), size=12))
+        v['descriptionLabel'] = ref(m.label(v, text, size=12, wordWrap=True)); d['ownedViews'].append(v)
+
+    def rel(a, b, pts, text='', at=None):
+        """Arrow from a to b; at = centre of its label."""
+        o = m.own(M[a], 'C4Relationship', source=ref(M[a]), target=ref(M[b]), description=text)
+        v = m.view('C4RelationshipView', d, o, tail=ref(V[a]), head=ref(V[b]), lineStyle=0, points=';'.join(f'{x}:{y}' for x, y in pts))
+        alpha, dist = PI2, 12
+        if at:   # StarUML stores a label as an angle and a distance from the middle of the line
+            (x1, y1), (x2, y2) = pts[len(pts) // 2 - 1], pts[len(pts) // 2]
+            ox, oy = at[0] - (x1 + x2) / 2, at[1] - (y1 + y2) / 2
+            alpha, dist = math.atan2(-oy, ox) - math.atan2(y1 - y2, x2 - x1), math.hypot(ox, oy)
+        v['descriptionLabel'] = ref(m.edge_label(v, o, text, alpha, dist, visible=bool(text))); v['technologyLabel'] = ref(m.edge_label(v, o, '', visible=False))
+        d['ownedViews'].append(v)
+
+    boundary("Web browser on the user's computer", 8, 140, 816, 486); boundary('Forecasting pipeline', 20, 466, 792, 148)
+    box('repo', 'C4SoftwareSystem', 'Source Repository', 'GitHub', 'Code, tests and sample data', 30, 6, 170)
+    box('host', 'C4SoftwareSystem', 'Static Web Host', 'Vercel or similar', 'Serves files only; runs no code', 315, 6, 200)
+    box('user', 'C4Person', 'Household User', '', 'Plans the next 24 hours', 620, 6, 180)
+    box('ui', 'C4Container', 'User Interface', 'React and TypeScript', 'Next 24 hours, How accurate?, Usage patterns, Your data, How it works', 30, 186, 770, 68, role='client-webapp')
+    box('data', 'C4Container', 'Data Processing', 'JavaScript', 'Checks the CSV, builds hourly rows and patterns', 30, 320, 175, role='client-webapp')
+    box('plan', 'C4Container', 'Energy Planner', 'JavaScript', 'Solar, grid cost and appliance timing', 225, 320, 175, role='client-webapp')
+    box('work', 'C4Container', 'Forecast Worker', 'Web Worker', 'Trains and tests models in the background', 420, 320, 175, role='client-webapp')
+    box('store', 'C4Container', 'Browser Storage', '', 'Settings (localStorage), forecasts (IndexedDB)', 660, 316, 140, 88, role='database')
+    for k, name, text, x in (('p1', 'Day-Ahead Features', 'Past use, calendar, weather and activity', 34), ('p2', 'Three Learners', 'Linear regression, forest, boosted trees', 234),
+                             ('p3', 'Time-of-Day Blend', 'Own weights for each four-hour block', 434), ('p4', 'Ranges and Scores', '90% likely range, test on unseen data', 630)):
+        box(k, 'C4Component', name, '', text, x, 520, 170, 70)
+    rel('repo', 'host', [(200, 46), (315, 46)], 'Vite build', (257, 36)); rel('host', 'ui', [(415, 86), (415, 186)], 'page, scripts, sample CSV', (500, 113))
+    rel('user', 'ui', [(690, 86), (690, 186)], 'CSV, settings', (644, 113)); rel('ui', 'user', [(740, 186), (740, 86)], 'plan, files', (777, 113))
+    rel('ui', 'data', [(55, 254), (55, 320)], 'CSV text', (89, 287)); rel('data', 'ui', [(130, 320), (130, 254)], 'hourly rows', (171, 287))
+    rel('ui', 'plan', [(240, 254), (240, 320)], 'forecast, tariff', (290, 287)); rel('plan', 'ui', [(350, 320), (350, 254)], 'cost plan', (386, 287))
+    rel('ui', 'work', [(440, 254), (440, 320)], 'hourly rows', (481, 287)); rel('work', 'ui', [(535, 320), (535, 254)], 'progress, result', (589, 287))
+    rel('ui', 'store', [(697, 254), (697, 316)]); rel('store', 'ui', [(765, 316), (765, 254)], 'settings', (731, 285))
+    rel('work', 'store', [(595, 350), (660, 350)], 'forecasts', (625, 337)); rel('store', 'work', [(660, 375), (595, 375)])
+    rel('work', 'p1', [(445, 400), (445, 436), (198, 436), (198, 520)], 'hourly rows', (320, 425)); rel('p4', 'work', [(715, 520), (715, 436), (565, 436), (565, 400)], 'forecast, scores', (642, 425))
+    rel('p1', 'p2', [(204, 555), (234, 555)]); rel('p2', 'p3', [(404, 555), (434, 555)]); rel('p3', 'p4', [(604, 555), (630, 555)])
+
+
+use_cases(); classes(); sequences(); activities(); components(); deployment(); architecture(); dfds(); flowcharts(); overview()
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'GridLens.mdj')
 m.save(out)
 print('wrote', out)

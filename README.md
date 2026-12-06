@@ -9,6 +9,8 @@ GridLens predicts a home's electricity use for every hour of the next day. It al
 
 Everything runs in the user's web browser. There is no server, no database server and no login, and an uploaded CSV never leaves the browser tab. Finished forecasts are saved in the browser's own IndexedDB, so opening the same data again is instant.
 
+![High-level architecture of GridLens: a static web host sends the page to the browser, where the user interface, data processing, energy planner, forecast worker and forecasting pipeline all run](report/figures/uml/architecture_overview.png)
+
 This README is for team members. It shows where each part of the work is done in the code, so you can open the right file quickly during a project review. A plain-English explanation of the project with viva practice questions (`PROJECT_EXPLANATION.md`) is kept by the team and is not in this public repository.
 
 > Line numbers below refer to the current version of the files. If you edit a file, they may shift; the function names stay the same.
@@ -295,6 +297,7 @@ cd report && tectonic GridLens_Project_Report.tex   # rebuild the report PDF (se
 | **Downloads** | `src/App.tsx` | `exportPlan()` (419), `exportPredictions()` (427), `exportReport()` (435), `saveFile()` (67) |
 | **Error messages** | `lib/engine.mjs` and `src/App.tsx` | `throw new Error` in `parseCSV`; the error toast in `App` (line 504) |
 | **Tests** | `tests/validation.test.mjs` | Named tests such as "no test-period value influences weights, tuned settings, range calibration or the first day of test forecasts and ranges" |
+| **The overall architecture** | `report/figures/uml/architecture_overview.png` | The whole system on one page (Figure 4.1 of the report) |
 | **UML / design diagrams** | `report/diagrams/GridLens.mdj` | Open it in StarUML; images are in `report/figures/uml/` |
 
 **Demo tip:** to show validation live, upload a CSV with one row deleted from the middle. GridLens rejects it with "Row N: the time series has a gap or a mixed interval." and keeps the previous data loaded.

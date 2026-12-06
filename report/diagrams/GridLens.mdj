@@ -120714,6 +120714,4115 @@
      }
     }
    ]
+  },
+  {
+   "_type": "C4Model",
+   "_id": "AAAAAAGL00000004524=",
+   "_parent": {
+    "$ref": "AAAAAAGL00000000001="
+   },
+   "name": "Architecture Overview Model",
+   "ownedElements": [
+    {
+     "_type": "C4Diagram",
+     "_id": "AAAAAAGL00000004525=",
+     "_parent": {
+      "$ref": "AAAAAAGL00000004524="
+     },
+     "name": "Architecture Overview",
+     "ownedViews": [
+      {
+       "_type": "UMLPackageView",
+       "_id": "AAAAAAGL00000004527=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004526="
+       },
+       "subViews": [
+        {
+         "_type": "UMLNameCompartmentView",
+         "_id": "AAAAAAGL00000004528=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004527="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004526="
+         },
+         "subViews": [
+          {
+           "_type": "LabelView",
+           "_id": "AAAAAAGL00000004529=",
+           "_parent": {
+            "$ref": "AAAAAAGL00000004528="
+           },
+           "subViews": [],
+           "visible": false,
+           "enabled": true,
+           "lineColor": "#000000",
+           "fillColor": "#ffffff",
+           "fontColor": "#000000",
+           "font": "Arial;13;0",
+           "showShadow": false,
+           "parentStyle": false,
+           "containerChangeable": false,
+           "containerExtending": false,
+           "left": 0,
+           "top": 0,
+           "width": 10,
+           "height": 13,
+           "text": "",
+           "horizontalAlignment": 2,
+           "verticalAlignment": 5
+          },
+          {
+           "_type": "LabelView",
+           "_id": "AAAAAAGL00000004530=",
+           "_parent": {
+            "$ref": "AAAAAAGL00000004528="
+           },
+           "subViews": [],
+           "visible": true,
+           "enabled": true,
+           "lineColor": "#000000",
+           "fillColor": "#ffffff",
+           "fontColor": "#000000",
+           "font": "Arial;13;1",
+           "showShadow": false,
+           "parentStyle": false,
+           "containerChangeable": false,
+           "containerExtending": false,
+           "left": 0,
+           "top": 0,
+           "width": 10,
+           "height": 13,
+           "text": "Web browser on the user's computer",
+           "horizontalAlignment": 2,
+           "verticalAlignment": 5
+          },
+          {
+           "_type": "LabelView",
+           "_id": "AAAAAAGL00000004531=",
+           "_parent": {
+            "$ref": "AAAAAAGL00000004528="
+           },
+           "subViews": [],
+           "visible": false,
+           "enabled": true,
+           "lineColor": "#000000",
+           "fillColor": "#ffffff",
+           "fontColor": "#000000",
+           "font": "Arial;13;0",
+           "showShadow": false,
+           "parentStyle": false,
+           "containerChangeable": false,
+           "containerExtending": false,
+           "left": 0,
+           "top": 0,
+           "width": 10,
+           "height": 13,
+           "text": "",
+           "horizontalAlignment": 2,
+           "verticalAlignment": 5
+          },
+          {
+           "_type": "LabelView",
+           "_id": "AAAAAAGL00000004532=",
+           "_parent": {
+            "$ref": "AAAAAAGL00000004528="
+           },
+           "subViews": [],
+           "visible": false,
+           "enabled": true,
+           "lineColor": "#000000",
+           "fillColor": "#ffffff",
+           "fontColor": "#000000",
+           "font": "Arial;13;0",
+           "showShadow": false,
+           "parentStyle": false,
+           "containerChangeable": false,
+           "containerExtending": false,
+           "left": 0,
+           "top": 0,
+           "width": 10,
+           "height": 13,
+           "text": "",
+           "horizontalAlignment": 2,
+           "verticalAlignment": 5
+          }
+         ],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 8,
+         "top": 140,
+         "width": 816,
+         "height": 25,
+         "stereotypeLabel": {
+          "$ref": "AAAAAAGL00000004529="
+         },
+         "nameLabel": {
+          "$ref": "AAAAAAGL00000004530="
+         },
+         "namespaceLabel": {
+          "$ref": "AAAAAAGL00000004531="
+         },
+         "propertyLabel": {
+          "$ref": "AAAAAAGL00000004532="
+         }
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": true,
+       "containerExtending": false,
+       "left": 8,
+       "top": 140,
+       "width": 816,
+       "height": 486,
+       "autoResize": false,
+       "wordWrap": false,
+       "nameCompartment": {
+        "$ref": "AAAAAAGL00000004528="
+       }
+      },
+      {
+       "_type": "UMLPackageView",
+       "_id": "AAAAAAGL00000004534=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004533="
+       },
+       "subViews": [
+        {
+         "_type": "UMLNameCompartmentView",
+         "_id": "AAAAAAGL00000004535=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004534="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004533="
+         },
+         "subViews": [
+          {
+           "_type": "LabelView",
+           "_id": "AAAAAAGL00000004536=",
+           "_parent": {
+            "$ref": "AAAAAAGL00000004535="
+           },
+           "subViews": [],
+           "visible": false,
+           "enabled": true,
+           "lineColor": "#000000",
+           "fillColor": "#ffffff",
+           "fontColor": "#000000",
+           "font": "Arial;13;0",
+           "showShadow": false,
+           "parentStyle": false,
+           "containerChangeable": false,
+           "containerExtending": false,
+           "left": 0,
+           "top": 0,
+           "width": 10,
+           "height": 13,
+           "text": "",
+           "horizontalAlignment": 2,
+           "verticalAlignment": 5
+          },
+          {
+           "_type": "LabelView",
+           "_id": "AAAAAAGL00000004537=",
+           "_parent": {
+            "$ref": "AAAAAAGL00000004535="
+           },
+           "subViews": [],
+           "visible": true,
+           "enabled": true,
+           "lineColor": "#000000",
+           "fillColor": "#ffffff",
+           "fontColor": "#000000",
+           "font": "Arial;13;1",
+           "showShadow": false,
+           "parentStyle": false,
+           "containerChangeable": false,
+           "containerExtending": false,
+           "left": 0,
+           "top": 0,
+           "width": 10,
+           "height": 13,
+           "text": "Forecasting pipeline",
+           "horizontalAlignment": 2,
+           "verticalAlignment": 5
+          },
+          {
+           "_type": "LabelView",
+           "_id": "AAAAAAGL00000004538=",
+           "_parent": {
+            "$ref": "AAAAAAGL00000004535="
+           },
+           "subViews": [],
+           "visible": false,
+           "enabled": true,
+           "lineColor": "#000000",
+           "fillColor": "#ffffff",
+           "fontColor": "#000000",
+           "font": "Arial;13;0",
+           "showShadow": false,
+           "parentStyle": false,
+           "containerChangeable": false,
+           "containerExtending": false,
+           "left": 0,
+           "top": 0,
+           "width": 10,
+           "height": 13,
+           "text": "",
+           "horizontalAlignment": 2,
+           "verticalAlignment": 5
+          },
+          {
+           "_type": "LabelView",
+           "_id": "AAAAAAGL00000004539=",
+           "_parent": {
+            "$ref": "AAAAAAGL00000004535="
+           },
+           "subViews": [],
+           "visible": false,
+           "enabled": true,
+           "lineColor": "#000000",
+           "fillColor": "#ffffff",
+           "fontColor": "#000000",
+           "font": "Arial;13;0",
+           "showShadow": false,
+           "parentStyle": false,
+           "containerChangeable": false,
+           "containerExtending": false,
+           "left": 0,
+           "top": 0,
+           "width": 10,
+           "height": 13,
+           "text": "",
+           "horizontalAlignment": 2,
+           "verticalAlignment": 5
+          }
+         ],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 20,
+         "top": 466,
+         "width": 792,
+         "height": 25,
+         "stereotypeLabel": {
+          "$ref": "AAAAAAGL00000004536="
+         },
+         "nameLabel": {
+          "$ref": "AAAAAAGL00000004537="
+         },
+         "namespaceLabel": {
+          "$ref": "AAAAAAGL00000004538="
+         },
+         "propertyLabel": {
+          "$ref": "AAAAAAGL00000004539="
+         }
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": true,
+       "containerExtending": false,
+       "left": 20,
+       "top": 466,
+       "width": 792,
+       "height": 148,
+       "autoResize": false,
+       "wordWrap": false,
+       "nameCompartment": {
+        "$ref": "AAAAAAGL00000004535="
+       }
+      },
+      {
+       "_type": "C4SoftwareSystemView",
+       "_id": "AAAAAAGL00000004541=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004540="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004542=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004541="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;1",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 13,
+         "text": "Source Repository",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004543=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004541="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "[GitHub]",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004544=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004541="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "Code, tests and sample data",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5,
+         "wordWrap": true
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "left": 30,
+       "top": 6,
+       "width": 170,
+       "height": 80,
+       "wordWrap": true,
+       "nameLabel": {
+        "$ref": "AAAAAAGL00000004542="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004543="
+       },
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004544="
+       }
+      },
+      {
+       "_type": "C4SoftwareSystemView",
+       "_id": "AAAAAAGL00000004546=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004545="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004547=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004546="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;1",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 13,
+         "text": "Static Web Host",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004548=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004546="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "[Vercel or similar]",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004549=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004546="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "Serves files only; runs no code",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5,
+         "wordWrap": true
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "left": 315,
+       "top": 6,
+       "width": 200,
+       "height": 80,
+       "wordWrap": true,
+       "nameLabel": {
+        "$ref": "AAAAAAGL00000004547="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004548="
+       },
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004549="
+       }
+      },
+      {
+       "_type": "C4PersonView",
+       "_id": "AAAAAAGL00000004551=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004550="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004552=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004551="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;1",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 13,
+         "text": "Household User",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004553=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004551="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004554=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004551="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "Plans the next 24 hours",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5,
+         "wordWrap": true
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "left": 620,
+       "top": 6,
+       "width": 180,
+       "height": 80,
+       "wordWrap": true,
+       "nameLabel": {
+        "$ref": "AAAAAAGL00000004552="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004553="
+       },
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004554="
+       }
+      },
+      {
+       "_type": "C4ContainerView",
+       "_id": "AAAAAAGL00000004556=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004555="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004557=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004556="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;1",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 13,
+         "text": "User Interface",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004558=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004556="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "[React and TypeScript]",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004559=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004556="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "Next 24 hours, How accurate?, Usage patterns, Your data, How it works",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5,
+         "wordWrap": true
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "left": 30,
+       "top": 186,
+       "width": 770,
+       "height": 68,
+       "wordWrap": true,
+       "nameLabel": {
+        "$ref": "AAAAAAGL00000004557="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004558="
+       },
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004559="
+       }
+      },
+      {
+       "_type": "C4ContainerView",
+       "_id": "AAAAAAGL00000004561=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004560="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004562=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004561="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;1",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 13,
+         "text": "Data Processing",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004563=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004561="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "[JavaScript]",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004564=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004561="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "Checks the CSV, builds hourly rows and patterns",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5,
+         "wordWrap": true
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "left": 30,
+       "top": 320,
+       "width": 175,
+       "height": 80,
+       "wordWrap": true,
+       "nameLabel": {
+        "$ref": "AAAAAAGL00000004562="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004563="
+       },
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004564="
+       }
+      },
+      {
+       "_type": "C4ContainerView",
+       "_id": "AAAAAAGL00000004566=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004565="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004567=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004566="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;1",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 13,
+         "text": "Energy Planner",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004568=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004566="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "[JavaScript]",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004569=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004566="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "Solar, grid cost and appliance timing",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5,
+         "wordWrap": true
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "left": 225,
+       "top": 320,
+       "width": 175,
+       "height": 80,
+       "wordWrap": true,
+       "nameLabel": {
+        "$ref": "AAAAAAGL00000004567="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004568="
+       },
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004569="
+       }
+      },
+      {
+       "_type": "C4ContainerView",
+       "_id": "AAAAAAGL00000004571=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004570="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004572=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004571="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;1",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 13,
+         "text": "Forecast Worker",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004573=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004571="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "[Web Worker]",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004574=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004571="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "Trains and tests models in the background",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5,
+         "wordWrap": true
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "left": 420,
+       "top": 320,
+       "width": 175,
+       "height": 80,
+       "wordWrap": true,
+       "nameLabel": {
+        "$ref": "AAAAAAGL00000004572="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004573="
+       },
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004574="
+       }
+      },
+      {
+       "_type": "C4ContainerView",
+       "_id": "AAAAAAGL00000004576=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004575="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004577=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004576="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;1",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 13,
+         "text": "Browser Storage",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004578=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004576="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004579=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004576="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "Settings (localStorage), forecasts (IndexedDB)",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5,
+         "wordWrap": true
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "left": 660,
+       "top": 316,
+       "width": 140,
+       "height": 88,
+       "wordWrap": true,
+       "nameLabel": {
+        "$ref": "AAAAAAGL00000004577="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004578="
+       },
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004579="
+       }
+      },
+      {
+       "_type": "C4ComponentView",
+       "_id": "AAAAAAGL00000004581=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004580="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004582=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004581="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;1",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 13,
+         "text": "Day-Ahead Features",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004583=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004581="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004584=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004581="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "Past use, calendar, weather and activity",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5,
+         "wordWrap": true
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "left": 34,
+       "top": 520,
+       "width": 170,
+       "height": 70,
+       "wordWrap": true,
+       "nameLabel": {
+        "$ref": "AAAAAAGL00000004582="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004583="
+       },
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004584="
+       }
+      },
+      {
+       "_type": "C4ComponentView",
+       "_id": "AAAAAAGL00000004586=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004585="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004587=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004586="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;1",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 13,
+         "text": "Three Learners",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004588=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004586="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004589=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004586="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "Linear regression, forest, boosted trees",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5,
+         "wordWrap": true
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "left": 234,
+       "top": 520,
+       "width": 170,
+       "height": 70,
+       "wordWrap": true,
+       "nameLabel": {
+        "$ref": "AAAAAAGL00000004587="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004588="
+       },
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004589="
+       }
+      },
+      {
+       "_type": "C4ComponentView",
+       "_id": "AAAAAAGL00000004591=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004590="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004592=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004591="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;1",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 13,
+         "text": "Time-of-Day Blend",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004593=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004591="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004594=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004591="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "Own weights for each four-hour block",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5,
+         "wordWrap": true
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "left": 434,
+       "top": 520,
+       "width": 170,
+       "height": 70,
+       "wordWrap": true,
+       "nameLabel": {
+        "$ref": "AAAAAAGL00000004592="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004593="
+       },
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004594="
+       }
+      },
+      {
+       "_type": "C4ComponentView",
+       "_id": "AAAAAAGL00000004596=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004595="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004597=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004596="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;1",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 13,
+         "text": "Ranges and Scores",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004598=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004596="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "LabelView",
+         "_id": "AAAAAAGL00000004599=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004596="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;12;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 10,
+         "height": 12,
+         "text": "90% likely range, test on unseen data",
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5,
+         "wordWrap": true
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "left": 630,
+       "top": 520,
+       "width": 170,
+       "height": 70,
+       "wordWrap": true,
+       "nameLabel": {
+        "$ref": "AAAAAAGL00000004597="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004598="
+       },
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004599="
+       }
+      },
+      {
+       "_type": "C4RelationshipView",
+       "_id": "AAAAAAGL00000004601=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004600="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004602=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004601="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004600="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "Vite build",
+         "alpha": 1.6207547225168393,
+         "distance": 10.012492197250394,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004601="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004603=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004601="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004600="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004601="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "tail": {
+        "$ref": "AAAAAAGL00000004541="
+       },
+       "head": {
+        "$ref": "AAAAAAGL00000004546="
+       },
+       "lineStyle": 0,
+       "points": "200:46;315:46",
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004602="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004603="
+       }
+      },
+      {
+       "_type": "C4RelationshipView",
+       "_id": "AAAAAAGL00000004605=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004604="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004606=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004605="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004604="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "page, scripts, sample CSV",
+         "alpha": 1.8350563467082266,
+         "distance": 88.05679985100527,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004605="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004607=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004605="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004604="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004605="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "tail": {
+        "$ref": "AAAAAAGL00000004546="
+       },
+       "head": {
+        "$ref": "AAAAAAGL00000004556="
+       },
+       "lineStyle": 0,
+       "points": "415:86;415:186",
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004606="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004607="
+       }
+      },
+      {
+       "_type": "C4RelationshipView",
+       "_id": "AAAAAAGL00000004609=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004608="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004610=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004609="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004608="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "CSV, settings",
+         "alpha": 4.2487413713838835,
+         "distance": 51.42956348249516,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004609="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004611=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004609="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004608="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004609="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "tail": {
+        "$ref": "AAAAAAGL00000004551="
+       },
+       "head": {
+        "$ref": "AAAAAAGL00000004556="
+       },
+       "lineStyle": 0,
+       "points": "690:86;690:186",
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004610="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004611="
+       }
+      },
+      {
+       "_type": "C4RelationshipView",
+       "_id": "AAAAAAGL00000004613=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004612="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004614=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004613="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004612="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "plan, files",
+         "alpha": -1.0146300966744435,
+         "distance": 43.56604182158393,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004613="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004615=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004613="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004612="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004613="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "tail": {
+        "$ref": "AAAAAAGL00000004556="
+       },
+       "head": {
+        "$ref": "AAAAAAGL00000004551="
+       },
+       "lineStyle": 0,
+       "points": "740:186;740:86",
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004614="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004615="
+       }
+      },
+      {
+       "_type": "C4RelationshipView",
+       "_id": "AAAAAAGL00000004617=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004616="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004618=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004617="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004616="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "CSV text",
+         "alpha": 1.5707963267948966,
+         "distance": 34.0,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004617="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004619=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004617="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004616="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004617="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "tail": {
+        "$ref": "AAAAAAGL00000004556="
+       },
+       "head": {
+        "$ref": "AAAAAAGL00000004561="
+       },
+       "lineStyle": 0,
+       "points": "55:254;55:320",
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004618="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004619="
+       }
+      },
+      {
+       "_type": "C4RelationshipView",
+       "_id": "AAAAAAGL00000004621=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004620="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004622=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004621="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004620="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "hourly rows",
+         "alpha": -1.5707963267948966,
+         "distance": 41.0,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004621="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004623=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004621="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004620="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004621="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "tail": {
+        "$ref": "AAAAAAGL00000004561="
+       },
+       "head": {
+        "$ref": "AAAAAAGL00000004556="
+       },
+       "lineStyle": 0,
+       "points": "130:320;130:254",
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004622="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004623="
+       }
+      },
+      {
+       "_type": "C4RelationshipView",
+       "_id": "AAAAAAGL00000004625=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004624="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004626=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004625="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004624="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "forecast, tariff",
+         "alpha": 1.5707963267948966,
+         "distance": 50.0,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004625="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004627=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004625="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004624="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004625="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "tail": {
+        "$ref": "AAAAAAGL00000004556="
+       },
+       "head": {
+        "$ref": "AAAAAAGL00000004566="
+       },
+       "lineStyle": 0,
+       "points": "240:254;240:320",
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004626="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004627="
+       }
+      },
+      {
+       "_type": "C4RelationshipView",
+       "_id": "AAAAAAGL00000004629=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004628="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004630=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004629="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004628="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "cost plan",
+         "alpha": -1.5707963267948966,
+         "distance": 36.0,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004629="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004631=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004629="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004628="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004629="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "tail": {
+        "$ref": "AAAAAAGL00000004566="
+       },
+       "head": {
+        "$ref": "AAAAAAGL00000004556="
+       },
+       "lineStyle": 0,
+       "points": "350:320;350:254",
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004630="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004631="
+       }
+      },
+      {
+       "_type": "C4RelationshipView",
+       "_id": "AAAAAAGL00000004633=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004632="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004634=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004633="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004632="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "hourly rows",
+         "alpha": 1.5707963267948966,
+         "distance": 41.0,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004633="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004635=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004633="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004632="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004633="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "tail": {
+        "$ref": "AAAAAAGL00000004556="
+       },
+       "head": {
+        "$ref": "AAAAAAGL00000004571="
+       },
+       "lineStyle": 0,
+       "points": "440:254;440:320",
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004634="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004635="
+       }
+      },
+      {
+       "_type": "C4RelationshipView",
+       "_id": "AAAAAAGL00000004637=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004636="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004638=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004637="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004636="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "progress, result",
+         "alpha": -1.5707963267948966,
+         "distance": 54.0,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004637="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004639=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004637="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004636="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004637="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "tail": {
+        "$ref": "AAAAAAGL00000004571="
+       },
+       "head": {
+        "$ref": "AAAAAAGL00000004556="
+       },
+       "lineStyle": 0,
+       "points": "535:320;535:254",
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004638="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004639="
+       }
+      },
+      {
+       "_type": "C4RelationshipView",
+       "_id": "AAAAAAGL00000004641=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004640="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004642=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004641="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004640="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 12,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004641="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004643=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004641="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004640="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004641="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "tail": {
+        "$ref": "AAAAAAGL00000004556="
+       },
+       "head": {
+        "$ref": "AAAAAAGL00000004576="
+       },
+       "lineStyle": 0,
+       "points": "697:254;697:316",
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004642="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004643="
+       }
+      },
+      {
+       "_type": "C4RelationshipView",
+       "_id": "AAAAAAGL00000004645=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004644="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004646=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004645="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004644="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "settings",
+         "alpha": -4.71238898038469,
+         "distance": 34.0,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004645="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004647=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004645="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004644="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004645="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "tail": {
+        "$ref": "AAAAAAGL00000004576="
+       },
+       "head": {
+        "$ref": "AAAAAAGL00000004556="
+       },
+       "lineStyle": 0,
+       "points": "765:316;765:254",
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004646="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004647="
+       }
+      },
+      {
+       "_type": "C4RelationshipView",
+       "_id": "AAAAAAGL00000004649=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004648="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004650=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004649="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004648="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "forecasts",
+         "alpha": 1.7607846147136124,
+         "distance": 13.238202294873727,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004649="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004651=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004649="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004648="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004649="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "tail": {
+        "$ref": "AAAAAAGL00000004571="
+       },
+       "head": {
+        "$ref": "AAAAAAGL00000004576="
+       },
+       "lineStyle": 0,
+       "points": "595:350;660:350",
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004650="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004651="
+       }
+      },
+      {
+       "_type": "C4RelationshipView",
+       "_id": "AAAAAAGL00000004653=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004652="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004654=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004653="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004652="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 12,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004653="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004655=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004653="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004652="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004653="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "tail": {
+        "$ref": "AAAAAAGL00000004576="
+       },
+       "head": {
+        "$ref": "AAAAAAGL00000004571="
+       },
+       "lineStyle": 0,
+       "points": "660:375;595:375",
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004654="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004655="
+       }
+      },
+      {
+       "_type": "C4RelationshipView",
+       "_id": "AAAAAAGL00000004657=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004656="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004658=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004657="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004656="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "hourly rows",
+         "alpha": -1.4352686128093957,
+         "distance": 11.10180165558726,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004657="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004659=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004657="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004656="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004657="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "tail": {
+        "$ref": "AAAAAAGL00000004571="
+       },
+       "head": {
+        "$ref": "AAAAAAGL00000004581="
+       },
+       "lineStyle": 0,
+       "points": "445:400;445:436;198:436;198:520",
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004658="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004659="
+       }
+      },
+      {
+       "_type": "C4RelationshipView",
+       "_id": "AAAAAAGL00000004661=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004660="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004662=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004661="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004660="
+         },
+         "subViews": [],
+         "visible": true,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "forecast, scores",
+         "alpha": -1.7506498265873747,
+         "distance": 11.180339887498949,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004661="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004663=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004661="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004660="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004661="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "tail": {
+        "$ref": "AAAAAAGL00000004596="
+       },
+       "head": {
+        "$ref": "AAAAAAGL00000004571="
+       },
+       "lineStyle": 0,
+       "points": "715:520;715:436;565:436;565:400",
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004662="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004663="
+       }
+      },
+      {
+       "_type": "C4RelationshipView",
+       "_id": "AAAAAAGL00000004665=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004664="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004666=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004665="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004664="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 12,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004665="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004667=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004665="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004664="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004665="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "tail": {
+        "$ref": "AAAAAAGL00000004581="
+       },
+       "head": {
+        "$ref": "AAAAAAGL00000004586="
+       },
+       "lineStyle": 0,
+       "points": "204:555;234:555",
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004666="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004667="
+       }
+      },
+      {
+       "_type": "C4RelationshipView",
+       "_id": "AAAAAAGL00000004669=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004668="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004670=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004669="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004668="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 12,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004669="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004671=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004669="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004668="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004669="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "tail": {
+        "$ref": "AAAAAAGL00000004586="
+       },
+       "head": {
+        "$ref": "AAAAAAGL00000004591="
+       },
+       "lineStyle": 0,
+       "points": "404:555;434:555",
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004670="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004671="
+       }
+      },
+      {
+       "_type": "C4RelationshipView",
+       "_id": "AAAAAAGL00000004673=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004525="
+       },
+       "model": {
+        "$ref": "AAAAAAGL00000004672="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004674=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004673="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004672="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 12,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004673="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_id": "AAAAAAGL00000004675=",
+         "_parent": {
+          "$ref": "AAAAAAGL00000004673="
+         },
+         "model": {
+          "$ref": "AAAAAAGL00000004672="
+         },
+         "subViews": [],
+         "visible": false,
+         "enabled": true,
+         "lineColor": "#000000",
+         "fillColor": "#ffffff",
+         "fontColor": "#000000",
+         "font": "Arial;13;0",
+         "showShadow": false,
+         "parentStyle": false,
+         "containerChangeable": false,
+         "containerExtending": false,
+         "left": 0,
+         "top": 0,
+         "width": 0,
+         "height": 13,
+         "text": "",
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "AAAAAAGL00000004673="
+         },
+         "edgePosition": 1,
+         "horizontalAlignment": 2,
+         "verticalAlignment": 5
+        }
+       ],
+       "visible": true,
+       "enabled": true,
+       "lineColor": "#000000",
+       "fillColor": "#ffffff",
+       "fontColor": "#000000",
+       "font": "Arial;13;0",
+       "showShadow": false,
+       "parentStyle": false,
+       "containerChangeable": false,
+       "containerExtending": false,
+       "tail": {
+        "$ref": "AAAAAAGL00000004591="
+       },
+       "head": {
+        "$ref": "AAAAAAGL00000004596="
+       },
+       "lineStyle": 0,
+       "points": "604:555;630:555",
+       "descriptionLabel": {
+        "$ref": "AAAAAAGL00000004674="
+       },
+       "technologyLabel": {
+        "$ref": "AAAAAAGL00000004675="
+       }
+      }
+     ]
+    },
+    {
+     "_type": "UMLPackage",
+     "_id": "AAAAAAGL00000004526=",
+     "_parent": {
+      "$ref": "AAAAAAGL00000004524="
+     },
+     "name": "Web browser on the user's computer"
+    },
+    {
+     "_type": "UMLPackage",
+     "_id": "AAAAAAGL00000004533=",
+     "_parent": {
+      "$ref": "AAAAAAGL00000004524="
+     },
+     "name": "Forecasting pipeline"
+    },
+    {
+     "_type": "C4SoftwareSystem",
+     "_id": "AAAAAAGL00000004540=",
+     "_parent": {
+      "$ref": "AAAAAAGL00000004524="
+     },
+     "name": "Source Repository",
+     "technology": "GitHub",
+     "description": "Code, tests and sample data",
+     "ownedElements": [
+      {
+       "_type": "C4Relationship",
+       "_id": "AAAAAAGL00000004600=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004540="
+       },
+       "source": {
+        "$ref": "AAAAAAGL00000004540="
+       },
+       "target": {
+        "$ref": "AAAAAAGL00000004545="
+       },
+       "description": "Vite build"
+      }
+     ]
+    },
+    {
+     "_type": "C4SoftwareSystem",
+     "_id": "AAAAAAGL00000004545=",
+     "_parent": {
+      "$ref": "AAAAAAGL00000004524="
+     },
+     "name": "Static Web Host",
+     "technology": "Vercel or similar",
+     "description": "Serves files only; runs no code",
+     "ownedElements": [
+      {
+       "_type": "C4Relationship",
+       "_id": "AAAAAAGL00000004604=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004545="
+       },
+       "source": {
+        "$ref": "AAAAAAGL00000004545="
+       },
+       "target": {
+        "$ref": "AAAAAAGL00000004555="
+       },
+       "description": "page, scripts, sample CSV"
+      }
+     ]
+    },
+    {
+     "_type": "C4Person",
+     "_id": "AAAAAAGL00000004550=",
+     "_parent": {
+      "$ref": "AAAAAAGL00000004524="
+     },
+     "name": "Household User",
+     "technology": "",
+     "description": "Plans the next 24 hours",
+     "ownedElements": [
+      {
+       "_type": "C4Relationship",
+       "_id": "AAAAAAGL00000004608=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004550="
+       },
+       "source": {
+        "$ref": "AAAAAAGL00000004550="
+       },
+       "target": {
+        "$ref": "AAAAAAGL00000004555="
+       },
+       "description": "CSV, settings"
+      }
+     ]
+    },
+    {
+     "_type": "C4Container",
+     "_id": "AAAAAAGL00000004555=",
+     "_parent": {
+      "$ref": "AAAAAAGL00000004524="
+     },
+     "name": "User Interface",
+     "technology": "React and TypeScript",
+     "description": "Next 24 hours, How accurate?, Usage patterns, Your data, How it works",
+     "kind": "client-webapp",
+     "ownedElements": [
+      {
+       "_type": "C4Relationship",
+       "_id": "AAAAAAGL00000004612=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004555="
+       },
+       "source": {
+        "$ref": "AAAAAAGL00000004555="
+       },
+       "target": {
+        "$ref": "AAAAAAGL00000004550="
+       },
+       "description": "plan, files"
+      },
+      {
+       "_type": "C4Relationship",
+       "_id": "AAAAAAGL00000004616=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004555="
+       },
+       "source": {
+        "$ref": "AAAAAAGL00000004555="
+       },
+       "target": {
+        "$ref": "AAAAAAGL00000004560="
+       },
+       "description": "CSV text"
+      },
+      {
+       "_type": "C4Relationship",
+       "_id": "AAAAAAGL00000004624=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004555="
+       },
+       "source": {
+        "$ref": "AAAAAAGL00000004555="
+       },
+       "target": {
+        "$ref": "AAAAAAGL00000004565="
+       },
+       "description": "forecast, tariff"
+      },
+      {
+       "_type": "C4Relationship",
+       "_id": "AAAAAAGL00000004632=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004555="
+       },
+       "source": {
+        "$ref": "AAAAAAGL00000004555="
+       },
+       "target": {
+        "$ref": "AAAAAAGL00000004570="
+       },
+       "description": "hourly rows"
+      },
+      {
+       "_type": "C4Relationship",
+       "_id": "AAAAAAGL00000004640=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004555="
+       },
+       "source": {
+        "$ref": "AAAAAAGL00000004555="
+       },
+       "target": {
+        "$ref": "AAAAAAGL00000004575="
+       },
+       "description": ""
+      }
+     ]
+    },
+    {
+     "_type": "C4Container",
+     "_id": "AAAAAAGL00000004560=",
+     "_parent": {
+      "$ref": "AAAAAAGL00000004524="
+     },
+     "name": "Data Processing",
+     "technology": "JavaScript",
+     "description": "Checks the CSV, builds hourly rows and patterns",
+     "kind": "client-webapp",
+     "ownedElements": [
+      {
+       "_type": "C4Relationship",
+       "_id": "AAAAAAGL00000004620=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004560="
+       },
+       "source": {
+        "$ref": "AAAAAAGL00000004560="
+       },
+       "target": {
+        "$ref": "AAAAAAGL00000004555="
+       },
+       "description": "hourly rows"
+      }
+     ]
+    },
+    {
+     "_type": "C4Container",
+     "_id": "AAAAAAGL00000004565=",
+     "_parent": {
+      "$ref": "AAAAAAGL00000004524="
+     },
+     "name": "Energy Planner",
+     "technology": "JavaScript",
+     "description": "Solar, grid cost and appliance timing",
+     "kind": "client-webapp",
+     "ownedElements": [
+      {
+       "_type": "C4Relationship",
+       "_id": "AAAAAAGL00000004628=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004565="
+       },
+       "source": {
+        "$ref": "AAAAAAGL00000004565="
+       },
+       "target": {
+        "$ref": "AAAAAAGL00000004555="
+       },
+       "description": "cost plan"
+      }
+     ]
+    },
+    {
+     "_type": "C4Container",
+     "_id": "AAAAAAGL00000004570=",
+     "_parent": {
+      "$ref": "AAAAAAGL00000004524="
+     },
+     "name": "Forecast Worker",
+     "technology": "Web Worker",
+     "description": "Trains and tests models in the background",
+     "kind": "client-webapp",
+     "ownedElements": [
+      {
+       "_type": "C4Relationship",
+       "_id": "AAAAAAGL00000004636=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004570="
+       },
+       "source": {
+        "$ref": "AAAAAAGL00000004570="
+       },
+       "target": {
+        "$ref": "AAAAAAGL00000004555="
+       },
+       "description": "progress, result"
+      },
+      {
+       "_type": "C4Relationship",
+       "_id": "AAAAAAGL00000004648=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004570="
+       },
+       "source": {
+        "$ref": "AAAAAAGL00000004570="
+       },
+       "target": {
+        "$ref": "AAAAAAGL00000004575="
+       },
+       "description": "forecasts"
+      },
+      {
+       "_type": "C4Relationship",
+       "_id": "AAAAAAGL00000004656=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004570="
+       },
+       "source": {
+        "$ref": "AAAAAAGL00000004570="
+       },
+       "target": {
+        "$ref": "AAAAAAGL00000004580="
+       },
+       "description": "hourly rows"
+      }
+     ]
+    },
+    {
+     "_type": "C4Container",
+     "_id": "AAAAAAGL00000004575=",
+     "_parent": {
+      "$ref": "AAAAAAGL00000004524="
+     },
+     "name": "Browser Storage",
+     "technology": "",
+     "description": "Settings (localStorage), forecasts (IndexedDB)",
+     "kind": "database",
+     "ownedElements": [
+      {
+       "_type": "C4Relationship",
+       "_id": "AAAAAAGL00000004644=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004575="
+       },
+       "source": {
+        "$ref": "AAAAAAGL00000004575="
+       },
+       "target": {
+        "$ref": "AAAAAAGL00000004555="
+       },
+       "description": "settings"
+      },
+      {
+       "_type": "C4Relationship",
+       "_id": "AAAAAAGL00000004652=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004575="
+       },
+       "source": {
+        "$ref": "AAAAAAGL00000004575="
+       },
+       "target": {
+        "$ref": "AAAAAAGL00000004570="
+       },
+       "description": ""
+      }
+     ]
+    },
+    {
+     "_type": "C4Component",
+     "_id": "AAAAAAGL00000004580=",
+     "_parent": {
+      "$ref": "AAAAAAGL00000004524="
+     },
+     "name": "Day-Ahead Features",
+     "technology": "",
+     "description": "Past use, calendar, weather and activity",
+     "ownedElements": [
+      {
+       "_type": "C4Relationship",
+       "_id": "AAAAAAGL00000004664=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004580="
+       },
+       "source": {
+        "$ref": "AAAAAAGL00000004580="
+       },
+       "target": {
+        "$ref": "AAAAAAGL00000004585="
+       },
+       "description": ""
+      }
+     ]
+    },
+    {
+     "_type": "C4Component",
+     "_id": "AAAAAAGL00000004585=",
+     "_parent": {
+      "$ref": "AAAAAAGL00000004524="
+     },
+     "name": "Three Learners",
+     "technology": "",
+     "description": "Linear regression, forest, boosted trees",
+     "ownedElements": [
+      {
+       "_type": "C4Relationship",
+       "_id": "AAAAAAGL00000004668=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004585="
+       },
+       "source": {
+        "$ref": "AAAAAAGL00000004585="
+       },
+       "target": {
+        "$ref": "AAAAAAGL00000004590="
+       },
+       "description": ""
+      }
+     ]
+    },
+    {
+     "_type": "C4Component",
+     "_id": "AAAAAAGL00000004590=",
+     "_parent": {
+      "$ref": "AAAAAAGL00000004524="
+     },
+     "name": "Time-of-Day Blend",
+     "technology": "",
+     "description": "Own weights for each four-hour block",
+     "ownedElements": [
+      {
+       "_type": "C4Relationship",
+       "_id": "AAAAAAGL00000004672=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004590="
+       },
+       "source": {
+        "$ref": "AAAAAAGL00000004590="
+       },
+       "target": {
+        "$ref": "AAAAAAGL00000004595="
+       },
+       "description": ""
+      }
+     ]
+    },
+    {
+     "_type": "C4Component",
+     "_id": "AAAAAAGL00000004595=",
+     "_parent": {
+      "$ref": "AAAAAAGL00000004524="
+     },
+     "name": "Ranges and Scores",
+     "technology": "",
+     "description": "90% likely range, test on unseen data",
+     "ownedElements": [
+      {
+       "_type": "C4Relationship",
+       "_id": "AAAAAAGL00000004660=",
+       "_parent": {
+        "$ref": "AAAAAAGL00000004595="
+       },
+       "source": {
+        "$ref": "AAAAAAGL00000004595="
+       },
+       "target": {
+        "$ref": "AAAAAAGL00000004570="
+       },
+       "description": "forecast, scores"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

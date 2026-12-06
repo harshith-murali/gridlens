@@ -6,7 +6,7 @@
 StarUML can export the same diagrams itself (File > Export Diagram As), but an unlicensed copy
 stamps a watermark on every image. This script draws the views stored in the .mdj file --
 positions, sizes, waypoints, names, stereotypes, guards, multiplicities -- using standard
-UML 2.x notation (and Gane-Sarson / ISO 5807 symbols for the DFD and flowcharts), so the
+UML 2.x notation (and C4 / Gane-Sarson / ISO 5807 symbols for the overview, DFDs and flowcharts), so the
 figures in the report and the editable StarUML project always describe the same model.
 """
 import html
@@ -358,6 +358,35 @@ class Renderer:
             cy = y + (h - wave) / 2
         svg.text(x + w / 2 + (6 if t == 'FCInternalStorageView' else 0), cy + 4.5, name, bold=True)
 
+    # ------------------------------------------------------------ C4 elements
+    def c4(self, svg, v, t):
+        mo = self.m.get(v['model'])
+        x, y, w, h = v['left'], v['top'], v['width'], v['height']
+        top = y
+        if t == 'C4PersonView':        # head and shoulders
+            svg.rect(x, y + 22, w, h - 22, rx=14)
+            svg.circle(x + w / 2, y + 13, 13)
+            top = y + 24
+        elif mo.get('kind') == 'database':   # cylinder
+            r = 8
+            svg.path(f'M{x},{y + r} A{w / 2},{r} 0 0 1 {x + w},{y + r} V{y + h - r} A{w / 2},{r} 0 0 1 {x},{y + h - r} Z', fill='#fff')
+            svg.path(f'M{x},{y + r} A{w / 2},{r} 0 0 0 {x + w},{y + r}')
+            top = y + 2 * r
+        else:
+            svg.rect(x, y, w, h)
+        rows = [(mo['name'], True, FONT)]
+        if mo.get('technology'):
+            rows.append((f"[{mo['technology']}]", False, 12))
+        line = ''
+        for word in mo.get('description', '').split():
+            if line and tw(line + ' ' + word, 12) > w - 14:
+                rows.append((line, False, 12)); line = word
+            else:
+                line = (line + ' ' + word).strip()
+        if line:
+            rows.append((line, False, 12))
+        svg.lines(x + w / 2, (top + y + h) / 2, rows, gap=16)
+
     # ------------------------------------------------------------ edges
     def edge(self, svg, v, t, extra=None):
         pts = pts_of(v)
@@ -405,6 +434,10 @@ class Renderer:
             svg.line(shorten(pts, -1, 3)); arrow(svg, pts[-2], pts[-1], 'filled')
             if mo.get('name'):
                 self.place(svg, v, pts, mo['name'], key='nameLabel', size=12.5)
+        elif t == 'C4RelationshipView':
+            svg.line(shorten(pts, -1, 3)); arrow(svg, pts[-2], pts[-1], 'filled')
+            if mo.get('description'):
+                self.place(svg, v, pts, mo['description'], key='descriptionLabel', size=12.5)
 
     def socket(self, svg, pts):
         """Required interface: a line ending in a half circle that cups the provided ball."""
@@ -573,6 +606,8 @@ class Renderer:
                     self.control(svg, v)
                 elif vt.startswith('DFD'):
                     self.dfd(svg, v, vt)
+                elif vt.startswith('C4'):
+                    self.c4(svg, v, vt)
                 elif vt.startswith('FC'):
                     self.flowchart(svg, v, vt)
                 else:
@@ -626,6 +661,7 @@ FILES = {
     'Activity - Visualisation and export': 'activity_7_visualisation_export',
     'Component Diagram': 'component_diagram',
     'Deployment Diagram': 'deployment_diagram',
+    'Architecture Overview': 'architecture_overview',
     'System Architecture': 'system_architecture',
     'DFD Level 0': 'dfd_level_0',
     'DFD Level 1': 'dfd_level_1',
