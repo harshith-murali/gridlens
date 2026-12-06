@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="718" height="1024" viewBox="-4 -4 718 1024" font-family="Arial, Helvetica, sans-serif" font-size="13"><rect x="-4" y="-4" width="718" height="1024" fill="#fff"/>
+<rect x="210.0" y="10.0" width="270.0" height="996.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<polyline points="210.0,40.0 480.0,40.0" fill="none" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="345.0" y="30.0" text-anchor="middle" font-size="13" font-weight="bold">GridLens page (main thread)</text>
+<rect x="480.0" y="10.0" width="220.0" height="996.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<polyline points="480.0,40.0 700.0,40.0" fill="none" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="590.0" y="30.0" text-anchor="middle" font-size="13" font-weight="bold">Web Worker</text>
+<rect x="10.0" y="10.0" width="200.0" height="996.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<polyline points="10.0,40.0 210.0,40.0" fill="none" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="110.0" y="30.0" text-anchor="middle" font-size="13" font-weight="bold">Household User</text>
+<polyline points="110.0,82.0 110.0,112.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="115.5,101.0 110.0,112.0 104.5,101.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="173.0,132.0 276.0,132.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="265.0,126.5 276.0,132.0 265.0,137.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="345.0,153.0 345.0,191.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="350.5,180.0 345.0,191.0 339.5,180.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="345.0,217.0 345.0,250.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="350.5,239.0 345.0,250.0 339.5,239.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="345.0,291.0 345.0,329.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="350.5,318.0 345.0,329.0 339.5,318.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="327.0,342.0 191.0,342.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="202.0,347.5 191.0,342.0 202.0,336.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="110.0,322.0 110.0,225.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="104.5,236.0 110.0,225.0 115.5,236.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="181.0,204.0 327.0,204.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="316.0,198.5 327.0,204.0 316.0,209.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="345.0,355.0 345.0,422.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="350.5,411.0 345.0,422.0 339.5,411.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="345.0,430.0 345.0,484.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="350.5,473.0 345.0,484.0 339.5,473.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="590.0,430.0 590.0,472.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="595.5,461.0 590.0,472.0 584.5,461.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="590.0,513.0 590.0,532.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="595.5,521.0 590.0,532.0 584.5,521.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="590.0,573.0 590.0,592.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="595.5,581.0 590.0,592.0 584.5,581.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="345.0,525.0 345.0,674.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="350.5,663.0 345.0,674.0 339.5,663.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="590.0,633.0 590.0,674.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="595.5,663.0 590.0,674.0 584.5,663.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="345.0,682.0 345.0,718.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="350.5,707.0 345.0,718.0 339.5,707.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="345.0,759.0 345.0,778.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="350.5,767.0 345.0,778.0 339.5,767.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="260.0,798.0 177.0,798.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="188.0,803.5 177.0,798.0 188.0,792.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="110.0,819.0 110.0,857.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="115.5,846.0 110.0,857.0 104.5,846.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="128.0,870.0 273.0,870.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="262.0,864.5 273.0,870.0 262.0,875.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="345.0,850.0 345.0,819.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="339.5,830.0 345.0,819.0 350.5,830.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="110.0,883.0 110.0,941.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="115.5,930.0 110.0,941.0 104.5,930.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="110.0" cy="72.0" r="10.0" fill="#000" stroke="#000" stroke-width="1.2"/>
+<rect x="46.0" y="112.0" width="127.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="109.5" y="137.0" text-anchor="middle" font-size="13" font-weight="bold">Open GridLens</text>
+<rect x="276.0" y="112.0" width="137.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="344.5" y="137.0" text-anchor="middle" font-size="13" font-weight="bold">Load built-in CSV</text>
+<polygon points="345.0,191.0 363.0,204.0 345.0,217.0 327.0,204.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="256.0" y="250.0" width="178.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="345.0" y="275.0" text-anchor="middle" font-size="13" font-weight="bold">Parse and validate CSV</text>
+<polygon points="345.0,329.0 363.0,342.0 345.0,355.0 327.0,342.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="30.0" y="322.0" width="161.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="110.5" y="347.0" text-anchor="middle" font-size="13" font-weight="bold">Read error message</text>
+<rect x="40.0" y="184.0" width="141.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="110.5" y="209.0" text-anchor="middle" font-size="13" font-weight="bold">Choose a CSV file</text>
+<rect x="302.0" y="423.0" width="330.0" height="6.0" rx="0" fill="#000" stroke="#000" stroke-width="0.5"/>
+<rect x="232.0" y="484.0" width="226.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="345.0" y="509.0" text-anchor="middle" font-size="13" font-weight="bold">Show progress and data pages</text>
+<rect x="500.0" y="472.0" width="181.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="590.5" y="497.0" text-anchor="middle" font-size="13" font-weight="bold">Train and tune learners</text>
+<rect x="488.0" y="532.0" width="203.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="589.5" y="557.0" text-anchor="middle" font-size="13" font-weight="bold">Choose blends, size ranges</text>
+<rect x="490.0" y="592.0" width="200.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="590.0" y="617.0" text-anchor="middle" font-size="13" font-weight="bold">Refit and forecast 24 hours</text>
+<rect x="302.0" y="675.0" width="330.0" height="6.0" rx="0" fill="#000" stroke="#000" stroke-width="0.5"/>
+<rect x="256.0" y="718.0" width="178.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="345.0" y="743.0" text-anchor="middle" font-size="13" font-weight="bold">Estimate solar and cost</text>
+<rect x="260.0" y="778.0" width="170.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="345.0" y="803.0" text-anchor="middle" font-size="13" font-weight="bold">Show the five sections</text>
+<rect x="42.0" y="778.0" width="135.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="109.5" y="803.0" text-anchor="middle" font-size="13" font-weight="bold">Study the results</text>
+<polygon points="110.0,857.0 128.0,870.0 110.0,883.0 92.0,870.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="273.0" y="850.0" width="144.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="345.0" y="875.0" text-anchor="middle" font-size="13" font-weight="bold">Build and save file</text>
+<circle cx="110.0" cy="954.0" r="13.0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<circle cx="110.0" cy="954.0" r="8.0" fill="#000" stroke="#000" stroke-width="1.2"/>
+<text x="296.7" y="336.5" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[invalid]</text>
+<text x="370.8" y="376.9" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[valid]</text>
+<text x="157.3" y="864.7" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[export]</text>
+<text x="137.2" y="904.6" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[finish]</text>
+</svg>

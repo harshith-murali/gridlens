@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="510" viewBox="-4 -16 800 510" font-family="Arial, Helvetica, sans-serif" font-size="13"><rect x="-4" y="-16" width="800" height="510" fill="#fff"/>
+<polygon points="290.0,10.0 300.0,0.0 780.0,0.0 770.0,10.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="770.0,10.0 780.0,0.0 780.0,470.0 770.0,480.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="290.0" y="10.0" width="480.0" height="470.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="300.0" y="27.0" text-anchor="start" font-size="11.5">«device»</text>
+<text x="300.0" y="43.0" text-anchor="start" font-size="13" font-weight="bold">User&#x27;s Computer</text>
+<polygon points="310.0,75.0 317.0,68.0 765.0,68.0 758.0,75.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="758.0,75.0 765.0,68.0 765.0,363.0 758.0,370.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="310.0" y="75.0" width="448.0" height="295.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="320.0" y="92.0" text-anchor="start" font-size="11.5">«executionEnvironment»</text>
+<text x="320.0" y="108.0" text-anchor="start" font-size="13" font-weight="bold">Web Browser</text>
+<polygon points="10.0,10.0 20.0,0.0 210.0,0.0 200.0,10.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="200.0,10.0 210.0,0.0 210.0,350.0 200.0,360.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="10.0" y="10.0" width="190.0" height="350.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="20.0" y="27.0" text-anchor="start" font-size="11.5">«device»</text>
+<text x="20.0" y="43.0" text-anchor="start" font-size="13" font-weight="bold">Static Web Host</text>
+<polygon points="328.0,140.0 335.0,133.0 505.0,133.0 498.0,140.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="498.0,140.0 505.0,133.0 505.0,348.0 498.0,355.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="328.0" y="140.0" width="170.0" height="215.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="338.0" y="157.0" text-anchor="start" font-size="11.5">«executionEnvironment»</text>
+<text x="338.0" y="173.0" text-anchor="start" font-size="13" font-weight="bold">Main Thread</text>
+<polygon points="600.0,140.0 607.0,133.0 747.0,133.0 740.0,140.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="740.0,140.0 747.0,133.0 747.0,253.0 740.0,260.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="600.0" y="140.0" width="140.0" height="120.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="610.0" y="157.0" text-anchor="start" font-size="11.5">«executionEnvironment»</text>
+<text x="610.0" y="173.0" text-anchor="start" font-size="13" font-weight="bold">Worker Thread</text>
+<polyline points="200.0,160.0 290.0,160.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="505.0,215.0 600.0,215.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="28.0" y="78.0" width="150.0" height="42.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M160,84 h7 l5,5 v11 h-12 z M167,84 v5 h5" fill="none" stroke="#000" stroke-width="1"/>
+<text x="98.0" y="95.5" text-anchor="middle" font-size="11">«artifact»</text>
+<text x="98.0" y="111.0" text-anchor="middle" font-size="12.5" font-weight="bold">index.html</text>
+<rect x="28.0" y="132.0" width="150.0" height="42.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M160,138 h7 l5,5 v11 h-12 z M167,138 v5 h5" fill="none" stroke="#000" stroke-width="1"/>
+<text x="98.0" y="149.5" text-anchor="middle" font-size="11">«artifact»</text>
+<text x="98.0" y="165.0" text-anchor="middle" font-size="12.5" font-weight="bold">index.js</text>
+<rect x="28.0" y="186.0" width="150.0" height="42.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M160,192 h7 l5,5 v11 h-12 z M167,192 v5 h5" fill="none" stroke="#000" stroke-width="1"/>
+<text x="98.0" y="203.5" text-anchor="middle" font-size="11">«artifact»</text>
+<text x="98.0" y="219.0" text-anchor="middle" font-size="12.5" font-weight="bold">index.css</text>
+<rect x="28.0" y="240.0" width="150.0" height="42.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M160,246 h7 l5,5 v11 h-12 z M167,246 v5 h5" fill="none" stroke="#000" stroke-width="1"/>
+<text x="98.0" y="257.5" text-anchor="middle" font-size="11">«artifact»</text>
+<text x="98.0" y="273.0" text-anchor="middle" font-size="12.5" font-weight="bold">forecast-worker.js</text>
+<rect x="28.0" y="294.0" width="150.0" height="42.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M160,300 h7 l5,5 v11 h-12 z M167,300 v5 h5" fill="none" stroke="#000" stroke-width="1"/>
+<text x="98.0" y="311.5" text-anchor="middle" font-size="11">«artifact»</text>
+<text x="98.0" y="327.0" text-anchor="middle" font-size="12.5" font-weight="bold">household-hourly.csv</text>
+<rect x="344.0" y="200.0" width="130.0" height="42.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M456,206 h7 l5,5 v11 h-12 z M463,206 v5 h5" fill="none" stroke="#000" stroke-width="1"/>
+<text x="404.0" y="217.5" text-anchor="middle" font-size="11">«artifact»</text>
+<text x="404.0" y="233.0" text-anchor="middle" font-size="12.5" font-weight="bold">React UI</text>
+<rect x="344.0" y="250.0" width="130.0" height="42.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M456,256 h7 l5,5 v11 h-12 z M463,256 v5 h5" fill="none" stroke="#000" stroke-width="1"/>
+<text x="404.0" y="267.5" text-anchor="middle" font-size="11">«artifact»</text>
+<text x="404.0" y="283.0" text-anchor="middle" font-size="12.5" font-weight="bold">engine functions</text>
+<rect x="344.0" y="300.0" width="130.0" height="42.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M456,306 h7 l5,5 v11 h-12 z M463,306 v5 h5" fill="none" stroke="#000" stroke-width="1"/>
+<text x="404.0" y="317.5" text-anchor="middle" font-size="11">«artifact»</text>
+<text x="404.0" y="333.0" text-anchor="middle" font-size="12.5" font-weight="bold">rows and results</text>
+<rect x="610.0" y="200.0" width="120.0" height="42.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M712,206 h7 l5,5 v11 h-12 z M719,206 v5 h5" fill="none" stroke="#000" stroke-width="1"/>
+<text x="665.0" y="217.5" text-anchor="middle" font-size="11">«artifact»</text>
+<text x="665.0" y="233.0" text-anchor="middle" font-size="12.5" font-weight="bold">engine functions</text>
+<rect x="515.0" y="300.0" width="110.0" height="42.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M607,306 h7 l5,5 v11 h-12 z M614,306 v5 h5" fill="none" stroke="#000" stroke-width="1"/>
+<text x="565.0" y="317.5" text-anchor="middle" font-size="11">«artifact»</text>
+<text x="565.0" y="333.0" text-anchor="middle" font-size="12.5" font-weight="bold">localStorage</text>
+<rect x="637.0" y="300.0" width="110.0" height="42.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M729,306 h7 l5,5 v11 h-12 z M736,306 v5 h5" fill="none" stroke="#000" stroke-width="1"/>
+<text x="687.0" y="317.5" text-anchor="middle" font-size="11">«artifact»</text>
+<text x="687.0" y="333.0" text-anchor="middle" font-size="12.5" font-weight="bold">IndexedDB</text>
+<rect x="325.0" y="400.0" width="170.0" height="42.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M477,406 h7 l5,5 v11 h-12 z M484,406 v5 h5" fill="none" stroke="#000" stroke-width="1"/>
+<text x="405.0" y="417.5" text-anchor="middle" font-size="11">«artifact»</text>
+<text x="405.0" y="433.0" text-anchor="middle" font-size="12.5" font-weight="bold">meter readings (CSV)</text>
+<rect x="520.0" y="400.0" width="180.0" height="42.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M682,406 h7 l5,5 v11 h-12 z M689,406 v5 h5" fill="none" stroke="#000" stroke-width="1"/>
+<text x="605.0" y="417.5" text-anchor="middle" font-size="11">«artifact»</text>
+<text x="605.0" y="433.0" text-anchor="middle" font-size="12.5" font-weight="bold">downloads (CSV, JSON)</text>
+<text x="245.0" y="154.7" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">«HTTPS»</text>
+<text x="552.5" y="207.7" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">postMessage</text>
+</svg>

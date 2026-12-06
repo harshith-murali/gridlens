@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="971" height="1050" viewBox="-10 -10 971 1050" font-family="Arial, Helvetica, sans-serif" font-size="13"><rect x="-10" y="-10" width="971" height="1050" fill="#fff"/>
+<rect x="4.0" y="4.0" width="943.0" height="1022.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M4,26 H227.7 L235.7,18 V4" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="10.0" y="20.0" font-size="13"><tspan font-weight="bold">sd</tspan> Preprocessing and aggregation</text>
+<rect x="217.0" y="272.0" width="379.0" height="326.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M217,292 H257.712 L265.712,284 V272" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="224.0" y="287.0" text-anchor="start" font-size="13" font-weight="bold">loop</text>
+<rect x="191.0" y="616.0" width="738.0" height="310.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M191,636 H224.186 L232.186,628 V616" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="198.0" y="631.0" text-anchor="start" font-size="13" font-weight="bold">opt</text>
+<rect x="594.0" y="710.0" width="323.0" height="158.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M594,730 H634.712 L642.712,722 V710" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="601.0" y="725.0" text-anchor="start" font-size="13" font-weight="bold">loop</text>
+<rect x="54.0" y="50.0" width="90.0" height="40.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="99.0" y="75.0" text-anchor="middle" font-size="13" font-weight="bold">App</text>
+<polyline points="99.0,90.0 99.0,1008.0" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="300.0" y="50.0" width="90.0" height="40.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="345.0" y="75.0" text-anchor="middle" font-size="13" font-weight="bold">parseCSV</text>
+<polyline points="345.0,90.0 345.0,1008.0" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="519.0" y="50.0" width="102.0" height="40.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="570.0" y="75.0" text-anchor="middle" font-size="13" font-weight="bold">row helpers</text>
+<polyline points="570.0,90.0 570.0,1008.0" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="640.0" y="50.0" width="179.0" height="40.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="729.5" y="75.0" text-anchor="middle" font-size="13" font-weight="bold">aggregateQuarterHours</text>
+<polyline points="729.5,90.0 729.5,1008.0" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="338.0" y="128.0" width="14.0" height="828.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="345.0" y="182.0" width="14.0" height="14.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="345.0" y="576.0" width="14.0" height="14.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="563.0" y="212.0" width="14.0" height="36.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="563.0" y="342.0" width="14.0" height="36.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="563.0" y="414.0" width="14.0" height="36.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="563.0" y="486.0" width="14.0" height="36.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="722.5" y="686.0" width="14.0" height="212.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="729.5" y="798.0" width="14.0" height="14.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="729.5" y="846.0" width="14.0" height="14.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<polyline points="99.0,128.0 337.0,128.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="327.0,123.0 338.0,128.0 327.0,133.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="352.0,164.0 381.0,164.0 381.0,182.0 360.0,182.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="370.0,187.0 359.0,182.0 370.0,177.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="352.0,212.0 562.0,212.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="552.0,207.0 563.0,212.0 552.0,217.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="563.0,248.0 353.0,248.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polyline points="363.0,253.5 352.0,248.0 363.0,242.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="352.0,342.0 562.0,342.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="552.0,337.0 563.0,342.0 552.0,347.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="563.0,378.0 353.0,378.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polyline points="363.0,383.5 352.0,378.0 363.0,372.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="352.0,414.0 562.0,414.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="552.0,409.0 563.0,414.0 552.0,419.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="563.0,450.0 353.0,450.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polyline points="363.0,455.5 352.0,450.0 363.0,444.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="352.0,486.0 562.0,486.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="552.0,481.0 563.0,486.0 552.0,491.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="563.0,522.0 353.0,522.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polyline points="363.0,527.5 352.0,522.0 363.0,516.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="352.0,558.0 381.0,558.0 381.0,576.0 360.0,576.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="370.0,581.0 359.0,576.0 370.0,571.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="352.0,686.0 721.5,686.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="711.5,681.0 722.5,686.0 711.5,691.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="736.5,780.0 765.5,780.0 765.5,798.0 744.5,798.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="754.5,803.0 743.5,798.0 754.5,793.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="736.5,828.0 765.5,828.0 765.5,846.0 744.5,846.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="754.5,851.0 743.5,846.0 754.5,841.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="722.5,898.0 353.0,898.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polyline points="363.0,903.5 352.0,898.0 363.0,892.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="338.0,956.0 100.0,956.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polyline points="110.0,961.5 99.0,956.0 110.0,950.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="271.7" y="287.0" text-anchor="start" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[each data row]</text>
+<text x="238.2" y="631.0" text-anchor="start" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[interval = 15 min]</text>
+<text x="648.7" y="725.0" text-anchor="start" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[each four rows]</text>
+<text x="218.5" y="122.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">1 : parseCSV(text)</text>
+<text x="387.0" y="177.0" text-anchor="start" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">2 : strip BOM, split lines</text>
+<text x="457.5" y="206.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">3 : splitCSVLine(header)</text>
+<text x="457.5" y="242.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">4 : column map</text>
+<text x="457.5" y="336.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">5 : splitCSVLine(line)</text>
+<text x="457.5" y="372.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">6 : fields</text>
+<text x="457.5" y="408.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">7 : parseTimestamp(text)</text>
+<text x="457.5" y="444.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">8 : IST wall time</text>
+<text x="457.5" y="480.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">9 : numeric(value)</text>
+<text x="457.5" y="516.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">10 : number or null</text>
+<text x="387.0" y="571.0" text-anchor="start" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">11 : check constant interval</text>
+<text x="537.2" y="680.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">12 : aggregateQuarterHours(rows)</text>
+<text x="771.5" y="793.0" text-anchor="start" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">13 : sum load and solar</text>
+<text x="771.5" y="841.0" text-anchor="start" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">14 : average context</text>
+<text x="537.2" y="892.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">15 : hourly rows</text>
+<text x="218.5" y="950.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">16 : {rows, sourceRows, cadence}</text>
+</svg>

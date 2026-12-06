@@ -105,7 +105,7 @@ code { padding: 1px 6px; border-radius: 5px; background: var(--line-2); font-siz
 .card { min-width: 0; margin-bottom: 18px; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
 .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
 .card-head h2 { display: flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 700; letter-spacing: -.2px; }
-.card-head h2 svg { color: var(--green); }
+.card-head h2 svg { flex: 0 0 auto; color: var(--green); }
 .card-head p { margin-top: 4px; color: var(--muted); font-size: 14px; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
 .grid-2 > .card { margin-bottom: 18px; }
@@ -188,11 +188,17 @@ code { padding: 1px 6px; border-radius: 5px; background: var(--line-2); font-siz
 .mini-bar { width: 100%; border-radius: 5px 5px 2px 2px; background: #b9dccb; }
 .mini-bar.peak { background: var(--green); }
 .mini-col span { position: absolute; left: 50%; bottom: -21px; transform: translateX(-50%); color: var(--muted); font-size: 11px; white-space: nowrap; }
+.mini-summary { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-2); color: var(--muted); font-size: 12.5px; }
+.mini-summary strong { color: var(--ink); font-weight: 600; }
+.mini-summary .dot { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 3px; background: #b9dccb; vertical-align: -1px; }
+.mini-summary .dot.peak { background: var(--green); }
 .week-bars { display: grid; gap: 10px; }
 .week-bars > div { display: grid; grid-template-columns: 44px 1fr 90px; gap: 12px; align-items: center; font-size: 14px; }
 .week-bars > div > div { height: 12px; border-radius: 99px; background: var(--line-2); overflow: hidden; }
 .week-bars i { display: block; height: 100%; border-radius: 99px; background: var(--green-2); }
 .week-bars strong { text-align: right; font-size: 13px; }
+.season-bars > div { grid-template-columns: 108px 1fr 90px; }
+.season-bars small { display: block; color: var(--muted); font-size: 12px; }
 
 /* ---------- Appliance planner ---------- */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -224,7 +230,7 @@ input[type="number"] { width: 82px; }
 .setup-label { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 14px; }
 .setup-label svg { color: var(--green); }
 .value-pill { margin-left: auto; padding: 3px 10px; border-radius: 99px; background: var(--amber-soft); color: #8a5c00; font-size: 13px; font-weight: 700; }
-input[type="range"] { width: 100%; accent-color: var(--amber); }
+input[type="range"] { width: 100%; accent-color: var(--green); }
 .rate-grid { display: grid; gap: 10px; }
 .rate-row { display: grid; grid-template-columns: 10px 180px 1fr; gap: 10px; align-items: center; }
 .rate-row > i { width: 10px; height: 26px; border-radius: 3px; }
@@ -237,9 +243,10 @@ input[type="range"] { width: 100%; accent-color: var(--amber); }
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th { padding: 10px 12px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; font-weight: 600; text-align: left; white-space: nowrap; }
-th small { color: #9aa9a0; font-weight: 500; }
+th { vertical-align: top; }
+th small { display: block; margin-top: 3px; color: #7f9086; font-weight: 500; }
 td { padding: 11px 12px; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
-td.muted { white-space: normal; font-size: 13px; }
+td.muted { min-width: 190px; white-space: normal; font-size: 13px; }
 td.best { color: var(--green); font-weight: 750; }
 tr.highlight td { background: #f2f9f5; }
 .mix-rows { display: grid; gap: 10px; }
@@ -337,9 +344,15 @@ footer span { display: inline-flex; align-items: center; gap: 6px; }
   .rate-keys { margin-left: 0; }
 }
 @media (max-width: 560px) {
-  .stats, .best-time, .facts, .glossary { grid-template-columns: 1fr; }
+  .best-time, .facts, .glossary { grid-template-columns: 1fr; }
+  .stats { gap: 10px; }
+  .stat { padding: 14px; }
+  .card-head { flex-direction: column; }
+  .guide .card-head { flex-direction: row; }
+  .chart-scroll { margin: 0 -16px; padding: 0 16px; overflow-x: auto; }
+  .chart-scroll svg { width: 680px; }
   .card { padding: 16px; }
-  .stat-value { font-size: 26px; }
+  .stat-value { font-size: 24px; }
   .quality-row { grid-template-columns: 18px 1fr 70px 40px; }
   .mix-row { grid-template-columns: 1fr; gap: 4px; }
 }

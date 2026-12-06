@@ -1,0 +1,1037 @@
+{
+ "dataset": "household",
+ "rows": 17544,
+ "first": "2023-01-01T00:00",
+ "last": "2024-12-31T23:00",
+ "includeContext": true,
+ "node": "v20.15.0",
+ "runs": {
+  "original": {
+   "options": {
+    "forestFeatures": "all",
+    "tune": false,
+    "rangeBy": "single"
+   },
+   "seconds": 11.25480775,
+   "metrics": {
+    "Linear Regression": {
+     "mae": 0.04564750263344752,
+     "rmse": 0.07055215895316538,
+     "r2": 0.936571177288973,
+     "mape": 7.92088989301563
+    },
+    "Random Forest": {
+     "mae": 0.044628656397152765,
+     "rmse": 0.06931044526368202,
+     "r2": 0.9387842165263649,
+     "mape": 7.804353549398534
+    },
+    "XGBoost-style boosting": {
+     "mae": 0.0452174561117761,
+     "rmse": 0.07114719140494818,
+     "r2": 0.9354967561471572,
+     "mape": 7.8368303367917305
+    },
+    "Fixed mix": {
+     "mae": 0.04256467205009267,
+     "rmse": 0.0669777798383054,
+     "r2": 0.9428353525215412,
+     "mape": 7.33409535287119
+    },
+    "Time-of-day mix": {
+     "mae": 0.04262111432102006,
+     "rmse": 0.06707484063089354,
+     "r2": 0.9426695522735014,
+     "mape": 7.330539963900202
+    },
+    "Same hour yesterday": {
+     "mae": 0.05736182364787125,
+     "rmse": 0.09052479349461734,
+     "r2": 0.895575808831455,
+     "mape": 9.93204469686501
+    },
+    "Same hour last week": {
+     "mae": 0.061519878596087374,
+     "rmse": 0.09303824793402095,
+     "r2": 0.8896965538384032,
+     "mape": 11.020662905058654
+    }
+   },
+   "weights": [
+    0.46,
+    0.28,
+    0.26
+   ],
+   "blockWeights": [
+    [
+     0.38,
+     0.12,
+     0.5
+    ],
+    [
+     0.56,
+     0.24,
+     0.2
+    ],
+    [
+     0.58,
+     0.26,
+     0.16
+    ],
+    [
+     0.4,
+     0.02,
+     0.58
+    ],
+    [
+     0.24,
+     0.48,
+     0.28
+    ],
+    [
+     0.58,
+     0.26,
+     0.16
+    ]
+   ],
+   "settings": {
+    "ridge": 0.0001,
+    "forest": {
+     "maxDepth": 12,
+     "trees": 100
+    },
+    "boosting": {
+     "maxDepth": 6,
+     "learningRate": 0.3,
+     "trees": 100
+    }
+   },
+   "tuning": null,
+   "modelSettings": {
+    "features": "Calendar, load 24 h / 48 h / 1 week earlier, previous-day average, weather and activity from 24 h earlier",
+    "linear": "standardized least-squares regression, ridge penalty 0.0001",
+    "randomForest": "100 bootstrap trees, 24 of 24 features tried at each split, depth cap 12",
+    "boosting": "100 depth-6 histogram trees, learning rate 0.30",
+    "blend": "Nonnegative weights in 0.02 steps, lowest RMSE, chosen separately for six 4-hour parts of the day",
+    "ranges": "90% split-conformal ranges scaled by hour-of-day difficulty, one multiplier for the whole day"
+   },
+   "range": {
+    "coverage": 0.9030494821634062,
+    "averageWidth": 0.1700195416214063,
+    "coverageByBlock": [
+     0.9357638888888888,
+     0.9206896551724137,
+     0.8844827586206897,
+     0.9086206896551724,
+     0.903448275862069,
+     0.8655172413793103
+    ],
+    "coverageByHour": [
+     0.9097222222222222,
+     0.9236111111111112,
+     0.9513888888888888,
+     0.9583333333333334,
+     0.993103448275862,
+     0.9379310344827586,
+     0.8068965517241379,
+     0.9448275862068966,
+     0.8275862068965517,
+     0.8827586206896552,
+     0.9655172413793104,
+     0.8620689655172413,
+     0.8551724137931035,
+     0.9103448275862069,
+     0.9241379310344827,
+     0.9448275862068966,
+     0.9448275862068966,
+     0.9103448275862069,
+     0.9172413793103448,
+     0.8413793103448276,
+     0.8068965517241379,
+     0.8551724137931035,
+     0.8896551724137931,
+     0.9103448275862069
+    ],
+    "hourMin": 0.8068965517241379,
+    "hourMax": 0.993103448275862,
+    "hourRmsGapFromTarget": 0.05008464948881772,
+    "multiplier": 1.9133416951006958,
+    "blockMultipliers": [
+     1.9133416951006958,
+     1.9133416951006958,
+     1.9133416951006958,
+     1.9133416951006958,
+     1.9133416951006958,
+     1.9133416951006958
+    ]
+   },
+   "split": {
+    "train": 11120,
+    "blend": 1668,
+    "calibration": 1112,
+    "test": 3476
+   },
+   "testStart": "2024-08-09T04:00"
+  },
+  "improvedOneMultiplier": {
+   "options": {
+    "forestFeatures": "third",
+    "tune": true,
+    "rangeBy": "single"
+   },
+   "seconds": 13.883064042000003,
+   "metrics": {
+    "Linear Regression": {
+     "mae": 0.04597724434849374,
+     "rmse": 0.07083177419283956,
+     "r2": 0.9360674135178739,
+     "mape": 7.977869422791795
+    },
+    "Random Forest": {
+     "mae": 0.043158197576604086,
+     "rmse": 0.06756614140226047,
+     "r2": 0.9418266237478287,
+     "mape": 7.495617415608878
+    },
+    "XGBoost-style boosting": {
+     "mae": 0.043568375083167715,
+     "rmse": 0.06722301382826923,
+     "r2": 0.9424159782501754,
+     "mape": 7.6329488863260515
+    },
+    "Fixed mix": {
+     "mae": 0.042453950943081825,
+     "rmse": 0.06609941464286205,
+     "r2": 0.944324867208831,
+     "mape": 7.357109157270679
+    },
+    "Time-of-day mix": {
+     "mae": 0.04239523768128318,
+     "rmse": 0.06598544364966709,
+     "r2": 0.9445166958286147,
+     "mape": 7.350117206953033
+    },
+    "Same hour yesterday": {
+     "mae": 0.05736182364787125,
+     "rmse": 0.09052479349461734,
+     "r2": 0.895575808831455,
+     "mape": 9.93204469686501
+    },
+    "Same hour last week": {
+     "mae": 0.061519878596087374,
+     "rmse": 0.09303824793402095,
+     "r2": 0.8896965538384032,
+     "mape": 11.020662905058654
+    }
+   },
+   "weights": [
+    0.36,
+    0.04,
+    0.6
+   ],
+   "blockWeights": [
+    [
+     0.3,
+     0.62,
+     0.08
+    ],
+    [
+     0.36,
+     0.08,
+     0.56
+    ],
+    [
+     0.44,
+     0.56,
+     0
+    ],
+    [
+     0.14,
+     0,
+     0.86
+    ],
+    [
+     0.14,
+     0.48,
+     0.38
+    ],
+    [
+     0.42,
+     0,
+     0.58
+    ]
+   ],
+   "settings": {
+    "ridge": 100,
+    "forest": {
+     "maxDepth": 12,
+     "trees": 100
+    },
+    "boosting": {
+     "maxDepth": 6,
+     "learningRate": 0.1,
+     "trees": 165
+    }
+   },
+   "tuning": {
+    "linear": [
+     {
+      "ridge": 0.0001,
+      "rmse": 0.0718406591035064
+     },
+     {
+      "ridge": 1,
+      "rmse": 0.07182851331159006
+     },
+     {
+      "ridge": 10,
+      "rmse": 0.07173608070122225
+     },
+     {
+      "ridge": 100,
+      "rmse": 0.07153832721556541
+     }
+    ],
+    "forest": [
+     {
+      "maxDepth": 8,
+      "rmse": 0.07056405975149217
+     },
+     {
+      "maxDepth": 12,
+      "rmse": 0.06939862130531722
+     },
+     {
+      "maxDepth": 16,
+      "rmse": 0.06976249901212665
+     }
+    ],
+    "boosting": [
+     {
+      "maxDepth": 4,
+      "learningRate": 0.1,
+      "trees": 77,
+      "rmse": 0.06868500466841583
+     },
+     {
+      "maxDepth": 4,
+      "learningRate": 0.3,
+      "trees": 21,
+      "rmse": 0.07026812797979555
+     },
+     {
+      "maxDepth": 6,
+      "learningRate": 0.1,
+      "trees": 165,
+      "rmse": 0.0685291828315678
+     },
+     {
+      "maxDepth": 6,
+      "learningRate": 0.3,
+      "trees": 24,
+      "rmse": 0.06955154701617905
+     }
+    ]
+   },
+   "modelSettings": {
+    "features": "Calendar, load 24 h / 48 h / 1 week earlier, previous-day average, weather and activity from 24 h earlier",
+    "linear": "standardized least-squares regression, ridge penalty 100 (tuned on validation data)",
+    "randomForest": "100 bootstrap trees, 8 of 24 features tried at each split, depth cap 12 (tuned on validation data)",
+    "boosting": "165 depth-6 histogram trees, learning rate 0.10 (tuned on validation data)",
+    "blend": "Nonnegative weights in 0.02 steps, lowest RMSE, chosen separately for six 4-hour parts of the day",
+    "ranges": "90% split-conformal ranges scaled by hour-of-day difficulty, one multiplier for the whole day"
+   },
+   "range": {
+    "coverage": 0.8975834292289988,
+    "averageWidth": 0.16525846368983327,
+    "coverageByBlock": [
+     0.9305555555555556,
+     0.9172413793103448,
+     0.8724137931034482,
+     0.9086206896551724,
+     0.9086206896551724,
+     0.8482758620689655
+    ],
+    "coverageByHour": [
+     0.8958333333333334,
+     0.9097222222222222,
+     0.9513888888888888,
+     0.9652777777777778,
+     0.9724137931034482,
+     0.9172413793103448,
+     0.8275862068965517,
+     0.9517241379310345,
+     0.8068965517241379,
+     0.8620689655172413,
+     0.9517241379310345,
+     0.8689655172413793,
+     0.8413793103448276,
+     0.9103448275862069,
+     0.9172413793103448,
+     0.9655172413793104,
+     0.9448275862068966,
+     0.9172413793103448,
+     0.9448275862068966,
+     0.8275862068965517,
+     0.8137931034482758,
+     0.8344827586206897,
+     0.8758620689655172,
+     0.8689655172413793
+    ],
+    "hourMin": 0.8068965517241379,
+    "hourMax": 0.9724137931034482,
+    "hourRmsGapFromTarget": 0.05211475139058762,
+    "multiplier": 1.8926017432846787,
+    "blockMultipliers": [
+     1.8926017432846787,
+     1.8926017432846787,
+     1.8926017432846787,
+     1.8926017432846787,
+     1.8926017432846787,
+     1.8926017432846787
+    ]
+   },
+   "split": {
+    "train": 11120,
+    "blend": 1668,
+    "calibration": 1112,
+    "test": 3476
+   },
+   "testStart": "2024-08-09T04:00"
+  },
+  "improvedPerBlock": {
+   "options": {
+    "forestFeatures": "third",
+    "tune": true,
+    "rangeBy": "block"
+   },
+   "seconds": 14.014362833000003,
+   "metrics": {
+    "Linear Regression": {
+     "mae": 0.04597724434849374,
+     "rmse": 0.07083177419283956,
+     "r2": 0.9360674135178739,
+     "mape": 7.977869422791795
+    },
+    "Random Forest": {
+     "mae": 0.043158197576604086,
+     "rmse": 0.06756614140226047,
+     "r2": 0.9418266237478287,
+     "mape": 7.495617415608878
+    },
+    "XGBoost-style boosting": {
+     "mae": 0.043568375083167715,
+     "rmse": 0.06722301382826923,
+     "r2": 0.9424159782501754,
+     "mape": 7.6329488863260515
+    },
+    "Fixed mix": {
+     "mae": 0.042453950943081825,
+     "rmse": 0.06609941464286205,
+     "r2": 0.944324867208831,
+     "mape": 7.357109157270679
+    },
+    "Time-of-day mix": {
+     "mae": 0.04239523768128318,
+     "rmse": 0.06598544364966709,
+     "r2": 0.9445166958286147,
+     "mape": 7.350117206953033
+    },
+    "Same hour yesterday": {
+     "mae": 0.05736182364787125,
+     "rmse": 0.09052479349461734,
+     "r2": 0.895575808831455,
+     "mape": 9.93204469686501
+    },
+    "Same hour last week": {
+     "mae": 0.061519878596087374,
+     "rmse": 0.09303824793402095,
+     "r2": 0.8896965538384032,
+     "mape": 11.020662905058654
+    }
+   },
+   "weights": [
+    0.36,
+    0.04,
+    0.6
+   ],
+   "blockWeights": [
+    [
+     0.3,
+     0.62,
+     0.08
+    ],
+    [
+     0.36,
+     0.08,
+     0.56
+    ],
+    [
+     0.44,
+     0.56,
+     0
+    ],
+    [
+     0.14,
+     0,
+     0.86
+    ],
+    [
+     0.14,
+     0.48,
+     0.38
+    ],
+    [
+     0.42,
+     0,
+     0.58
+    ]
+   ],
+   "settings": {
+    "ridge": 100,
+    "forest": {
+     "maxDepth": 12,
+     "trees": 100
+    },
+    "boosting": {
+     "maxDepth": 6,
+     "learningRate": 0.1,
+     "trees": 165
+    }
+   },
+   "tuning": {
+    "linear": [
+     {
+      "ridge": 0.0001,
+      "rmse": 0.0718406591035064
+     },
+     {
+      "ridge": 1,
+      "rmse": 0.07182851331159006
+     },
+     {
+      "ridge": 10,
+      "rmse": 0.07173608070122225
+     },
+     {
+      "ridge": 100,
+      "rmse": 0.07153832721556541
+     }
+    ],
+    "forest": [
+     {
+      "maxDepth": 8,
+      "rmse": 0.07056405975149217
+     },
+     {
+      "maxDepth": 12,
+      "rmse": 0.06939862130531722
+     },
+     {
+      "maxDepth": 16,
+      "rmse": 0.06976249901212665
+     }
+    ],
+    "boosting": [
+     {
+      "maxDepth": 4,
+      "learningRate": 0.1,
+      "trees": 77,
+      "rmse": 0.06868500466841583
+     },
+     {
+      "maxDepth": 4,
+      "learningRate": 0.3,
+      "trees": 21,
+      "rmse": 0.07026812797979555
+     },
+     {
+      "maxDepth": 6,
+      "learningRate": 0.1,
+      "trees": 165,
+      "rmse": 0.0685291828315678
+     },
+     {
+      "maxDepth": 6,
+      "learningRate": 0.3,
+      "trees": 24,
+      "rmse": 0.06955154701617905
+     }
+    ]
+   },
+   "modelSettings": {
+    "features": "Calendar, load 24 h / 48 h / 1 week earlier, previous-day average, weather and activity from 24 h earlier",
+    "linear": "standardized least-squares regression, ridge penalty 100 (tuned on validation data)",
+    "randomForest": "100 bootstrap trees, 8 of 24 features tried at each split, depth cap 12 (tuned on validation data)",
+    "boosting": "165 depth-6 histogram trees, learning rate 0.10 (tuned on validation data)",
+    "blend": "Nonnegative weights in 0.02 steps, lowest RMSE, chosen separately for six 4-hour parts of the day",
+    "ranges": "90% split-conformal ranges scaled by hour-of-day difficulty, one multiplier for each 4-hour part of the day"
+   },
+   "range": {
+    "coverage": 0.9010356731875719,
+    "averageWidth": 0.17563005967258516,
+    "coverageByBlock": [
+     0.9236111111111112,
+     0.9206896551724137,
+     0.8655172413793103,
+     0.8620689655172413,
+     0.8793103448275862,
+     0.9551724137931035
+    ],
+    "coverageByHour": [
+     0.8888888888888888,
+     0.9027777777777778,
+     0.9375,
+     0.9652777777777778,
+     0.9793103448275862,
+     0.9241379310344827,
+     0.8275862068965517,
+     0.9517241379310345,
+     0.7931034482758621,
+     0.8620689655172413,
+     0.9448275862068966,
+     0.8620689655172413,
+     0.7862068965517242,
+     0.8827586206896552,
+     0.8827586206896552,
+     0.896551724137931,
+     0.9379310344827586,
+     0.896551724137931,
+     0.903448275862069,
+     0.7793103448275862,
+     0.9310344827586207,
+     0.9448275862068966,
+     0.9724137931034482,
+     0.9724137931034482
+    ],
+    "hourMin": 0.7793103448275862,
+    "hourMax": 0.9793103448275862,
+    "hourRmsGapFromTarget": 0.05771641619158812,
+    "multiplier": 1.8926017432846787,
+    "blockMultipliers": [
+     1.8288037082914124,
+     1.9061222271322575,
+     1.8429860233144613,
+     1.5148343233474901,
+     1.7343735242559362,
+     2.710655042651455
+    ]
+   },
+   "split": {
+    "train": 11120,
+    "blend": 1668,
+    "calibration": 1112,
+    "test": 3476
+   },
+   "testStart": "2024-08-09T04:00"
+  },
+  "improved": {
+   "options": {
+    "forestFeatures": "third",
+    "tune": true,
+    "rangeBy": "hour"
+   },
+   "seconds": 14.768049749999998,
+   "metrics": {
+    "Linear Regression": {
+     "mae": 0.04597724434849374,
+     "rmse": 0.07083177419283956,
+     "r2": 0.9360674135178739,
+     "mape": 7.977869422791795
+    },
+    "Random Forest": {
+     "mae": 0.043158197576604086,
+     "rmse": 0.06756614140226047,
+     "r2": 0.9418266237478287,
+     "mape": 7.495617415608878
+    },
+    "XGBoost-style boosting": {
+     "mae": 0.043568375083167715,
+     "rmse": 0.06722301382826923,
+     "r2": 0.9424159782501754,
+     "mape": 7.6329488863260515
+    },
+    "Fixed mix": {
+     "mae": 0.042453950943081825,
+     "rmse": 0.06609941464286205,
+     "r2": 0.944324867208831,
+     "mape": 7.357109157270679
+    },
+    "Time-of-day mix": {
+     "mae": 0.04239523768128318,
+     "rmse": 0.06598544364966709,
+     "r2": 0.9445166958286147,
+     "mape": 7.350117206953033
+    },
+    "Same hour yesterday": {
+     "mae": 0.05736182364787125,
+     "rmse": 0.09052479349461734,
+     "r2": 0.895575808831455,
+     "mape": 9.93204469686501
+    },
+    "Same hour last week": {
+     "mae": 0.061519878596087374,
+     "rmse": 0.09303824793402095,
+     "r2": 0.8896965538384032,
+     "mape": 11.020662905058654
+    }
+   },
+   "weights": [
+    0.36,
+    0.04,
+    0.6
+   ],
+   "blockWeights": [
+    [
+     0.3,
+     0.62,
+     0.08
+    ],
+    [
+     0.36,
+     0.08,
+     0.56
+    ],
+    [
+     0.44,
+     0.56,
+     0
+    ],
+    [
+     0.14,
+     0,
+     0.86
+    ],
+    [
+     0.14,
+     0.48,
+     0.38
+    ],
+    [
+     0.42,
+     0,
+     0.58
+    ]
+   ],
+   "settings": {
+    "ridge": 100,
+    "forest": {
+     "maxDepth": 12,
+     "trees": 100
+    },
+    "boosting": {
+     "maxDepth": 6,
+     "learningRate": 0.1,
+     "trees": 165
+    }
+   },
+   "tuning": {
+    "linear": [
+     {
+      "ridge": 0.0001,
+      "rmse": 0.0718406591035064
+     },
+     {
+      "ridge": 1,
+      "rmse": 0.07182851331159006
+     },
+     {
+      "ridge": 10,
+      "rmse": 0.07173608070122225
+     },
+     {
+      "ridge": 100,
+      "rmse": 0.07153832721556541
+     }
+    ],
+    "forest": [
+     {
+      "maxDepth": 8,
+      "rmse": 0.07056405975149217
+     },
+     {
+      "maxDepth": 12,
+      "rmse": 0.06939862130531722
+     },
+     {
+      "maxDepth": 16,
+      "rmse": 0.06976249901212665
+     }
+    ],
+    "boosting": [
+     {
+      "maxDepth": 4,
+      "learningRate": 0.1,
+      "trees": 77,
+      "rmse": 0.06868500466841583
+     },
+     {
+      "maxDepth": 4,
+      "learningRate": 0.3,
+      "trees": 21,
+      "rmse": 0.07026812797979555
+     },
+     {
+      "maxDepth": 6,
+      "learningRate": 0.1,
+      "trees": 165,
+      "rmse": 0.0685291828315678
+     },
+     {
+      "maxDepth": 6,
+      "learningRate": 0.3,
+      "trees": 24,
+      "rmse": 0.06955154701617905
+     }
+    ]
+   },
+   "modelSettings": {
+    "features": "Calendar, load 24 h / 48 h / 1 week earlier, previous-day average, weather and activity from 24 h earlier",
+    "linear": "standardized least-squares regression, ridge penalty 100 (tuned on validation data)",
+    "randomForest": "100 bootstrap trees, 8 of 24 features tried at each split, depth cap 12 (tuned on validation data)",
+    "boosting": "165 depth-6 histogram trees, learning rate 0.10 (tuned on validation data)",
+    "blend": "Nonnegative weights in 0.02 steps, lowest RMSE, chosen separately for six 4-hour parts of the day",
+    "ranges": "90% conformal ranges sized for each hour of the day from that hour's errors on the previous 30 days"
+   },
+   "range": {
+    "coverage": 0.903337169159954,
+    "averageWidth": 0.19289124423663256,
+    "coverageByBlock": [
+     0.8888888888888888,
+     0.9189655172413793,
+     0.906896551724138,
+     0.8982758620689655,
+     0.8896551724137931,
+     0.9172413793103448
+    ],
+    "coverageByHour": [
+     0.8958333333333334,
+     0.8819444444444444,
+     0.8888888888888888,
+     0.8888888888888888,
+     0.9172413793103448,
+     0.9241379310344827,
+     0.9172413793103448,
+     0.9172413793103448,
+     0.9379310344827586,
+     0.903448275862069,
+     0.903448275862069,
+     0.8827586206896552,
+     0.9103448275862069,
+     0.903448275862069,
+     0.903448275862069,
+     0.8758620689655172,
+     0.9103448275862069,
+     0.8758620689655172,
+     0.8758620689655172,
+     0.896551724137931,
+     0.903448275862069,
+     0.9241379310344827,
+     0.9103448275862069,
+     0.9310344827586207
+    ],
+    "hourMin": 0.8758620689655172,
+    "hourMax": 0.9379310344827586,
+    "hourRmsGapFromTarget": 0.017662141128597285,
+    "multiplier": 1.8926017432846787,
+    "blockMultipliers": [
+     1.8926017432846787,
+     1.8926017432846787,
+     1.8926017432846787,
+     1.8926017432846787,
+     1.8926017432846787,
+     1.8926017432846787
+    ]
+   },
+   "split": {
+    "train": 11120,
+    "blend": 1668,
+    "calibration": 1112,
+    "test": 3476
+   },
+   "testStart": "2024-08-09T04:00"
+  }
+ },
+ "rolling_original": {
+  "seconds": 21.673516416000005,
+  "folds": [
+   {
+    "start": "2024-09-03T00:00",
+    "end": "2024-10-02T23:00",
+    "timeOfDayMix": 0.04209219314642365,
+    "fixedMix": 0.04235466578279133,
+    "sameHourYesterday": 0.0582574194444444,
+    "sameHourLastWeek": 0.0667146611111111,
+    "settings": {
+     "ridge": 0.0001,
+     "forest": {
+      "maxDepth": 12,
+      "trees": 100
+     },
+     "boosting": {
+      "maxDepth": 6,
+      "learningRate": 0.3,
+      "trees": 100
+     }
+    }
+   },
+   {
+    "start": "2024-10-03T00:00",
+    "end": "2024-11-01T23:00",
+    "timeOfDayMix": 0.044921089553711366,
+    "fixedMix": 0.04478266197648671,
+    "sameHourYesterday": 0.06019668333333334,
+    "sameHourLastWeek": 0.06149540833333332,
+    "settings": {
+     "ridge": 0.0001,
+     "forest": {
+      "maxDepth": 12,
+      "trees": 100
+     },
+     "boosting": {
+      "maxDepth": 6,
+      "learningRate": 0.3,
+      "trees": 100
+     }
+    }
+   },
+   {
+    "start": "2024-11-02T00:00",
+    "end": "2024-12-01T23:00",
+    "timeOfDayMix": 0.03600061667530843,
+    "fixedMix": 0.03627905896675379,
+    "sameHourYesterday": 0.054994004166666687,
+    "sameHourLastWeek": 0.05556343333333335,
+    "settings": {
+     "ridge": 0.0001,
+     "forest": {
+      "maxDepth": 12,
+      "trees": 100
+     },
+     "boosting": {
+      "maxDepth": 6,
+      "learningRate": 0.3,
+      "trees": 100
+     }
+    }
+   },
+   {
+    "start": "2024-12-02T00:00",
+    "end": "2024-12-31T23:00",
+    "timeOfDayMix": 0.03971234727631203,
+    "fixedMix": 0.039161717285659765,
+    "sameHourYesterday": 0.05098154027777782,
+    "sameHourLastWeek": 0.05399613055555559,
+    "settings": {
+     "ridge": 0.0001,
+     "forest": {
+      "maxDepth": 12,
+      "trees": 100
+     },
+     "boosting": {
+      "maxDepth": 6,
+      "learningRate": 0.3,
+      "trees": 100
+     }
+    }
+   }
+  ],
+  "average": {
+   "timeOfDayMix": 0.04068156166293887,
+   "fixedMix": 0.0406445260029229,
+   "sameHourYesterday": 0.05610741180555556,
+   "sameHourLastWeek": 0.059442408333333335
+  }
+ },
+ "rolling_improved": {
+  "seconds": 46.683834833,
+  "folds": [
+   {
+    "start": "2024-09-03T00:00",
+    "end": "2024-10-02T23:00",
+    "timeOfDayMix": 0.04084920357657878,
+    "fixedMix": 0.04081854103613956,
+    "sameHourYesterday": 0.0582574194444444,
+    "sameHourLastWeek": 0.0667146611111111,
+    "settings": {
+     "ridge": 0.0001,
+     "forest": {
+      "maxDepth": 16,
+      "trees": 100
+     },
+     "boosting": {
+      "maxDepth": 6,
+      "learningRate": 0.1,
+      "trees": 73
+     }
+    }
+   },
+   {
+    "start": "2024-10-03T00:00",
+    "end": "2024-11-01T23:00",
+    "timeOfDayMix": 0.04320819438198352,
+    "fixedMix": 0.043527432469973974,
+    "sameHourYesterday": 0.06019668333333334,
+    "sameHourLastWeek": 0.06149540833333332,
+    "settings": {
+     "ridge": 0.0001,
+     "forest": {
+      "maxDepth": 16,
+      "trees": 100
+     },
+     "boosting": {
+      "maxDepth": 4,
+      "learningRate": 0.3,
+      "trees": 180
+     }
+    }
+   },
+   {
+    "start": "2024-11-02T00:00",
+    "end": "2024-12-01T23:00",
+    "timeOfDayMix": 0.036887531636710894,
+    "fixedMix": 0.03687676768476168,
+    "sameHourYesterday": 0.054994004166666687,
+    "sameHourLastWeek": 0.05556343333333335,
+    "settings": {
+     "ridge": 0.0001,
+     "forest": {
+      "maxDepth": 12,
+      "trees": 100
+     },
+     "boosting": {
+      "maxDepth": 4,
+      "learningRate": 0.3,
+      "trees": 180
+     }
+    }
+   },
+   {
+    "start": "2024-12-02T00:00",
+    "end": "2024-12-31T23:00",
+    "timeOfDayMix": 0.03930074524222425,
+    "fixedMix": 0.03980256313380976,
+    "sameHourYesterday": 0.05098154027777782,
+    "sameHourLastWeek": 0.05399613055555559,
+    "settings": {
+     "ridge": 0.0001,
+     "forest": {
+      "maxDepth": 12,
+      "trees": 100
+     },
+     "boosting": {
+      "maxDepth": 4,
+      "learningRate": 0.1,
+      "trees": 199
+     }
+    }
+   }
+  ],
+  "average": {
+   "timeOfDayMix": 0.04006141870937436,
+   "fixedMix": 0.040256326081171245,
+   "sameHourYesterday": 0.05610741180555556,
+   "sameHourLastWeek": 0.059442408333333335
+  }
+ }
+}

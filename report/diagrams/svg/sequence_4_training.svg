@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1124" height="1066" viewBox="-10 -10 1124 1066" font-family="Arial, Helvetica, sans-serif" font-size="13"><rect x="-10" y="-10" width="1124" height="1066" fill="#fff"/>
+<rect x="4.0" y="4.0" width="1096.0" height="1038.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M4,26 H250.79999999999995 L258.79999999999995,18 V4" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="10.0" y="20.0" font-size="13"><tspan font-weight="bold">sd</tspan> Model training and weight selection</text>
+<rect x="331.0" y="332.0" width="453.0" height="182.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M331,352 H371.712 L379.712,344 V332" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="338.0" y="347.0" text-anchor="start" font-size="13" font-weight="bold">loop</text>
+<rect x="772.0" y="748.0" width="310.0" height="110.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M772,768 H812.712 L820.712,760 V748" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="779.0" y="763.0" text-anchor="start" font-size="13" font-weight="bold">loop</text>
+<rect x="43.0" y="50.0" width="95.0" height="40.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="90.5" y="75.0" text-anchor="middle" font-size="13" font-weight="bold">w : Worker</text>
+<polyline points="90.5,90.0 90.5,1024.0" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="213.0" y="50.0" width="103.0" height="40.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="264.5" y="75.0" text-anchor="middle" font-size="13" font-weight="bold">runForecast</text>
+<polyline points="264.5,90.0 264.5,1024.0" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="458.0" y="50.0" width="99.0" height="40.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="507.5" y="75.0" text-anchor="middle" font-size="13" font-weight="bold">trainModels</text>
+<polyline points="507.5,90.0 507.5,1024.0" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="710.0" y="50.0" width="96.0" height="40.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="758.0" y="75.0" text-anchor="middle" font-size="13" font-weight="bold">fit functions</text>
+<polyline points="758.0,90.0 758.0,1024.0" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="825.0" y="50.0" width="111.0" height="40.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="880.5" y="75.0" text-anchor="middle" font-size="13" font-weight="bold">chooseBlends</text>
+<polyline points="880.5,90.0 880.5,1024.0" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="257.5" y="128.0" width="14.0" height="844.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="264.5" y="182.0" width="14.0" height="14.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="264.5" y="230.0" width="14.0" height="14.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="264.5" y="646.0" width="14.0" height="14.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="264.5" y="942.0" width="14.0" height="14.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="500.5" y="260.0" width="14.0" height="332.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="507.5" y="314.0" width="14.0" height="14.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="507.5" y="492.0" width="14.0" height="14.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="507.5" y="562.0" width="14.0" height="14.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="751.0" y="402.0" width="14.0" height="36.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="873.5" y="676.0" width="14.0" height="212.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="880.5" y="730.0" width="14.0" height="14.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="880.5" y="836.0" width="14.0" height="14.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<polyline points="90.5,128.0 256.5,128.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="246.5,123.0 257.5,128.0 246.5,133.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="271.5,164.0 300.5,164.0 300.5,182.0 279.5,182.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="289.5,187.0 278.5,182.0 289.5,177.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="271.5,212.0 300.5,212.0 300.5,230.0 279.5,230.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="289.5,235.0 278.5,230.0 289.5,225.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="271.5,260.0 499.5,260.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="489.5,255.0 500.5,260.0 489.5,265.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="514.5,296.0 543.5,296.0 543.5,314.0 522.5,314.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="532.5,319.0 521.5,314.0 532.5,309.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="514.5,402.0 750.0,402.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="740.0,397.0 751.0,402.0 740.0,407.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="751.0,438.0 515.5,438.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polyline points="525.5,443.5 514.5,438.0 525.5,432.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="514.5,474.0 543.5,474.0 543.5,492.0 522.5,492.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="532.5,497.0 521.5,492.0 532.5,487.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="514.5,544.0 543.5,544.0 543.5,562.0 522.5,562.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="532.5,567.0 521.5,562.0 532.5,557.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="500.5,592.0 272.5,592.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polyline points="282.5,597.5 271.5,592.0 282.5,586.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="271.5,628.0 300.5,628.0 300.5,646.0 279.5,646.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="289.5,651.0 278.5,646.0 289.5,641.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="271.5,676.0 872.5,676.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="862.5,671.0 873.5,676.0 862.5,681.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="887.5,712.0 916.5,712.0 916.5,730.0 895.5,730.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="905.5,735.0 894.5,730.0 905.5,725.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="887.5,818.0 916.5,818.0 916.5,836.0 895.5,836.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="905.5,841.0 894.5,836.0 905.5,831.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="873.5,888.0 272.5,888.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polyline points="282.5,893.5 271.5,888.0 282.5,882.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="271.5,924.0 300.5,924.0 300.5,942.0 279.5,942.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="289.5,947.0 278.5,942.0 289.5,937.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="257.5,972.0 91.5,972.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polyline points="101.5,977.5 90.5,972.0 101.5,966.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="385.7" y="347.0" text-anchor="start" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[each candidate setting]</text>
+<text x="826.7" y="763.0" text-anchor="start" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[six 4-hour blocks]</text>
+<text x="174.0" y="122.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">1 : runForecast(rows)</text>
+<text x="306.5" y="177.0" text-anchor="start" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">2 : buildSamples()</text>
+<text x="306.5" y="225.0" text-anchor="start" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">3 : split 64/9.6/6.4/20</text>
+<text x="386.0" y="254.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">4 : trainModels(X, y, validation)</text>
+<text x="549.5" y="309.0" text-anchor="start" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">5 : training medians</text>
+<text x="632.8" y="396.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">6 : fitLinear / fitForest / fitBoosting</text>
+<text x="632.8" y="432.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">7 : model</text>
+<text x="549.5" y="487.0" text-anchor="start" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">8 : RMSE on blend block</text>
+<text x="549.5" y="557.0" text-anchor="start" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">9 : pickBest() for each learner</text>
+<text x="386.0" y="586.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">10 : predict, settings</text>
+<text x="306.5" y="641.0" text-anchor="start" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">11 : predict blend set</text>
+<text x="572.5" y="670.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">12 : chooseBlends(set, predictions)</text>
+<text x="922.5" y="725.0" text-anchor="start" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">13 : chooseWeights(all)</text>
+<text x="922.5" y="831.0" text-anchor="start" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">14 : chooseWeights(block)</text>
+<text x="572.5" y="882.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">15 : {fixed, byBlock}</text>
+<text x="306.5" y="937.0" text-anchor="start" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">16 : keep out-of-sample errors</text>
+<text x="174.0" y="966.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">17 : result</text>
+</svg>

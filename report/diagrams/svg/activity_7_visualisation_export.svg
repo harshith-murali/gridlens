@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="738" height="820" viewBox="-4 -4 738 820" font-family="Arial, Helvetica, sans-serif" font-size="13"><rect x="-4" y="-4" width="738" height="820" fill="#fff"/>
+<rect x="220.0" y="10.0" width="500.0" height="792.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<polyline points="220.0,40.0 720.0,40.0" fill="none" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="470.0" y="30.0" text-anchor="middle" font-size="13" font-weight="bold">GridLens page</text>
+<rect x="10.0" y="10.0" width="210.0" height="792.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<polyline points="10.0,40.0 220.0,40.0" fill="none" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="115.0" y="30.0" text-anchor="middle" font-size="13" font-weight="bold">Household User</text>
+<polyline points="115.0,82.0 115.0,119.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="120.5,108.0 115.0,119.0 109.5,108.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="115.0,145.0 115.0,178.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="120.5,167.0 115.0,178.0 109.5,167.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="183.0,198.0 242.0,198.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="231.0,192.5 242.0,198.0 231.0,203.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="330.0,219.0 330.0,270.0 183.0,270.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="194.0,275.5 183.0,270.0 194.0,264.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="115.0,291.0 115.0,329.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="120.5,318.0 115.0,329.0 109.5,318.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="133.0,342.0 560.0,342.0 560.0,291.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="554.5,302.0 560.0,291.0 565.5,302.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="560.0,250.0 560.0,198.0 419.0,198.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="430.0,203.5 419.0,198.0 430.0,192.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="115.0,355.0 115.0,401.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="120.5,390.0 115.0,401.0 109.5,390.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="133.0,414.0 312.0,414.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="301.0,408.5 312.0,414.0 301.0,419.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="115.0,427.0 115.0,491.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="120.5,480.0 115.0,491.0 109.5,480.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="330.0,427.0 330.0,468.0 290.0,468.0 290.0,484.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="295.5,473.0 290.0,484.0 284.5,473.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="348.0,414.0 502.0,414.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="491.0,408.5 502.0,414.0 491.0,419.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="520.0,427.0 520.0,456.0 440.0,456.0 440.0,484.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="445.5,473.0 440.0,484.0 434.5,473.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="538.0,414.0 600.0,414.0 600.0,484.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="605.5,473.0 600.0,484.0 594.5,473.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="290.0,525.0 290.0,582.0 422.0,582.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="411.0,576.5 422.0,582.0 411.0,587.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="440.0,525.0 440.0,569.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="445.5,558.0 440.0,569.0 434.5,558.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="600.0,525.0 600.0,582.0 458.0,582.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="469.0,587.5 458.0,582.0 469.0,576.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="440.0,595.0 440.0,628.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="445.5,617.0 440.0,628.0 434.5,617.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="440.0,669.0 440.0,688.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="445.5,677.0 440.0,688.0 434.5,677.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="366.0,708.0 177.0,708.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="188.0,713.5 177.0,708.0 188.0,702.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="53.0,708.0 28.0,708.0 28.0,132.0 97.0,132.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="86.0,126.5 97.0,132.0 86.0,137.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="115.0" cy="72.0" r="10.0" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polygon points="115.0,119.0 133.0,132.0 115.0,145.0 97.0,132.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="48.0" y="178.0" width="135.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="115.5" y="203.0" text-anchor="middle" font-size="13" font-weight="bold">Choose a section</text>
+<rect x="242.0" y="178.0" width="177.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="330.5" y="203.0" text-anchor="middle" font-size="13" font-weight="bold">Draw charts and tables</text>
+<rect x="48.0" y="250.0" width="135.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="115.5" y="275.0" text-anchor="middle" font-size="13" font-weight="bold">Study the display</text>
+<polygon points="115.0,329.0 133.0,342.0 115.0,355.0 97.0,342.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="494.0" y="250.0" width="131.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="559.5" y="275.0" text-anchor="middle" font-size="13" font-weight="bold">Recalculate cost</text>
+<polygon points="330.0,401.0 348.0,414.0 330.0,427.0 312.0,414.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="229.0" y="484.0" width="122.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="290.0" y="509.0" text-anchor="middle" font-size="13" font-weight="bold">Build plan CSV</text>
+<rect x="381.0" y="484.0" width="118.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="440.0" y="509.0" text-anchor="middle" font-size="13" font-weight="bold">Build test CSV</text>
+<rect x="526.0" y="484.0" width="148.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="600.0" y="509.0" text-anchor="middle" font-size="13" font-weight="bold">Build JSON report</text>
+<polygon points="440.0,569.0 458.0,582.0 440.0,595.0 422.0,582.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="321.0" y="628.0" width="238.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="440.0" y="653.0" text-anchor="middle" font-size="13" font-weight="bold">Create a Blob URL and download</text>
+<rect x="366.0" y="688.0" width="147.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="439.5" y="713.0" text-anchor="middle" font-size="13" font-weight="bold">Show confirmation</text>
+<rect x="53.0" y="688.0" width="124.0" height="41.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="115.0" y="713.0" text-anchor="middle" font-size="13" font-weight="bold">Receive the file</text>
+<circle cx="115.0" cy="504.0" r="13.0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<circle cx="115.0" cy="504.0" r="8.0" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polygon points="115.0,401.0 133.0,414.0 115.0,427.0 97.0,414.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="520.0,401.0 538.0,414.0 520.0,427.0 502.0,414.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="186.1" y="336.7" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[change setting]</text>
+<text x="138.5" y="376.7" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[else]</text>
+<text x="162.4" y="408.8" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[export]</text>
+<text x="142.2" y="448.6" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[finish]</text>
+<text x="353.5" y="448.7" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[plan]</text>
+<text x="385.7" y="408.6" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[other file]</text>
+<text x="475.1" y="448.6" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[predictions]</text>
+<text x="567.4" y="408.8" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[report]</text>
+</svg>

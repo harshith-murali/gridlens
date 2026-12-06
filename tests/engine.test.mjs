@@ -76,7 +76,10 @@ assert.equal(applianceOptions(hours, tariff, { kwh: 2, hours: 3 }).options.lengt
 
 // Solar shape learned from included readings.
 const solar = solarProfile(included.rows, result.plan.map(hour => hour.timestamp.replace('2024', '2025')));
-assert.equal(solar.basis, 'same-month', 'sample solar readings stop in 2023, so the same month is used');
+assert.equal(solar.basis, 'nearby-months', 'sample January solar is recorded at a tenth of the normal scale, so the months either side are used');
+assert.equal(solarProfile(included.rows, ['2025-07-01T00:00']).basis, 'same-month', 'sample solar readings stop in 2023, so the same month is used');
+const sunnyDay = solar.perKw.reduce((sum, value) => sum + value, 0);
+assert.ok(sunnyDay > 1.5 && sunnyDay < 7, 'a day of solar is a plausible number of kWh per kW of panels');
 assert.ok(solar.perKw.every(value => value >= 0 && value <= 1.5));
 assert.equal(solarProfile(parsed.rows, result.plan.map(hour => hour.timestamp)), null, 'no solar column means no solar plan');
 

@@ -4,3 +4,17 @@ dist/
 .env*
 *.tsbuildinfo
 .DS_Store
+
+# Kept locally: these contain the team's names and USNs
+PROJECT_EXPLANATION.md
+MiniProject (2)/
+report/GridLens_Project_Report.tex
+report/GridLens_Project_Report.pdf
+GridLens_Report_Source.zip
+
+# LaTeX build leftovers
+report/*.log
+report/*.blg
+report/*.aux
+__pycache__/
+*.pyc

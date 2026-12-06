@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="673" height="548" viewBox="-4 21 673 548" font-family="Arial, Helvetica, sans-serif" font-size="13"><rect x="-4" y="21" width="673" height="548" fill="#fff"/>
+<polyline points="140.0,80.0 252.0,80.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="244.0,75.0 255.0,80.0 244.0,85.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="140.0,230.0 200.0,230.0 200.0,105.0 252.0,105.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="244.0,100.0 255.0,105.0 244.0,110.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="385.0,80.0 482.0,80.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="474.0,75.0 485.0,80.0 474.0,85.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="580.0,100.0 580.0,177.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="585.0,169.0 580.0,180.0 575.0,169.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="580.0,270.0 580.0,347.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="585.0,339.0 580.0,350.0 575.0,339.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="495.0,100.0 495.0,225.0 388.0,225.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="396.0,230.0 385.0,225.0 396.0,220.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="320.0,270.0 320.0,322.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="325.0,314.0 320.0,325.0 315.0,314.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="505.0,370.0 388.0,370.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="396.0,375.0 385.0,370.0 396.0,365.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="580.0,390.0 580.0,510.0 388.0,510.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="396.0,515.0 385.0,510.0 396.0,505.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="320.0,465.0 320.0,418.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="315.0,426.0 320.0,415.0 325.0,426.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="255.0,370.0 143.0,370.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="151.0,375.0 140.0,370.0 151.0,365.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="80.0,405.0 80.0,487.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="85.0,479.0 80.0,490.0 75.0,479.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="160.0,510.0 252.0,510.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="244.0,505.0 255.0,510.0 244.0,515.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="24.0" y="49.0" width="120.0" height="70.0" rx="0" fill="#000" stroke="#000" stroke-width="0"/>
+<rect x="20.0" y="45.0" width="120.0" height="70.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="80.0" y="84.7" text-anchor="middle" font-size="13" font-weight="bold">Household User</text>
+<rect x="24.0" y="204.0" width="120.0" height="60.0" rx="0" fill="#000" stroke="#000" stroke-width="0"/>
+<rect x="20.0" y="200.0" width="120.0" height="60.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="80.0" y="234.7" text-anchor="middle" font-size="13" font-weight="bold">Static Web Host</text>
+<rect x="255.0" y="35.0" width="130.0" height="90.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="255.0,59.0 385.0,59.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="320.0" y="52.0" text-anchor="middle" font-size="12">1</text>
+<text x="320.0" y="88.7" text-anchor="middle" font-size="13" font-weight="bold">Validate and</text>
+<text x="320.0" y="104.7" text-anchor="middle" font-size="13" font-weight="bold">aggregate</text>
+<path d="M635,60 H485 V100 H635" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="519.0,60.0 519.0,100.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="502.0" y="84.5" text-anchor="middle" font-size="12">D1</text>
+<text x="577.0" y="84.5" text-anchor="middle" font-size="13" font-weight="bold">Hourly rows</text>
+<rect x="515.0" y="180.0" width="130.0" height="90.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="515.0,204.0 645.0,204.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="580.0" y="197.0" text-anchor="middle" font-size="12">2</text>
+<text x="580.0" y="233.7" text-anchor="middle" font-size="13" font-weight="bold">Train and test</text>
+<text x="580.0" y="249.7" text-anchor="middle" font-size="13" font-weight="bold">models</text>
+<path d="M655,350 H505 V390 H655" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="539.0,350.0 539.0,390.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="522.0" y="374.5" text-anchor="middle" font-size="12">D2</text>
+<text x="597.0" y="374.5" text-anchor="middle" font-size="13" font-weight="bold">Forecast result</text>
+<rect x="255.0" y="180.0" width="130.0" height="90.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="255.0,204.0 385.0,204.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="320.0" y="197.0" text-anchor="middle" font-size="12">5</text>
+<text x="320.0" y="233.7" text-anchor="middle" font-size="13" font-weight="bold">Analyse usage</text>
+<text x="320.0" y="249.7" text-anchor="middle" font-size="13" font-weight="bold">patterns</text>
+<rect x="255.0" y="465.0" width="130.0" height="90.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="255.0,489.0 385.0,489.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="320.0" y="482.0" text-anchor="middle" font-size="12">3</text>
+<text x="320.0" y="518.7" text-anchor="middle" font-size="13" font-weight="bold">Plan solar and</text>
+<text x="320.0" y="534.7" text-anchor="middle" font-size="13" font-weight="bold">cost</text>
+<rect x="255.0" y="325.0" width="130.0" height="90.0" rx="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="255.0,349.0 385.0,349.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="320.0" y="342.0" text-anchor="middle" font-size="12">4</text>
+<text x="320.0" y="386.7" text-anchor="middle" font-size="13" font-weight="bold">Show and export</text>
+<path d="M160,490 H10 V530 H160" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="44.0,490.0 44.0,530.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="27.0" y="514.5" text-anchor="middle" font-size="12">D3</text>
+<text x="102.0" y="514.5" text-anchor="middle" font-size="13" font-weight="bold">Home settings</text>
+<rect x="24.0" y="339.0" width="120.0" height="70.0" rx="0" fill="#000" stroke="#000" stroke-width="0"/>
+<rect x="20.0" y="335.0" width="120.0" height="70.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="80.0" y="374.7" text-anchor="middle" font-size="13" font-weight="bold">Household User</text>
+<text x="197.5" y="74.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">meter CSV</text>
+<text x="156.0" y="172.0" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">sample CSV</text>
+<text x="435.0" y="74.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">hourly rows</text>
+<text x="602.0" y="144.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">rows</text>
+<text x="624.0" y="314.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">metrics, plan</text>
+<text x="446.6" y="217.1" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">rows</text>
+<text x="354.0" y="302.0" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">averages</text>
+<text x="445.0" y="384.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">metrics, points</text>
+<text x="528.0" y="504.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">plan</text>
+<text x="356.0" y="444.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">cost, solar</text>
+<text x="197.5" y="364.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">pages, files</text>
+<text x="112.0" y="452.0" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">settings</text>
+<text x="207.5" y="504.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">tariff, kW</text>
+</svg>

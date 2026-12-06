@@ -1,0 +1,412 @@
+{
+  "project": "GridLens",
+  "data": {
+    "source": "uci-household-hourly-2007-2008.csv",
+    "sourceRows": 17544,
+    "sourceCadenceMinutes": 60,
+    "hourlyRows": 17544,
+    "first": "2007-01-01T00:00",
+    "last": "2008-12-31T23:00",
+    "missing": {
+      "temperature": 17544,
+      "humidity": 17544,
+      "occupancy": 17544,
+      "irradiance": 17544,
+      "pv": 17544
+    }
+  },
+  "settings": {
+    "includeWeatherAndActivity": false,
+    "solarPanelKw": 0,
+    "tariff": {
+      "normal": 8,
+      "peak": 10,
+      "peakFrom": 18,
+      "peakTo": 22,
+      "offPeak": 6.5,
+      "offFrom": 9,
+      "offTo": 17,
+      "exportRate": 3
+    }
+  },
+  "plan": {
+    "hours": [
+      {
+        "timestamp": "2009-01-01T00:00",
+        "load": 0.5985509126610461,
+        "lower": 0,
+        "upper": 1.7101104193638497,
+        "solar": 0,
+        "grid": 0.5985509126610461,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T01:00",
+        "load": 0.5614909980733134,
+        "lower": 0,
+        "upper": 1.2802820533143535,
+        "solar": 0,
+        "grid": 0.5614909980733134,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T02:00",
+        "load": 0.5535370682498439,
+        "lower": 0,
+        "upper": 1.3384874403743783,
+        "solar": 0,
+        "grid": 0.5535370682498439,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T03:00",
+        "load": 0.5648560663589071,
+        "lower": 0,
+        "upper": 1.2830483448651668,
+        "solar": 0,
+        "grid": 0.5648560663589071,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T04:00",
+        "load": 0.9206616349894264,
+        "lower": 0.09054150178741727,
+        "upper": 1.7507817681914357,
+        "solar": 0,
+        "grid": 0.9206616349894264,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T05:00",
+        "load": 0.6379960052651019,
+        "lower": 0,
+        "upper": 1.2761991362921816,
+        "solar": 0,
+        "grid": 0.6379960052651019,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T06:00",
+        "load": 0.854330263865424,
+        "lower": 0,
+        "upper": 1.7978207900371155,
+        "solar": 0,
+        "grid": 0.854330263865424,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T07:00",
+        "load": 1.3151633536718463,
+        "lower": 0.11933381242000385,
+        "upper": 2.510992894923689,
+        "solar": 0,
+        "grid": 1.3151633536718463,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T08:00",
+        "load": 1.5600171435580363,
+        "lower": 0.29619813865876776,
+        "upper": 2.823836148457305,
+        "solar": 0,
+        "grid": 1.5600171435580363,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T09:00",
+        "load": 1.1710141303644348,
+        "lower": 0.3431455502260319,
+        "upper": 1.9988827105028377,
+        "solar": 0,
+        "grid": 1.1710141303644348,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T10:00",
+        "load": 1.300940639551976,
+        "lower": 0.12495787487818788,
+        "upper": 2.476923404225764,
+        "solar": 0,
+        "grid": 1.300940639551976,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T11:00",
+        "load": 1.0830219920047899,
+        "lower": 0,
+        "upper": 2.56615504549894,
+        "solar": 0,
+        "grid": 1.0830219920047899,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T12:00",
+        "load": 0.9267366044185662,
+        "lower": 0,
+        "upper": 2.382107363332395,
+        "solar": 0,
+        "grid": 0.9267366044185662,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T13:00",
+        "load": 0.9917148081432221,
+        "lower": 0,
+        "upper": 2.390391504559998,
+        "solar": 0,
+        "grid": 0.9917148081432221,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T14:00",
+        "load": 0.9783060953217247,
+        "lower": 0,
+        "upper": 2.146429594301365,
+        "solar": 0,
+        "grid": 0.9783060953217247,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T15:00",
+        "load": 0.9067855313392721,
+        "lower": 0,
+        "upper": 2.1840107938343443,
+        "solar": 0,
+        "grid": 0.9067855313392721,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T16:00",
+        "load": 1.0720360132084634,
+        "lower": 0,
+        "upper": 2.518347574926822,
+        "solar": 0,
+        "grid": 1.0720360132084634,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T17:00",
+        "load": 1.1512823204512437,
+        "lower": 0,
+        "upper": 3.2273803576754068,
+        "solar": 0,
+        "grid": 1.1512823204512437,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T18:00",
+        "load": 1.6114116634680362,
+        "lower": 0.19030423383729556,
+        "upper": 3.032519093098777,
+        "solar": 0,
+        "grid": 1.6114116634680362,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T19:00",
+        "load": 1.9989483631123015,
+        "lower": 0.32978399186001406,
+        "upper": 3.668112734364589,
+        "solar": 0,
+        "grid": 1.9989483631123015,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T20:00",
+        "load": 2.261251755281496,
+        "lower": 0.2996944224870537,
+        "upper": 4.222809088075938,
+        "solar": 0,
+        "grid": 2.261251755281496,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T21:00",
+        "load": 1.860564415729091,
+        "lower": 0,
+        "upper": 3.7604782400726444,
+        "solar": 0,
+        "grid": 1.860564415729091,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T22:00",
+        "load": 1.2357183915674939,
+        "lower": 0,
+        "upper": 2.6861247948152367,
+        "solar": 0,
+        "grid": 1.2357183915674939,
+        "exported": 0
+      },
+      {
+        "timestamp": "2009-01-01T23:00",
+        "load": 0.8730856975602215,
+        "lower": 0,
+        "upper": 1.770347043103537,
+        "solar": 0,
+        "grid": 0.8730856975602215,
+        "exported": 0
+      }
+    ],
+    "cost": {
+      "total": 218.7338936193754,
+      "gridKwh": 26.98942186821528,
+      "exportKwh": 0,
+      "solarUsed": 0,
+      "withoutSolar": 218.7338936193754,
+      "solarSaving": 0
+    },
+    "solarBasis": null
+  },
+  "evaluation": {
+    "split": {
+      "train": 11120,
+      "blend": 1668,
+      "calibration": 1112,
+      "test": 3476
+    },
+    "trainEnd": "2008-04-15T07:00",
+    "blendStart": "2008-04-15T08:00",
+    "calibrationStart": "2008-06-23T20:00",
+    "testStart": "2008-08-09T04:00",
+    "metrics": [
+      {
+        "name": "Linear Regression",
+        "mae": 0.5271977103372189,
+        "rmse": 0.7357813050688133,
+        "r2": 0.3615499613727374,
+        "mape": 85.97594821715042,
+        "mapeExcluded": 0
+      },
+      {
+        "name": "Random Forest",
+        "mae": 0.5335605388706977,
+        "rmse": 0.7211857010187791,
+        "r2": 0.38662844134294516,
+        "mape": 103.10239487277396,
+        "mapeExcluded": 0
+      },
+      {
+        "name": "XGBoost-style boosting",
+        "mae": 0.5442353917760209,
+        "rmse": 0.7280043065071324,
+        "r2": 0.374975104120428,
+        "mape": 106.92052750309067,
+        "mapeExcluded": 0
+      },
+      {
+        "name": "Fixed mix",
+        "mae": 0.5342741857133243,
+        "rmse": 0.7168702413007972,
+        "r2": 0.3939471130716983,
+        "mape": 103.9828067602678,
+        "mapeExcluded": 0
+      },
+      {
+        "name": "Time-of-day mix",
+        "mae": 0.5319575969457253,
+        "rmse": 0.7149275229953066,
+        "r2": 0.39722746872417003,
+        "mape": 102.29374122238453,
+        "mapeExcluded": 0
+      },
+      {
+        "name": "Same hour yesterday",
+        "mae": 0.5887180955120815,
+        "rmse": 0.9300276558384055,
+        "r2": -0.02004926207092872,
+        "mape": 72.24525875369865,
+        "mapeExcluded": 0
+      },
+      {
+        "name": "Same hour last week",
+        "mae": 0.6035103855005748,
+        "rmse": 0.9350834316311286,
+        "r2": -0.031169701006057426,
+        "mape": 77.42857893421079,
+        "mapeExcluded": 0
+      }
+    ],
+    "likelyRange": {
+      "level": 0.9,
+      "coverage": 0.8823360184119677,
+      "averageWidth": 1.9741973514567162
+    },
+    "oneMixWeights": [
+      0.04,
+      0.4,
+      0.56
+    ],
+    "timeOfDayWeights": [
+      {
+        "from": 0,
+        "to": 4,
+        "label": "Night",
+        "weights": [
+          0.26,
+          0.16,
+          0.58
+        ]
+      },
+      {
+        "from": 4,
+        "to": 8,
+        "label": "Early morning",
+        "weights": [
+          0,
+          0.1,
+          0.9
+        ]
+      },
+      {
+        "from": 8,
+        "to": 12,
+        "label": "Morning",
+        "weights": [
+          0,
+          0.34,
+          0.66
+        ]
+      },
+      {
+        "from": 12,
+        "to": 16,
+        "label": "Afternoon",
+        "weights": [
+          0,
+          0.24,
+          0.76
+        ]
+      },
+      {
+        "from": 16,
+        "to": 20,
+        "label": "Evening",
+        "weights": [
+          0.28,
+          0.72,
+          0
+        ]
+      },
+      {
+        "from": 20,
+        "to": 24,
+        "label": "Late evening",
+        "weights": [
+          0.08,
+          0.52,
+          0.4
+        ]
+      }
+    ],
+    "rollingCheck": null
+  },
+  "modelSettings": {
+    "features": "Calendar, load 24 h / 48 h / 1 week earlier, previous-day average",
+    "linear": "standardized least-squares regression, ridge penalty 100 (tuned on validation data)",
+    "randomForest": "100 bootstrap trees, 5 of 14 features tried at each split, depth cap 16 (tuned on validation data)",
+    "boosting": "105 depth-4 histogram trees, learning rate 0.10 (tuned on validation data)",
+    "blend": "Nonnegative weights in 0.02 steps, lowest RMSE, chosen separately for six 4-hour parts of the day",
+    "ranges": "90% conformal ranges sized for each hour of the day from that hour's errors on the previous 30 days"
+  }
+}

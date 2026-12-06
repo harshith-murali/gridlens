@@ -1,0 +1,21 @@
+{
+ "test_hours": 3476,
+ "test_start": "2024-08-09T04:00",
+ "test_end": "2024-12-31T23:00",
+ "coverage": 0.903337169159954,
+ "mean_width": 0.19289124423663245,
+ "residual_mean": 0.005607784964271546,
+ "residual_median": 0.0003525328558908747,
+ "abs_error_p50": 0.026181616089820198,
+ "abs_error_p90": 0.09929125135685118,
+ "worst_hour_mae": 20,
+ "worst_hour_mae_value": 0.09637187358376674,
+ "best_hour_mae": 3,
+ "best_hour_mae_value": 0.01763401130642032,
+ "coverage_by_hour_min": 87.58620689655172,
+ "coverage_by_hour_max": 93.79310344827586,
+ "coverage_min_hour": 15,
+ "coverage_max_hour": 8,
+ "evening_mae_18_22": 0.08900801902576269,
+ "night_mae_0_6": 0.020428850240250845
+}

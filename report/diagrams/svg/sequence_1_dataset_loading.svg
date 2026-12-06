@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="888" height="860" viewBox="-10 -10 888 860" font-family="Arial, Helvetica, sans-serif" font-size="13"><rect x="-10" y="-10" width="888" height="860" fill="#fff"/>
+<rect x="4.0" y="4.0" width="860.0" height="832.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M4,26 H128.29999999999998 L136.29999999999998,18 V4" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="10.0" y="20.0" font-size="13"><tspan font-weight="bold">sd</tspan> Dataset loading</text>
+<rect x="165.0" y="236.0" width="678.0" height="500.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M165,256 H194.79399999999998 L202.79399999999998,248 V236" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="172.0" y="251.0" text-anchor="start" font-size="13" font-weight="bold">alt</text>
+<polyline points="165.0,648.0 843.0,648.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="225.0" y="492.0" width="607.0" height="98.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M225,512 H265.712 L273.712,504 V492" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="232.0" y="507.0" text-anchor="start" font-size="13" font-weight="bold">loop</text>
+<circle cx="116.0" cy="45.4" r="7.4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="116.0,52.8 116.0,72.4" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="102.1,59.3 129.9,59.3" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="103.7,90.5 116.0,72.4 128.3,90.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="116.0" y="106.0" text-anchor="middle" font-size="13" font-weight="bold">Household User</text>
+<polyline points="116.0,114.0 116.0,818.0" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="269.0" y="50.0" width="90.0" height="40.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="314.0" y="75.0" text-anchor="middle" font-size="13" font-weight="bold">App</text>
+<polyline points="314.0,90.0 314.0,818.0" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="490.0" y="50.0" width="96.0" height="40.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="538.0" y="75.0" text-anchor="middle" font-size="13" font-weight="bold">: StaticHost</text>
+<polyline points="538.0,90.0 538.0,818.0" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="611.0" y="50.0" width="91.0" height="40.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="656.5" y="75.0" text-anchor="middle" font-size="13" font-weight="bold">engine.mjs</text>
+<polyline points="656.5,90.0 656.5,818.0" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="727.0" y="394.0" width="95.0" height="40.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="774.5" y="419.0" text-anchor="middle" font-size="13" font-weight="bold">w : Worker</text>
+<polyline points="774.5,434.0 774.5,818.0" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="307.0" y="128.0" width="14.0" height="638.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="314.0" y="182.0" width="14.0" height="14.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="314.0" y="714.0" width="14.0" height="14.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="649.5" y="342.0" width="14.0" height="36.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<polyline points="116.0,128.0 306.0,128.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="296.0,123.0 307.0,128.0 296.0,133.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="321.0,164.0 350.0,164.0 350.0,182.0 329.0,182.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="339.0,187.0 328.0,182.0 339.0,177.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="321.0,212.0 537.0,212.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="527.0,206.5 538.0,212.0 527.0,217.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="538.0,306.0 322.0,306.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="332.0,311.5 321.0,306.0 332.0,300.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="321.0,342.0 648.5,342.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="638.5,337.0 649.5,342.0 638.5,347.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="649.5,378.0 322.0,378.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polyline points="332.0,383.5 321.0,378.0 332.0,372.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="321.0,414.0 726.0,414.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polyline points="716.0,408.5 727.0,414.0 716.0,419.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="321.0,468.0 773.5,468.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="763.5,462.5 774.5,468.0 763.5,473.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="774.5,562.0 322.0,562.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="332.0,567.5 321.0,562.0 332.0,556.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="774.5,620.0 322.0,620.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="332.0,625.5 321.0,620.0 332.0,614.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="321.0,696.0 350.0,696.0 350.0,714.0 329.0,714.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="339.0,719.0 328.0,714.0 339.0,709.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="307.0,766.0 117.0,766.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polyline points="127.0,771.5 116.0,766.0 127.0,760.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="208.8" y="251.0" text-anchor="start" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[response ok]</text>
+<text x="173.0" y="665.0" text-anchor="start" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[response not ok]</text>
+<text x="279.7" y="507.0" text-anchor="start" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[training]</text>
+<text x="211.5" y="122.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">1 : open URL</text>
+<text x="356.0" y="177.0" text-anchor="start" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">2 : loadSettings()</text>
+<text x="429.5" y="206.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">3 : fetch(household-hourly.csv)</text>
+<text x="429.5" y="300.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">4 : CSV text</text>
+<text x="485.2" y="336.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">5 : parseCSV(text)</text>
+<text x="485.2" y="372.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">6 : rows</text>
+<text x="524.0" y="408.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">7 : «create»</text>
+<text x="547.8" y="462.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">8 : postMessage(rows)</text>
+<text x="547.8" y="556.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">9 : progress</text>
+<text x="547.8" y="614.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">10 : result</text>
+<text x="356.0" y="709.0" text-anchor="start" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">11 : setError(message)</text>
+<text x="211.5" y="760.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">12 : plan or error message</text>
+</svg>

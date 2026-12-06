@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="965" height="1062" viewBox="-10 -10 965 1062" font-family="Arial, Helvetica, sans-serif" font-size="13"><rect x="-10" y="-10" width="965" height="1062" fill="#fff"/>
+<rect x="4.0" y="4.0" width="937.0" height="1034.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M4,26 H137.6 L145.6,18 V4" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="10.0" y="20.0" font-size="13"><tspan font-weight="bold">sd</tspan> Model evaluation</text>
+<rect x="553.0" y="200.0" width="348.0" height="110.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M553,220 H593.712 L601.712,212 V200" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="560.0" y="215.0" text-anchor="start" font-size="13" font-weight="bold">loop</text>
+<rect x="12.0" y="520.0" width="866.0" height="454.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M12,540 H45.186 L53.186,532 V520" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="19.0" y="535.0" text-anchor="start" font-size="13" font-weight="bold">opt</text>
+<rect x="585.0" y="686.0" width="281.0" height="158.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M585,706 H625.712 L633.712,698 V686" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="592.0" y="701.0" text-anchor="start" font-size="13" font-weight="bold">loop</text>
+<circle cx="116.0" cy="45.4" r="7.4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="116.0,52.8 116.0,72.4" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="102.1,59.3 129.9,59.3" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="103.7,90.5 116.0,72.4 128.3,90.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="116.0" y="106.0" text-anchor="middle" font-size="13" font-weight="bold">Household User</text>
+<polyline points="116.0,114.0 116.0,1020.0" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="271.0" y="50.0" width="90.0" height="40.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="316.0" y="75.0" text-anchor="middle" font-size="13" font-weight="bold">App</text>
+<polyline points="316.0,90.0 316.0,1020.0" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="464.0" y="50.0" width="95.0" height="40.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="511.5" y="75.0" text-anchor="middle" font-size="13" font-weight="bold">w : Worker</text>
+<polyline points="511.5,90.0 511.5,1020.0" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="640.0" y="50.0" width="91.0" height="40.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="685.5" y="75.0" text-anchor="middle" font-size="13" font-weight="bold">engine.mjs</text>
+<polyline points="685.5,90.0 685.5,1020.0" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="678.5" y="128.0" width="14.0" height="260.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="678.5" y="662.0" width="14.0" height="212.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="685.5" y="182.0" width="14.0" height="14.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="685.5" y="288.0" width="14.0" height="14.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="685.5" y="358.0" width="14.0" height="14.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="685.5" y="774.0" width="14.0" height="14.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="685.5" y="822.0" width="14.0" height="14.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="309.0" y="460.0" width="14.0" height="36.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<rect x="309.0" y="590.0" width="14.0" height="356.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<polyline points="511.5,128.0 677.5,128.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="667.5,123.0 678.5,128.0 667.5,133.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="692.5,164.0 721.5,164.0 721.5,182.0 700.5,182.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="710.5,187.0 699.5,182.0 710.5,177.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="692.5,270.0 721.5,270.0 721.5,288.0 700.5,288.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="710.5,293.0 699.5,288.0 710.5,283.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="692.5,340.0 721.5,340.0 721.5,358.0 700.5,358.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="710.5,363.0 699.5,358.0 710.5,353.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="678.5,388.0 512.5,388.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polyline points="522.5,393.5 511.5,388.0 522.5,382.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="511.5,424.0 317.0,424.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="327.0,429.5 316.0,424.0 327.0,418.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="116.0,460.0 308.0,460.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="298.0,455.0 309.0,460.0 298.0,465.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="309.0,496.0 117.0,496.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polyline points="127.0,501.5 116.0,496.0 127.0,490.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="116.0,590.0 308.0,590.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="298.0,585.0 309.0,590.0 298.0,595.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="323.0,626.0 510.5,626.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="500.5,620.5 511.5,626.0 500.5,631.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="511.5,662.0 677.5,662.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="667.5,657.0 678.5,662.0 667.5,667.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="692.5,756.0 721.5,756.0 721.5,774.0 700.5,774.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="710.5,779.0 699.5,774.0 710.5,769.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="692.5,804.0 721.5,804.0 721.5,822.0 700.5,822.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="710.5,827.0 699.5,822.0 710.5,817.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="678.5,874.0 512.5,874.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polyline points="522.5,879.5 511.5,874.0 522.5,868.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="511.5,910.0 324.0,910.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="334.0,915.5 323.0,910.0 334.0,904.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="309.0,946.0 117.0,946.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polyline points="127.0,951.5 116.0,946.0 127.0,940.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="607.7" y="215.0" text-anchor="start" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[seven methods]</text>
+<text x="59.2" y="535.0" text-anchor="start" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[monthly check requested]</text>
+<text x="639.7" y="701.0" text-anchor="start" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">[four folds]</text>
+<text x="595.0" y="122.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">1 : runForecast(rows)</text>
+<text x="727.5" y="177.0" text-anchor="start" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">2 : predict held-out 20%</text>
+<text x="727.5" y="283.0" text-anchor="start" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">3 : score(actual, predicted)</text>
+<text x="727.5" y="353.0" text-anchor="start" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">4 : measure range coverage</text>
+<text x="595.0" y="382.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">5 : result</text>
+<text x="413.8" y="418.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">6 : result</text>
+<text x="212.5" y="454.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">7 : open How accurate?</text>
+<text x="212.5" y="490.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">8 : metrics table and chart</text>
+<text x="212.5" y="584.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">9 : Run monthly check</text>
+<text x="417.2" y="620.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">10 : postMessage(backtest)</text>
+<text x="595.0" y="656.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">11 : runBacktest(rows)</text>
+<text x="727.5" y="769.0" text-anchor="start" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">12 : retrain on history</text>
+<text x="727.5" y="817.0" text-anchor="start" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">13 : score next 720 h</text>
+<text x="595.0" y="868.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">14 : folds</text>
+<text x="417.2" y="904.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">15 : result</text>
+<text x="212.5" y="940.0" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">16 : monthly table</text>
+</svg>

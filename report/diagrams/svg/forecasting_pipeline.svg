@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="693" height="654" viewBox="6 -2 693 654" font-family="Arial, Helvetica, sans-serif" font-size="13"><rect x="6" y="-2" width="693" height="654" fill="#fff"/>
+<polyline points="110.0,48.0 110.0,75.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="115.0,67.0 110.0,78.0 105.0,67.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="110.0,122.0 110.0,148.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="115.0,140.0 110.0,151.0 105.0,140.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="110.0,199.0 110.0,227.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="115.0,219.0 110.0,230.0 105.0,219.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="200.0,250.0 225.0,250.0 225.0,70.0 252.0,70.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="244.0,65.0 255.0,70.0 244.0,75.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="200.0,250.0 225.0,250.0 225.0,190.0 252.0,190.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="244.0,185.0 255.0,190.0 244.0,195.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="200.0,250.0 225.0,250.0 225.0,310.0 252.0,310.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="244.0,305.0 255.0,310.0 244.0,315.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="200.0,250.0 225.0,250.0 225.0,430.0 252.0,430.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="244.0,425.0 255.0,430.0 244.0,435.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="445.0,70.0 492.0,70.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="484.0,65.0 495.0,70.0 484.0,75.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="445.0,190.0 492.0,190.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="484.0,185.0 495.0,190.0 484.0,195.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="445.0,310.0 492.0,310.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="484.0,305.0 495.0,310.0 484.0,315.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="445.0,430.0 492.0,430.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="484.0,425.0 495.0,430.0 484.0,435.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="590.0,92.0 590.0,165.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="595.0,157.0 590.0,168.0 585.0,157.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="590.0,212.0 590.0,285.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="595.0,277.0 590.0,288.0 585.0,277.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="590.0,332.0 590.0,405.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="595.0,397.0 590.0,408.0 585.0,397.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="590.0,452.0 590.0,530.0 448.0,530.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="456.0,535.0 445.0,530.0 456.0,525.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="255.0,530.0 198.0,530.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="206.0,535.0 195.0,530.0 206.0,525.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="110.0,557.0 110.0,599.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="115.0,591.0 110.0,602.0 105.0,591.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="55.0" y="12.0" width="110.0" height="36.0" rx="18.0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="110.0" y="34.5" text-anchor="middle" font-size="13" font-weight="bold">Start</text>
+<polygon points="44.0,78.0 190.0,78.0 176.0,122.0 30.0,122.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="110.0" y="104.5" text-anchor="middle" font-size="13" font-weight="bold">Hourly rows</text>
+<rect x="20.0" y="151.0" width="180.0" height="48.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="110.0" y="179.5" text-anchor="middle" font-size="13" font-weight="bold">Build 24 day-ahead features</text>
+<rect x="20.0" y="230.0" width="180.0" height="40.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="110.0" y="254.5" text-anchor="middle" font-size="13" font-weight="bold">Split in time order</text>
+<polygon points="269.0,48.0 445.0,48.0 431.0,92.0 255.0,92.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="350.0" y="74.5" text-anchor="middle" font-size="13" font-weight="bold">Learning set 64%</text>
+<polygon points="269.0,168.0 445.0,168.0 431.0,212.0 255.0,212.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="350.0" y="194.5" text-anchor="middle" font-size="13" font-weight="bold">Blend set 9.6%</text>
+<polygon points="269.0,288.0 445.0,288.0 431.0,332.0 255.0,332.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="350.0" y="314.5" text-anchor="middle" font-size="13" font-weight="bold">Calibration set 6.4%</text>
+<polygon points="269.0,408.0 445.0,408.0 431.0,452.0 255.0,452.0" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="350.0" y="434.5" text-anchor="middle" font-size="13" font-weight="bold">Test set 20%</text>
+<rect x="495.0" y="48.0" width="190.0" height="44.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="505.0,48.0 505.0,92.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="675.0,48.0 675.0,92.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="590.0" y="74.5" text-anchor="middle" font-size="13" font-weight="bold">Train and tune learners</text>
+<rect x="495.0" y="168.0" width="190.0" height="44.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="590.0" y="194.5" text-anchor="middle" font-size="13" font-weight="bold">Choose blend weights</text>
+<rect x="495.0" y="288.0" width="190.0" height="44.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="590.0" y="314.5" text-anchor="middle" font-size="13" font-weight="bold">Collect range errors</text>
+<rect x="495.0" y="408.0" width="190.0" height="44.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="590.0" y="434.5" text-anchor="middle" font-size="13" font-weight="bold">Score on unseen data</text>
+<rect x="255.0" y="508.0" width="190.0" height="44.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="265.0,508.0 265.0,552.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="435.0,508.0 435.0,552.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="350.0" y="534.5" text-anchor="middle" font-size="13" font-weight="bold">Refit on all data</text>
+<path d="M25,503 H195 V547.28 C152.5,531.728 67.5,562.832 25,547.28 Z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="110.0" y="529.6" text-anchor="middle" font-size="13" font-weight="bold">24-hour forecast</text>
+<rect x="55.0" y="602.0" width="110.0" height="36.0" rx="18.0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="110.0" y="624.5" text-anchor="middle" font-size="13" font-weight="bold">End</text>
+</svg>

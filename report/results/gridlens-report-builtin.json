@@ -1,0 +1,505 @@
+{
+  "project": "GridLens",
+  "data": {
+    "source": "Sample household",
+    "sourceRows": 70176,
+    "sourceCadenceMinutes": 15,
+    "hourlyRows": 17544,
+    "first": "2023-01-01T00:00",
+    "last": "2024-12-31T23:00",
+    "missing": {
+      "temperature": 0,
+      "humidity": 8784,
+      "occupancy": 0,
+      "irradiance": 8784,
+      "pv": 8784
+    }
+  },
+  "settings": {
+    "includeWeatherAndActivity": true,
+    "solarPanelKw": 3,
+    "tariff": {
+      "normal": 8,
+      "peak": 10,
+      "peakFrom": 18,
+      "peakTo": 22,
+      "offPeak": 6.5,
+      "offFrom": 9,
+      "offTo": 17,
+      "exportRate": 3
+    }
+  },
+  "plan": {
+    "hours": [
+      {
+        "timestamp": "2025-01-01T00:00",
+        "load": 0.2771264451549183,
+        "lower": 0.2351205577417318,
+        "upper": 0.3191323325681048,
+        "solar": 0,
+        "grid": 0.2771264451549183,
+        "exported": 0
+      },
+      {
+        "timestamp": "2025-01-01T01:00",
+        "load": 0.2800652797346072,
+        "lower": 0.23887046870522194,
+        "upper": 0.3212600907639925,
+        "solar": 0,
+        "grid": 0.2800652797346072,
+        "exported": 0
+      },
+      {
+        "timestamp": "2025-01-01T02:00",
+        "load": 0.27038748364282095,
+        "lower": 0.2308257468160535,
+        "upper": 0.3099492204695884,
+        "solar": 0,
+        "grid": 0.27038748364282095,
+        "exported": 0
+      },
+      {
+        "timestamp": "2025-01-01T03:00",
+        "load": 0.249107413007365,
+        "lower": 0.22034661675752104,
+        "upper": 0.27786820925720895,
+        "solar": 0,
+        "grid": 0.249107413007365,
+        "exported": 0
+      },
+      {
+        "timestamp": "2025-01-01T04:00",
+        "load": 0.2396958866322353,
+        "lower": 0.20466083745068372,
+        "upper": 0.2747309358137868,
+        "solar": 0,
+        "grid": 0.2396958866322353,
+        "exported": 0
+      },
+      {
+        "timestamp": "2025-01-01T05:00",
+        "load": 0.2800779260395674,
+        "lower": 0.2430402540941594,
+        "upper": 0.31711559798497535,
+        "solar": 0,
+        "grid": 0.2800779260395674,
+        "exported": 0
+      },
+      {
+        "timestamp": "2025-01-01T06:00",
+        "load": 0.41811297543512316,
+        "lower": 0.27292772116542385,
+        "upper": 0.5632982297048225,
+        "solar": 0.000049350492682418626,
+        "grid": 0.41806362494244076,
+        "exported": 0
+      },
+      {
+        "timestamp": "2025-01-01T07:00",
+        "load": 0.4932704146059514,
+        "lower": 0.41098013276403794,
+        "upper": 0.5755606964478648,
+        "solar": 0.09035252701939472,
+        "grid": 0.40291788758655667,
+        "exported": 0
+      },
+      {
+        "timestamp": "2025-01-01T08:00",
+        "load": 0.43017533477516967,
+        "lower": 0.3397642091876145,
+        "upper": 0.5205864603627248,
+        "solar": 0.44738277887140904,
+        "grid": 0,
+        "exported": 0.017207444096239366
+      },
+      {
+        "timestamp": "2025-01-01T09:00",
+        "load": 0.3046757909871355,
+        "lower": 0.25519089181913257,
+        "upper": 0.3541606901551384,
+        "solar": 0.9200761916773135,
+        "grid": 0,
+        "exported": 0.615400400690178
+      },
+      {
+        "timestamp": "2025-01-01T10:00",
+        "load": 0.27330182216554155,
+        "lower": 0.2430720807882008,
+        "upper": 0.3035315635428823,
+        "solar": 1.3471450739983217,
+        "grid": 0,
+        "exported": 1.07384325183278
+      },
+      {
+        "timestamp": "2025-01-01T11:00",
+        "load": 0.28854500594862414,
+        "lower": 0.238058956333639,
+        "upper": 0.3390310555636093,
+        "solar": 1.6474901161929933,
+        "grid": 0,
+        "exported": 1.3589451102443693
+      },
+      {
+        "timestamp": "2025-01-01T12:00",
+        "load": 0.327593752457329,
+        "lower": 0.14037202826734313,
+        "upper": 0.514815476647315,
+        "solar": 1.7736793259819383,
+        "grid": 0,
+        "exported": 1.4460855735246092
+      },
+      {
+        "timestamp": "2025-01-01T13:00",
+        "load": 0.32596766246638925,
+        "lower": 0.2168215811531416,
+        "upper": 0.4351137437796369,
+        "solar": 1.687729274163921,
+        "grid": 0,
+        "exported": 1.3617616116975317
+      },
+      {
+        "timestamp": "2025-01-01T14:00",
+        "load": 0.328270654474239,
+        "lower": 0.2286459826566351,
+        "upper": 0.42789532629184285,
+        "solar": 1.3567684200713934,
+        "grid": 0,
+        "exported": 1.0284977655971543
+      },
+      {
+        "timestamp": "2025-01-01T15:00",
+        "load": 0.29312646502351136,
+        "lower": 0.23634549097780266,
+        "upper": 0.34990743906922006,
+        "solar": 0.934213051560298,
+        "grid": 0,
+        "exported": 0.6410865865367866
+      },
+      {
+        "timestamp": "2025-01-01T16:00",
+        "load": 0.29862280199741914,
+        "lower": 0.26280109914919864,
+        "upper": 0.33444450484563965,
+        "solar": 0.36331215831638053,
+        "grid": 0,
+        "exported": 0.06468935631896139
+      },
+      {
+        "timestamp": "2025-01-01T17:00",
+        "load": 0.41848421718958306,
+        "lower": 0.339423162052722,
+        "upper": 0.49754527232644413,
+        "solar": 0.07990872900547788,
+        "grid": 0.3385754881841052,
+        "exported": 0
+      },
+      {
+        "timestamp": "2025-01-01T18:00",
+        "load": 0.6572190933175139,
+        "lower": 0.49451051337403384,
+        "upper": 0.819927673260994,
+        "solar": 0.0032962016570798757,
+        "grid": 0.653922891660434,
+        "exported": 0
+      },
+      {
+        "timestamp": "2025-01-01T19:00",
+        "load": 0.8561408451670958,
+        "lower": 0.6168607995335569,
+        "upper": 1.0954208908006347,
+        "solar": 0,
+        "grid": 0.8561408451670958,
+        "exported": 0
+      },
+      {
+        "timestamp": "2025-01-01T20:00",
+        "load": 0.9164509551237703,
+        "lower": 0.7194572331327712,
+        "upper": 1.1134446771147695,
+        "solar": 0,
+        "grid": 0.9164509551237703,
+        "exported": 0
+      },
+      {
+        "timestamp": "2025-01-01T21:00",
+        "load": 0.8638309056127715,
+        "lower": 0.6979196965646116,
+        "upper": 1.0297421146609316,
+        "solar": 0,
+        "grid": 0.8638309056127715,
+        "exported": 0
+      },
+      {
+        "timestamp": "2025-01-01T22:00",
+        "load": 0.7107940331462586,
+        "lower": 0.5964581633848812,
+        "upper": 0.8251299029076359,
+        "solar": 0,
+        "grid": 0.7107940331462586,
+        "exported": 0
+      },
+      {
+        "timestamp": "2025-01-01T23:00",
+        "load": 0.5038124384607967,
+        "lower": 0.4346552249953037,
+        "upper": 0.5729696519262897,
+        "solar": 0,
+        "grid": 0.5038124384607967,
+        "exported": 0
+      }
+    ],
+    "cost": {
+      "total": 41.84589592627826,
+      "gridKwh": 7.260969504095744,
+      "exportKwh": 7.607517100538611,
+      "solarUsed": 3.0438860984699936,
+      "withoutSolar": 85.3659724856879,
+      "solarSaving": 43.520076559409645
+    },
+    "solarBasis": {
+      "basis": "nearby-months",
+      "month": 0,
+      "referenceKw": 33.158
+    }
+  },
+  "evaluation": {
+    "split": {
+      "train": 11120,
+      "blend": 1668,
+      "calibration": 1112,
+      "test": 3476
+    },
+    "trainEnd": "2024-04-15T07:00",
+    "blendStart": "2024-04-15T08:00",
+    "calibrationStart": "2024-06-23T20:00",
+    "testStart": "2024-08-09T04:00",
+    "metrics": [
+      {
+        "name": "Linear Regression",
+        "mae": 0.045977244348493804,
+        "rmse": 0.07083177419283956,
+        "r2": 0.9360674135178739,
+        "mape": 7.977869422791809,
+        "mapeExcluded": 0
+      },
+      {
+        "name": "Random Forest",
+        "mae": 0.043158197576604086,
+        "rmse": 0.06756614140226047,
+        "r2": 0.9418266237478287,
+        "mape": 7.495617415608878,
+        "mapeExcluded": 0
+      },
+      {
+        "name": "XGBoost-style boosting",
+        "mae": 0.043568375083167715,
+        "rmse": 0.06722301382826923,
+        "r2": 0.9424159782501754,
+        "mape": 7.6329488863260515,
+        "mapeExcluded": 0
+      },
+      {
+        "name": "Fixed mix",
+        "mae": 0.042453950943081825,
+        "rmse": 0.06609941464286206,
+        "r2": 0.944324867208831,
+        "mape": 7.357109157270679,
+        "mapeExcluded": 0
+      },
+      {
+        "name": "Time-of-day mix",
+        "mae": 0.04239523768128319,
+        "rmse": 0.06598544364966709,
+        "r2": 0.9445166958286147,
+        "mape": 7.350117206953033,
+        "mapeExcluded": 0
+      },
+      {
+        "name": "Same hour yesterday",
+        "mae": 0.05736182364787125,
+        "rmse": 0.09052479349461734,
+        "r2": 0.895575808831455,
+        "mape": 9.93204469686501,
+        "mapeExcluded": 0
+      },
+      {
+        "name": "Same hour last week",
+        "mae": 0.061519878596087374,
+        "rmse": 0.09303824793402095,
+        "r2": 0.8896965538384032,
+        "mape": 11.020662905058654,
+        "mapeExcluded": 0
+      }
+    ],
+    "likelyRange": {
+      "level": 0.9,
+      "coverage": 0.903337169159954,
+      "averageWidth": 0.19289124423663262
+    },
+    "oneMixWeights": [
+      0.36,
+      0.04,
+      0.6
+    ],
+    "timeOfDayWeights": [
+      {
+        "from": 0,
+        "to": 4,
+        "label": "Night",
+        "weights": [
+          0.3,
+          0.62,
+          0.08
+        ]
+      },
+      {
+        "from": 4,
+        "to": 8,
+        "label": "Early morning",
+        "weights": [
+          0.36,
+          0.08,
+          0.56
+        ]
+      },
+      {
+        "from": 8,
+        "to": 12,
+        "label": "Morning",
+        "weights": [
+          0.44,
+          0.56,
+          0
+        ]
+      },
+      {
+        "from": 12,
+        "to": 16,
+        "label": "Afternoon",
+        "weights": [
+          0.14,
+          0,
+          0.86
+        ]
+      },
+      {
+        "from": 16,
+        "to": 20,
+        "label": "Evening",
+        "weights": [
+          0.14,
+          0.48,
+          0.38
+        ]
+      },
+      {
+        "from": 20,
+        "to": 24,
+        "label": "Late evening",
+        "weights": [
+          0.42,
+          0,
+          0.58
+        ]
+      }
+    ],
+    "rollingCheck": {
+      "folds": [
+        {
+          "start": "2024-09-03T00:00",
+          "end": "2024-10-02T23:00",
+          "timeOfDayMix": 0.04084920357657878,
+          "fixedMix": 0.04081854103613956,
+          "sameHourYesterday": 0.0582574194444444,
+          "sameHourLastWeek": 0.0667146611111111,
+          "settings": {
+            "ridge": 0.0001,
+            "forest": {
+              "maxDepth": 16,
+              "trees": 100
+            },
+            "boosting": {
+              "maxDepth": 6,
+              "learningRate": 0.1,
+              "trees": 73
+            }
+          }
+        },
+        {
+          "start": "2024-10-03T00:00",
+          "end": "2024-11-01T23:00",
+          "timeOfDayMix": 0.043208194381983527,
+          "fixedMix": 0.043527432469973974,
+          "sameHourYesterday": 0.06019668333333334,
+          "sameHourLastWeek": 0.06149540833333332,
+          "settings": {
+            "ridge": 0.0001,
+            "forest": {
+              "maxDepth": 16,
+              "trees": 100
+            },
+            "boosting": {
+              "maxDepth": 4,
+              "learningRate": 0.3,
+              "trees": 180
+            }
+          }
+        },
+        {
+          "start": "2024-11-02T00:00",
+          "end": "2024-12-01T23:00",
+          "timeOfDayMix": 0.03688753163671088,
+          "fixedMix": 0.0368767676847617,
+          "sameHourYesterday": 0.054994004166666687,
+          "sameHourLastWeek": 0.05556343333333335,
+          "settings": {
+            "ridge": 0.0001,
+            "forest": {
+              "maxDepth": 12,
+              "trees": 100
+            },
+            "boosting": {
+              "maxDepth": 4,
+              "learningRate": 0.3,
+              "trees": 180
+            }
+          }
+        },
+        {
+          "start": "2024-12-02T00:00",
+          "end": "2024-12-31T23:00",
+          "timeOfDayMix": 0.039300745242224266,
+          "fixedMix": 0.03980256313380976,
+          "sameHourYesterday": 0.05098154027777782,
+          "sameHourLastWeek": 0.05399613055555559,
+          "settings": {
+            "ridge": 0.0001,
+            "forest": {
+              "maxDepth": 12,
+              "trees": 100
+            },
+            "boosting": {
+              "maxDepth": 4,
+              "learningRate": 0.1,
+              "trees": 199
+            }
+          }
+        }
+      ],
+      "average": {
+        "timeOfDayMix": 0.040061418709374366,
+        "fixedMix": 0.040256326081171245,
+        "sameHourYesterday": 0.05610741180555556,
+        "sameHourLastWeek": 0.059442408333333335
+      }
+    }
+  },
+  "modelSettings": {
+    "features": "Calendar, load 24 h / 48 h / 1 week earlier, previous-day average, weather and activity from 24 h earlier",
+    "linear": "standardized least-squares regression, ridge penalty 100 (tuned on validation data)",
+    "randomForest": "100 bootstrap trees, 8 of 24 features tried at each split, depth cap 12 (tuned on validation data)",
+    "boosting": "165 depth-6 histogram trees, learning rate 0.10 (tuned on validation data)",
+    "blend": "Nonnegative weights in 0.02 steps, lowest RMSE, chosen separately for six 4-hour parts of the day",
+    "ranges": "90% conformal ranges sized for each hour of the day from that hour's errors on the previous 30 days"
+  }
+}
