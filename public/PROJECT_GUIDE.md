@@ -2,7 +2,7 @@
 
 ## What GridLens does
 
-GridLens predicts a home's electricity use for every hour of the next day, shows a likely range for each hour, estimates rooftop-solar output and the day's cost, and suggests the cheapest time to run appliances you can shift. It runs entirely in the browser; uploaded files are never sent anywhere.
+GridLens predicts a home's electricity use for every hour of the next day, shows a likely range for each hour, estimates rooftop-solar output and the day's cost, and suggests the cheapest time to run appliances you can shift. All forecasting runs in the browser, and uploaded files are never sent anywhere. If you press “Save forecast”, the finished plan, your rates and the accuracy scores are stored in a MongoDB database.
 
 ## Data
 
@@ -25,7 +25,7 @@ The sample's solar column comes from a system much larger than one home and stop
 - **Next 24 hours:** expected use per hour with likely range, solar output and rate band; expected cost and solar saving; best time for an appliance; your panel size and electricity rates.
 - **How accurate?:** a plain verdict, forecast-versus-actual chart, every method side by side, the time-of-day mix, the fair-test split and the monthly check.
 - **Usage patterns:** average use by hour, weekday and month.
-- **Your data:** what is loaded, how complete each reading is, a preview and the upload format.
+- **Your data:** what is loaded, how complete each reading is, a preview, your saved forecasts and the upload format.
 - **How it works:** a plain-language explanation and a jargon buster.
 
 ## Limits

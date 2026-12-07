@@ -7,13 +7,45 @@ GridLens predicts a home's electricity use for every hour of the next day. It al
 - suggests the cheapest time to run an appliance;
 - shows how the home's use changes by hour, weekday, month and season.
 
-Everything runs in the user's web browser. There is no server, no database server and no login, and an uploaded CSV never leaves the browser tab. Finished forecasts are saved in the browser's own IndexedDB, so opening the same data again is instant.
+The forecasting runs entirely in the user's web browser, and an uploaded CSV never leaves the browser tab. A MongoDB database (see [Database](#database-mongodb)) stores the forecasts a user chooses to save. Finished results are also cached in the browser's own IndexedDB, so opening the same data again is instant.
 
-![High-level architecture of GridLens: a static web host sends the page to the browser, where the user interface, data processing, energy planner, forecast worker and forecasting pipeline all run](report/figures/uml/architecture_overview.png)
+![High-level architecture of GridLens: the browser runs the user interface, data processing, energy planner, forecast worker and forecasting pipeline; the web host serves the page and runs the Forecast API, which saves forecasts in MongoDB](report/figures/uml/architecture_overview.png)
 
 This README is for team members. It shows where each part of the work is done in the code, so you can open the right file quickly during a project review. A plain-English explanation of the project with viva practice questions (`PROJECT_EXPLANATION.md`) is kept by the team and is not in this public repository.
 
 > Line numbers below refer to the current version of the files. If you edit a file, they may shift; the function names stay the same.
+
+---
+
+## Database (MongoDB)
+
+GridLens keeps saved forecasts in a MongoDB database (hosted on MongoDB Atlas). Pressing **Save forecast** on the *Next 24 hours* page stores the plan, its cost, the rates and the accuracy scores; *Your data* lists and deletes them. Meter readings are never sent. The browser never talks to MongoDB directly; the connection string stays on the server side.
+
+| Part | File |
+|---|---|
+| **Save forecast** button and **Saved forecasts** list | `src/App.tsx`: `savePlan()` (line 448), `SavedForecasts` (line 262) |
+| Browser side of the API | `src/database.ts` |
+| API route `GET / POST / DELETE /api/forecasts` | `api/forecasts.mjs` |
+| What may be stored and who may read it | `server/forecasts.mjs` |
+| Connection helper (reads `MONGODB_URI`) | `server/db.mjs` |
+| API route `GET /api/db-status` (connection, counts, sample data) | `api/db-status.mjs` |
+| Page that shows the database for a demo | `public/database.html` (open `/database.html`) |
+| Sample data loader, and a script to print what is stored | `scripts/seed-db.mjs`, `scripts/show-db.mjs` |
+| Tests | `tests/database.test.mjs` (no MongoDB needed); `report/scripts/database_check.py` (in Chrome, with a local MongoDB) |
+
+Collections:
+
+- `forecast_runs`: saved forecasts. Those saved from the app carry `owner`, a hash of a random key kept in that browser, so one browser cannot see or delete another's. At most 20 per browser.
+- `activity_log`: one entry per save or delete.
+- `users`: made-up sample users for the demo. The app has no login and does not use them yet.
+
+Setup:
+
+1. Copy `.env.example` to `.env` and paste your connection string into `MONGODB_URI`. `.env` is git-ignored.
+2. In MongoDB Atlas, allow your IP address under Network Access.
+3. `npm install`, then `npm run db:seed` to insert the sample data (safe to run twice) and `npm run db:show` to print it.
+4. `npm run dev`, press **Save forecast**, then open `http://localhost:5173/database.html`.
+5. On Vercel, add `MONGODB_URI` (and optionally `MONGODB_DB`) under Project Settings, Environment Variables.
 
 ---
 
@@ -24,15 +56,16 @@ gridlens/
 ├── index.html                     HTML page; loads src/main.tsx
 ├── package.json                   Scripts (dev, build, preview, test) and dependency versions
 ├── package-lock.json              Exact dependency versions for npm ci
-├── vite.config.ts                 Vite build configuration (React plugin)
+├── vite.config.ts                 Vite build configuration (React plugin, local /api routes)
 ├── tsconfig.json                  TypeScript settings (type-checks src/ and lib/)
 ├── postcss.config.mjs             Tailwind CSS via PostCSS
-├── vercel.json                    Static hosting settings (build command, dist/ output)
+├── vercel.json                    Hosting settings (build command, dist/ output); api/ is deployed as functions
 ├── .github/workflows/ci.yml       GitHub Actions: npm ci, npm test, npm run build on Node 22
 │
 ├── src/                           User interface (React + TypeScript)
 │   ├── main.tsx                   Entry point: mounts <App /> into #root
 │   ├── App.tsx                    All five pages, charts, settings, upload and downloads
+│   ├── database.ts                Calls /api/forecasts to save, list and delete forecasts
 │   └── styles.css                 Layout, cards, charts, responsive rules
 │
 ├── lib/                           Forecasting engine (plain JavaScript, no libraries)
@@ -41,17 +74,23 @@ gridlens/
 │   ├── forecast-cache.mjs         Saved forecasts: cache key and IndexedDB read / save
 │   └── forecast-worker.mjs        Web Worker: reuses a saved result or runs the engine off the main thread
 │
+├── api/                           API routes: forecasts.mjs (saved forecasts), db-status.mjs (demo page)
+├── server/                        MongoDB connection, saved-forecast rules, request helpers
+│
 ├── public/                        Files served as-is
 │   ├── data/household-hourly.csv  Sample dataset (17,544 hourly rows) loaded at start-up
+│   ├── database.html              Shows the database for a demo
 │   ├── PROJECT_GUIDE.md           Short plain-language guide
 │   └── favicon.svg
 │
 ├── scripts/
 │   ├── prepare-household-data.mjs Rebuilds public/data/household-hourly.csv from the 15-minute source CSV
+│   ├── seed-db.mjs, show-db.mjs   Fill MongoDB with sample data; print what is stored
 │   └── prepare-uci-data.mjs       Converts the public UCI household minute data to an hourly GridLens CSV
 │
 ├── tests/
 │   ├── engine.test.mjs            Scripted engine checks (data loading, split sizes, plan, cost, solar)
+│   ├── database.test.mjs          7 named node:test tests (saved forecasts: privacy, validation, limits)
 │   └── validation.test.mjs        30 named node:test tests (metrics, leakage, tuning, ranges, cache, CSV rejection, …)
 │
 ├── report/                        Project report and everything used to build it
@@ -77,9 +116,9 @@ gridlens/
 | Component / Operation | File Path | Function / Class | Explanation |
 |---|---|---|---|
 | Main application entry point | `index.html`, `src/main.tsx` | `createRoot(...).render(<App />)` | The browser loads `index.html`, which loads `main.tsx`; that mounts the `App` component. |
-| Main UI component | `A` line 313 | `App()` | Holds all state (rows, result, settings) and renders the five pages. |
-| Data collection / data input | `A` line 402; file input at line 498 | `upload(file)` | The user picks a CSV (max 25 MB). Its text is read in the browser and passed to `parseCSV`. |
-| Data loading (sample data) | `A` lines 382–394 | `useEffect` with `fetch('/data/household-hourly.csv')` | On start-up the sample CSV is fetched, parsed and a forecast is started. |
+| Main UI component | `A` line 333 | `App()` | Holds all state (rows, result, settings) and renders the five pages. |
+| Data collection / data input | `A` line 423; file input at line 539 | `upload(file)` | The user picks a CSV (max 25 MB). Its text is read in the browser and passed to `parseCSV`. |
+| Data loading (sample data) | `A` lines 403–415 | `useEffect` with `fetch('/data/household-hourly.csv')` | On start-up the sample CSV is fetched, parsed and a forecast is started. |
 | Data cleaning / validation | `E` line 91 | `parseCSV(text)` | Removes the byte-order mark and blank lines, finds the columns, and rejects bad rows: wrong cell count, unreadable or impossible dates, empty, text or negative load, repeated or unsorted times, gaps or a mixed interval, too few or too many rows. |
 | CSV helpers | `E` lines 14, 39, 41, 67, 76, 84 | `splitCSVLine`, `headerKey`, `parseTimestamp`, `validWallTime`, `findColumn`, `numeric` | Split a line (with quotes); normalise header names; read three timestamp formats; check that a date exists; find a column by name; read a number (empty optional value → `null`). |
 | Handling missing values | `E` line 84 (`numeric`), lines 211–214 (`dayAheadFeatures`), line 473 (`imputer`, used by `trainModels`) | `numeric`, `dayAheadFeatures`, `imputer` | Missing optional readings become `null`, get a 0/1 "missing" flag in the features, and are filled with the **training-set median** before the models use them. |
@@ -98,24 +137,24 @@ gridlens/
 | Model evaluation | `E` lines 647–665 | inside `runForecast` | Scores 7 methods on the last 20 %: 3 models, 2 blends, "same hour yesterday", "same hour last week"; measures range coverage. |
 | Rolling monthly check | `E` line 734 | `runBacktest(rows, includeContext, progress)` | Retrains (and re-tunes) 4 times and tests each on the following 720 hours (about a month). |
 | Prediction / inference | `E` lines 679–690 | inside `runForecast` (`finalPredict`) | Refits on all data and predicts the 24 hours after the last reading, with ranges. |
-| Running off the main thread | `W`; `A` line 347 | `self.onmessage`; `startWorker(kind, data, useContext)` | The page creates a module Web Worker, sends the rows, receives `progress`, `result` (with `cached: true` when it was reused) or `error`. |
+| Running off the main thread | `W`; `A` line 368 | `self.onmessage`; `startWorker(kind, data, useContext)` | The page creates a module Web Worker, sends the rows, receives `progress`, `result` (with `cached: true` when it was reused) or `error`. |
 | Saved forecasts (cache) | `C` lines 13, 25, 48, 62 | `fingerprint`, `cacheKey`, `readSaved`, `save` | Key = engine version + job + context flag + row count + first/last time + two FNV-1a hashes of the rows. Stored in IndexedDB (`gridlens` / `results`); the 6 newest are kept. Does nothing where IndexedDB is missing (Node). |
 | Solar estimate | `E` lines 776, 791 | `usableSolarRows`, `solarProfile(rows, planTimestamps)` | Learns the solar shape per kW from the household's readings; skips stretches recorded at a different scale. |
 | Energy balance and cost | `E` lines 828–860 | `defaultTariff`, `rateKind`, `rateAt`, `settle`, `energyPlan`, `planCost` | Grid import = max(0, use − solar); export = max(0, solar − use); cost under peak / normal / off-peak rates minus export credit. |
-| Appliance timing | `E` line 862; `A` line 197 | `applianceOptions(hours, tariff, appliance)`; `AppliancePlanner` | Tries every start hour and reports the cheapest, the most expensive and the saving. |
+| Appliance timing | `E` line 862; `A` line 198 | `applianceOptions(hours, tariff, appliance)`; `AppliancePlanner` | Tries every start hour and reports the cheapest, the most expensive and the saving. |
 | Usage patterns (seasonal analysis) | `E` lines 876, 890, 897 | `summarizeRows`, `seasons`, `seasonalSummary` | Average use by hour, weekday, month, Indian season, weekday vs weekend; missing-value counts. |
-| Visualisations and charts | `A` lines 119, 149, 181 | `PlanChart`, `HistoryChart`, `MiniBars` | Hand-drawn SVG charts: 24-hour plan with range, solar and tariff bands; forecast vs actual with hover; small bar charts. |
-| Frontend pages | `A` lines 509, 536, 593, 614, 643 | JSX blocks for `Plan`, `Accuracy`, `Patterns`, `Data`, `How` | The five pages: Next 24 hours, How accurate?, Usage patterns, Your data, How it works (`HowItWorks`, line 261). |
-| Other UI components | `A` lines 87–118, 224, 248 | `Explain`, `Term`, `Stat`, `Card`, `Segmented`, `SetupPanel`, `GettingStarted` | Building blocks; `SetupPanel` edits panel size and tariff; `GettingStarted` is the first-visit guide. |
-| Downloads (exports) | `A` lines 67, 419, 427, 435 | `saveFile`, `exportPlan`, `exportPredictions`, `exportReport` | 24-hour plan CSV, test-prediction CSV, full JSON report, saved via a Blob URL. |
-| Saved settings | `A` lines 76, 342 | `loadSettings`, `useEffect` writing `localStorage` | Panel size and tariff are kept in the browser (`gridlens-settings`); the guide's hidden state in `gridlens-guide`. |
-| Error handling | `E` `parseCSV` and helpers; `W` `try/catch`; `C` failures ignored; `A` lines 369–371, 392, 404–415, 504 | `throw new Error(...)`, `worker.onerror`, error toast | Every rejection carries a plain message, often with the row number. Errors are shown in a toast, and the previously loaded data stays in place. |
+| Visualisations and charts | `A` lines 120, 150, 182 | `PlanChart`, `HistoryChart`, `MiniBars` | Hand-drawn SVG charts: 24-hour plan with range, solar and tariff bands; forecast vs actual with hover; small bar charts. |
+| Frontend pages | `A` lines 550, 577, 634, 655, 685 | JSX blocks for `Plan`, `Accuracy`, `Patterns`, `Data`, `How` | The five pages: Next 24 hours, How accurate?, Usage patterns, Your data, How it works (`HowItWorks`, line 280). |
+| Other UI components | `A` lines 88–119, 225, 249 | `Explain`, `Term`, `Stat`, `Card`, `Segmented`, `SetupPanel`, `GettingStarted` | Building blocks; `SetupPanel` edits panel size and tariff; `GettingStarted` is the first-visit guide. |
+| Downloads (exports) | `A` lines 68, 440, 468, 476 | `saveFile`, `exportPlan`, `exportPredictions`, `exportReport` | 24-hour plan CSV, test-prediction CSV, full JSON report, saved via a Blob URL. |
+| Saved settings | `A` lines 77, 363 | `loadSettings`, `useEffect` writing `localStorage` | Panel size and tariff are kept in the browser (`gridlens-settings`); the guide's hidden state in `gridlens-guide`. |
+| Error handling | `E` `parseCSV` and helpers; `W` `try/catch`; `C` failures ignored; `A` lines 390–392, 413, 425–436, 545 | `throw new Error(...)`, `worker.onerror`, error toast | Every rejection carries a plain message, often with the row number. Errors are shown in a toast, and the previously loaded data stays in place. |
 | Configuration | `package.json`, `vite.config.ts`, `tsconfig.json`, `postcss.config.mjs`, `vercel.json` | — | Build, type-checking, CSS and hosting settings. Model settings (fixed settings, tuning grid, 90 % level, 30-day range window, default tariff) are constants in `lib/engine.mjs`. |
-| Environment variables | — | **Not applicable** | The app reads no environment variables and needs no `.env` file. |
-| Backend API routes | — | **Not applicable** | There is no backend. All processing runs in the browser. |
-| Database models / operations | `C` | **No database server** | Data lives in browser memory. Settings use `localStorage`; finished forecasts use the browser's built-in IndexedDB (`lib/forecast-cache.mjs`). Nothing is stored on a server. |
-| Authentication / authorisation | — | **Not applicable** | There are no user accounts or logins. |
-| Tests | `tests/engine.test.mjs`, `tests/validation.test.mjs` | — | Run with `npm test`. |
+| Environment variables | `.env`, `.env.example` | `MONGODB_URI`, `MONGODB_DB` | Only the database needs them. Forecasting works without any. |
+| Backend API routes | `api/forecasts.mjs`, `api/db-status.mjs` | `handle(req, res, connect)` | Save, list and delete forecasts; show the database status. All forecasting still runs in the browser. |
+| Database models / operations | `server/forecasts.mjs`; `C` | `cleanRun`, `saveRun`, `listRuns`, `deleteRun` | Saved forecasts go to MongoDB. Settings use `localStorage` and the result cache uses IndexedDB, both in the browser. |
+| Authentication / authorisation | `server/forecasts.mjs`, `src/database.ts` | `ownerOf(key)`, `browserKey()` | No accounts or logins. A random key in each browser decides which saved forecasts it may see. |
+| Tests | `tests/engine.test.mjs`, `tests/validation.test.mjs`, `tests/database.test.mjs` | — | Run with `npm test`. |
 
 ---
 
@@ -125,7 +164,7 @@ gridlens/
 - **Purpose:** turn raw CSV text into clean hourly rows, or reject it with a clear message.
 - **Input:** the file's text.
 - **Output:** `{ rows, sourceRows, cadenceMinutes }`. Each row is `{ timestamp, load, temperature, humidity, occupancy, irradiance, pv }`, with `null` for missing optional values.
-- **Called from:** `App` start-up (`A` line 388) and `upload()` (`A` line 406), and by the tests.
+- **Called from:** `App` start-up (`A` line 409) and `upload()` (`A` line 427), and by the tests.
 - **Role:** the gatekeeper. Everything after it can assume complete, ordered, hourly data.
 
 ### `aggregateQuarterHours(sourceRows)` — line 141
@@ -173,18 +212,18 @@ gridlens/
 
 ### `solarProfile(rows, planTimestamps)`, `energyPlan(plan, solar, systemKw)`, `planCost(hours, tariff)` — lines 791, 844, 848
 - **Purpose:** turn the forecast into a solar, grid and cost plan.
-- **Called from:** `App` with `useMemo` (`A` lines 338–340), so changing the panel size or tariff updates the plan instantly without retraining.
+- **Called from:** `App` with `useMemo` (`A` lines 359–361), so changing the panel size or tariff updates the plan instantly without retraining.
 
 ### `applianceOptions(hours, tariff, appliance)` — line 862
 - **Purpose:** find the cheapest start hour for an appliance.
 - **Output:** `{ options, best, worst, first }`.
-- **Called from:** `AppliancePlanner` (`A` line 197).
+- **Called from:** `AppliancePlanner` (`A` line 198).
 
 ### `seasonalSummary(rows)` — line 897
 - **Purpose:** compute average use by hour, weekday, month, weekday vs weekend, and season.
-- **Called from:** `App` (`A` line 337), and drives the **Usage patterns** page.
+- **Called from:** `App` (`A` line 358), and drives the **Usage patterns** page.
 
-### `startWorker(kind, data, useContext)` — `src/App.tsx` line 347
+### `startWorker(kind, data, useContext)` — `src/App.tsx` line 368
 - **Purpose:** start the Web Worker for a `'forecast'` or `'backtest'` job.
 - **Called from:** `runForecast()` in `App` (line 375) and the **Run monthly check** button.
 - **Role:** updates the progress bar, stores the result and shows errors. When the worker reports `cached: true`, the toast says the plan was reused from the browser.
@@ -204,7 +243,7 @@ Input ─► Loading ─► Cleaning & validation ─► Preprocessing ─► Sa
 
 | Stage | What happens | Where |
 |---|---|---|
-| 1. Input | Sample CSV is fetched at start-up, or the user uploads a CSV (≤ 25 MB). | `src/App.tsx`: `useEffect` (line 381), `upload()` (line 401) |
+| 1. Input | Sample CSV is fetched at start-up, or the user uploads a CSV (≤ 25 MB). | `src/App.tsx`: `useEffect` (line 403), `upload()` (line 423) |
 | 2. Loading | File text is read in the browser. | `src/App.tsx`: `fetch(...).text()`, `file.text()` |
 | 3. Cleaning & validation | Columns found; every row checked; bad files rejected with a message. | `lib/engine.mjs`: `parseCSV()` and helpers |
 | 4. Preprocessing | 15-minute data summed or averaged into hours; missing optional values kept as `null`. | `aggregateQuarterHours()` |
@@ -266,7 +305,7 @@ cd report && tectonic GridLens_Project_Report.tex   # rebuild the report PDF (se
 ```
 
 ### Deployment
-`vercel.json` tells Vercel to run `npm ci` and `npm run build` and to publish `dist/`. Any static host works, because there is no server code.
+`vercel.json` tells Vercel to run `npm ci` and `npm run build` and to publish `dist/`. It also deploys `api/` as functions; set `MONGODB_URI` there (see [Database](#database-mongodb)). On a plain static host everything works except saving forecasts.
 
 ---
 
@@ -274,7 +313,7 @@ cd report && tectonic GridLens_Project_Report.tex   # rebuild the report PDF (se
 
 | If the teacher asks about… | Open this | Show this |
 |---|---|---|
-| **How data enters the system** | `src/App.tsx` | `upload()` (line 402) and the start-up `fetch` (line 384) |
+| **How data enters the system** | `src/App.tsx` | `upload()` (line 423) and the start-up `fetch` (line 405) |
 | **Data cleaning / validation** | `lib/engine.mjs` | `parseCSV()` (line 91): each `throw new Error(...)` is one cleaning rule |
 | **Missing values** | `lib/engine.mjs` | `numeric()` (line 84), the missing flags in `dayAheadFeatures()` (lines 211–214), median filling with `imputer()` (line 473), used by `trainModels()` |
 | **Preprocessing (15-min → hourly)** | `lib/engine.mjs` | `aggregateQuarterHours()` (line 141) |
@@ -291,11 +330,11 @@ cd report && tectonic GridLens_Project_Report.tex   # rebuild the report PDF (se
 | **Seasonal analysis** | `lib/engine.mjs` | `seasonalSummary()` (line 897), `seasons` (line 890) |
 | **Solar and cost** | `lib/engine.mjs` | `solarProfile()` (line 791), `planCost()` (line 848) |
 | **Appliance suggestion** | `lib/engine.mjs` | `applianceOptions()` (line 862) |
-| **The frontend** | `src/App.tsx` | `App()` (line 313); pages from line 509; charts `PlanChart` (119), `HistoryChart` (149), `MiniBars` (181) |
-| **"Backend" processing** | `lib/forecast-worker.mjs` | There is no server. The heavy work runs in this Web Worker in the browser; it is started by `startWorker()` in `src/App.tsx` (line 347). |
-| **Database** | `lib/forecast-cache.mjs` | No database server. Data stays in browser memory; settings go to `localStorage` (`src/App.tsx` lines 76, 342); finished forecasts go to the browser's IndexedDB (`readSaved()` line 48, `save()` line 62). |
-| **Downloads** | `src/App.tsx` | `exportPlan()` (419), `exportPredictions()` (427), `exportReport()` (435), `saveFile()` (67) |
-| **Error messages** | `lib/engine.mjs` and `src/App.tsx` | `throw new Error` in `parseCSV`; the error toast in `App` (line 504) |
+| **The frontend** | `src/App.tsx` | `App()` (line 333); pages from line 550; charts `PlanChart` (120), `HistoryChart` (150), `MiniBars` (182) |
+| **Backend** | `api/forecasts.mjs`, `server/forecasts.mjs` | A small API that saves, lists and deletes forecasts in MongoDB. The heavy work (training) runs in the browser in `lib/forecast-worker.mjs`, started by `startWorker()` in `src/App.tsx` (line 368). |
+| **Database** | `server/forecasts.mjs`, `/database.html` | MongoDB: press **Save forecast** in the app, then open `/database.html` to show the new document. |
+| **Downloads** | `src/App.tsx` | `exportPlan()` (440), `exportPredictions()` (468), `exportReport()` (476), `saveFile()` (68) |
+| **Error messages** | `lib/engine.mjs` and `src/App.tsx` | `throw new Error` in `parseCSV`; the error toast in `App` (line 545) |
 | **Tests** | `tests/validation.test.mjs` | Named tests such as "no test-period value influences weights, tuned settings, range calibration or the first day of test forecasts and ranges" |
 | **The overall architecture** | `report/figures/uml/architecture_overview.png` | The whole system on one page (Figure 4.1 of the report) |
 | **UML / design diagrams** | `report/diagrams/GridLens.mdj` | Open it in StarUML; images are in `report/figures/uml/` |

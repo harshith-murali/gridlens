@@ -1,113 +1,140 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="844" height="648" viewBox="-6 -8 844 648" font-family="Arial, Helvetica, sans-serif" font-size="13"><rect x="-6" y="-8" width="844" height="648" fill="#fff"/>
-<rect x="8.0" y="140.0" width="265.1" height="22.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<rect x="8.0" y="162.0" width="816.0" height="464.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="20.0" y="156.0" text-anchor="start" font-size="13" font-weight="bold">Web browser on the user&#x27;s computer</text>
-<rect x="20.0" y="466.0" width="156.0" height="22.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<rect x="20.0" y="488.0" width="792.0" height="126.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="32.0" y="482.0" text-anchor="start" font-size="13" font-weight="bold">Forecasting pipeline</text>
-<polyline points="200.0,46.0 312.0,46.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="304.0,41.0 315.0,46.0 304.0,51.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="415.0,86.0 415.0,183.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="420.0,175.0 415.0,186.0 410.0,175.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="690.0,86.0 690.0,183.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="695.0,175.0 690.0,186.0 685.0,175.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="740.0,186.0 740.0,89.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="735.0,97.0 740.0,86.0 745.0,97.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="55.0,254.0 55.0,317.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="60.0,309.0 55.0,320.0 50.0,309.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="130.0,320.0 130.0,257.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="125.0,265.0 130.0,254.0 135.0,265.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="240.0,254.0 240.0,317.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="245.0,309.0 240.0,320.0 235.0,309.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="350.0,320.0 350.0,257.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="345.0,265.0 350.0,254.0 355.0,265.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="440.0,254.0 440.0,317.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="445.0,309.0 440.0,320.0 435.0,309.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="535.0,320.0 535.0,257.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="530.0,265.0 535.0,254.0 540.0,265.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="697.0,254.0 697.0,313.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="702.0,305.0 697.0,316.0 692.0,305.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="765.0,316.0 765.0,257.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="760.0,265.0 765.0,254.0 770.0,265.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="595.0,350.0 657.0,350.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="649.0,345.0 660.0,350.0 649.0,355.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="660.0,375.0 598.0,375.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="606.0,380.0 595.0,375.0 606.0,370.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="445.0,400.0 445.0,436.0 198.0,436.0 198.0,517.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="203.0,509.0 198.0,520.0 193.0,509.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="715.0,520.0 715.0,436.0 565.0,436.0 565.0,403.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="560.0,411.0 565.0,400.0 570.0,411.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="204.0,555.0 231.0,555.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="223.0,550.0 234.0,555.0 223.0,560.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="404.0,555.0 431.0,555.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="423.0,550.0 434.0,555.0 423.0,560.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="604.0,555.0 627.0,555.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="619.0,550.0 630.0,555.0 619.0,560.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
-<rect x="30.0" y="6.0" width="170.0" height="80.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="115.0" y="34.7" text-anchor="middle" font-size="13" font-weight="bold">Source Repository</text>
-<text x="115.0" y="50.3" text-anchor="middle" font-size="12">[GitHub]</text>
-<text x="115.0" y="66.3" text-anchor="middle" font-size="12">Code, tests and sample data</text>
-<rect x="315.0" y="6.0" width="200.0" height="80.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="415.0" y="34.7" text-anchor="middle" font-size="13" font-weight="bold">Static Web Host</text>
-<text x="415.0" y="50.3" text-anchor="middle" font-size="12">[Vercel or similar]</text>
-<text x="415.0" y="66.3" text-anchor="middle" font-size="12">Serves files only; runs no code</text>
-<rect x="620.0" y="28.0" width="180.0" height="58.0" rx="14" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<circle cx="710.0" cy="19.0" r="13.0" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="710.0" y="54.7" text-anchor="middle" font-size="13" font-weight="bold">Household User</text>
-<text x="710.0" y="70.3" text-anchor="middle" font-size="12">Plans the next 24 hours</text>
-<rect x="30.0" y="186.0" width="770.0" height="68.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="415.0" y="208.7" text-anchor="middle" font-size="13" font-weight="bold">User Interface</text>
-<text x="415.0" y="224.3" text-anchor="middle" font-size="12">[React and TypeScript]</text>
-<text x="415.0" y="240.3" text-anchor="middle" font-size="12">Next 24 hours, How accurate?, Usage patterns, Your data, How it works</text>
-<rect x="30.0" y="320.0" width="175.0" height="80.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="117.5" y="340.7" text-anchor="middle" font-size="13" font-weight="bold">Data Processing</text>
-<text x="117.5" y="356.3" text-anchor="middle" font-size="12">[JavaScript]</text>
-<text x="117.5" y="372.3" text-anchor="middle" font-size="12">Checks the CSV, builds</text>
-<text x="117.5" y="388.3" text-anchor="middle" font-size="12">hourly rows and patterns</text>
-<rect x="225.0" y="320.0" width="175.0" height="80.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="312.5" y="340.7" text-anchor="middle" font-size="13" font-weight="bold">Energy Planner</text>
-<text x="312.5" y="356.3" text-anchor="middle" font-size="12">[JavaScript]</text>
-<text x="312.5" y="372.3" text-anchor="middle" font-size="12">Solar, grid cost and</text>
-<text x="312.5" y="388.3" text-anchor="middle" font-size="12">appliance timing</text>
-<rect x="420.0" y="320.0" width="175.0" height="80.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="507.5" y="340.7" text-anchor="middle" font-size="13" font-weight="bold">Forecast Worker</text>
-<text x="507.5" y="356.3" text-anchor="middle" font-size="12">[Web Worker]</text>
-<text x="507.5" y="372.3" text-anchor="middle" font-size="12">Trains and tests models in</text>
-<text x="507.5" y="388.3" text-anchor="middle" font-size="12">the background</text>
-<path d="M660,324 A70.0,8 0 0 1 800,324 V396 A70.0,8 0 0 1 660,396 Z" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<path d="M660,324 A70.0,8 0 0 0 800,324" fill="none" stroke="#000" stroke-width="1.2"/>
-<text x="730.0" y="348.7" text-anchor="middle" font-size="13" font-weight="bold">Browser Storage</text>
-<text x="730.0" y="364.3" text-anchor="middle" font-size="12">Settings</text>
-<text x="730.0" y="380.3" text-anchor="middle" font-size="12">(localStorage),</text>
-<text x="730.0" y="396.3" text-anchor="middle" font-size="12">forecasts (IndexedDB)</text>
-<rect x="34.0" y="520.0" width="170.0" height="70.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="119.0" y="543.7" text-anchor="middle" font-size="13" font-weight="bold">Day-Ahead Features</text>
-<text x="119.0" y="559.3" text-anchor="middle" font-size="12">Past use, calendar,</text>
-<text x="119.0" y="575.3" text-anchor="middle" font-size="12">weather and activity</text>
-<rect x="234.0" y="520.0" width="170.0" height="70.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="319.0" y="543.7" text-anchor="middle" font-size="13" font-weight="bold">Three Learners</text>
-<text x="319.0" y="559.3" text-anchor="middle" font-size="12">Linear regression, forest,</text>
-<text x="319.0" y="575.3" text-anchor="middle" font-size="12">boosted trees</text>
-<rect x="434.0" y="520.0" width="170.0" height="70.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="519.0" y="543.7" text-anchor="middle" font-size="13" font-weight="bold">Time-of-Day Blend</text>
-<text x="519.0" y="559.3" text-anchor="middle" font-size="12">Own weights for each</text>
-<text x="519.0" y="575.3" text-anchor="middle" font-size="12">four-hour block</text>
-<rect x="630.0" y="520.0" width="170.0" height="70.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="715.0" y="543.7" text-anchor="middle" font-size="13" font-weight="bold">Ranges and Scores</text>
-<text x="715.0" y="559.3" text-anchor="middle" font-size="12">90% likely range, test on</text>
-<text x="715.0" y="575.3" text-anchor="middle" font-size="12">unseen data</text>
-<text x="257.0" y="40.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Vite build</text>
-<text x="500.0" y="117.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">page, scripts, sample CSV</text>
-<text x="644.0" y="117.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">CSV, settings</text>
-<text x="777.0" y="117.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">plan, files</text>
-<text x="89.0" y="291.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">CSV text</text>
-<text x="171.0" y="291.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">hourly rows</text>
-<text x="290.0" y="291.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">forecast, tariff</text>
-<text x="386.0" y="291.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">cost plan</text>
-<text x="481.0" y="291.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">hourly rows</text>
-<text x="589.0" y="291.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">progress, result</text>
-<text x="731.0" y="289.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">settings</text>
-<text x="625.0" y="341.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">forecasts</text>
-<text x="320.0" y="429.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">hourly rows</text>
-<text x="642.0" y="429.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">forecast, scores</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="876" height="690" viewBox="-10 -14 876 690" font-family="Arial, Helvetica, sans-serif" font-size="13"><rect x="-10" y="-14" width="876" height="690" fill="#fff"/>
+<rect x="8.0" y="176.0" width="265.1" height="22.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="8.0" y="198.0" width="842.0" height="464.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="20.0" y="192.0" text-anchor="start" font-size="13" font-weight="bold">Web browser on the user&#x27;s computer</text>
+<rect x="20.0" y="502.0" width="156.0" height="22.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="20.0" y="524.0" width="818.0" height="126.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="32.0" y="518.0" text-anchor="start" font-size="13" font-weight="bold">Forecasting pipeline</text>
+<rect x="212.0" y="0.0" width="137.5" height="22.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="212.0" y="22.0" width="310.0" height="100.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="224.0" y="16.0" text-anchor="start" font-size="13" font-weight="bold">Web host (Vercel)</text>
+<polyline points="142.0,71.0 223.0,71.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="215.0,66.0 226.0,71.0 215.0,76.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="291.0,108.0 291.0,219.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="296.0,211.0 291.0,222.0 286.0,211.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="415.0,222.0 415.0,111.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="410.0,119.0 415.0,108.0 420.0,119.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="475.0,108.0 475.0,219.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="480.0,211.0 475.0,222.0 470.0,211.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="508.0,58.0 593.0,58.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="585.0,53.0 596.0,58.0 585.0,63.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="596.0,86.0 511.0,86.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="519.0,91.0 508.0,86.0 519.0,81.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="757.0,110.0 757.0,219.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="762.0,211.0 757.0,222.0 752.0,211.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="787.0,222.0 787.0,113.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="782.0,121.0 787.0,110.0 792.0,121.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="55.0,290.0 55.0,353.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="60.0,345.0 55.0,356.0 50.0,345.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="135.0,356.0 135.0,293.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="130.0,301.0 135.0,290.0 140.0,301.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="247.0,290.0 247.0,353.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="252.0,345.0 247.0,356.0 242.0,345.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="358.0,356.0 358.0,293.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="353.0,301.0 358.0,290.0 363.0,301.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="452.0,290.0 452.0,353.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="457.0,345.0 452.0,356.0 447.0,345.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="548.0,356.0 548.0,293.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="543.0,301.0 548.0,290.0 553.0,301.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="722.0,290.0 722.0,349.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="727.0,341.0 722.0,352.0 717.0,341.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="795.0,352.0 795.0,293.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="790.0,301.0 795.0,290.0 800.0,301.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="614.0,386.0 685.0,386.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="677.0,381.0 688.0,386.0 677.0,391.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="688.0,411.0 617.0,411.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="625.0,416.0 614.0,411.0 625.0,406.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="460.0,436.0 460.0,472.0 203.0,472.0 203.0,553.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="208.0,545.0 203.0,556.0 198.0,545.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="740.0,556.0 740.0,472.0 585.0,472.0 585.0,439.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="580.0,447.0 585.0,436.0 590.0,447.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="209.0,591.0 238.0,591.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="230.0,586.0 241.0,591.0 230.0,596.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="416.0,591.0 445.0,591.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="437.0,586.0 448.0,591.0 437.0,596.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="623.0,591.0 650.0,591.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="642.0,586.0 653.0,591.0 642.0,596.0" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="4.0" y="34.0" width="138.0" height="74.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="73.0" y="59.7" text-anchor="middle" font-size="13" font-weight="bold">Source Repository</text>
+<text x="73.0" y="75.3" text-anchor="middle" font-size="12">[GitHub]</text>
+<text x="73.0" y="91.3" text-anchor="middle" font-size="12">Code and tests</text>
+<rect x="226.0" y="34.0" width="130.0" height="74.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="291.0" y="51.7" text-anchor="middle" font-size="13" font-weight="bold">Static Site</text>
+<text x="291.0" y="67.3" text-anchor="middle" font-size="12">[Built files]</text>
+<text x="291.0" y="83.3" text-anchor="middle" font-size="12">Page and sample</text>
+<text x="291.0" y="99.3" text-anchor="middle" font-size="12">data</text>
+<rect x="378.0" y="34.0" width="130.0" height="74.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="443.0" y="51.7" text-anchor="middle" font-size="13" font-weight="bold">Forecast API</text>
+<text x="443.0" y="67.3" text-anchor="middle" font-size="12">[Node.js]</text>
+<text x="443.0" y="83.3" text-anchor="middle" font-size="12">Saves and lists</text>
+<text x="443.0" y="99.3" text-anchor="middle" font-size="12">forecasts</text>
+<path d="M596,36 A60.0,8 0 0 1 716,36 V104 A60.0,8 0 0 1 596,104 Z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M596,36 A60.0,8 0 0 0 716,36" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="656.0" y="66.7" text-anchor="middle" font-size="13" font-weight="bold">MongoDB</text>
+<text x="656.0" y="82.3" text-anchor="middle" font-size="12">[Atlas database]</text>
+<text x="656.0" y="98.3" text-anchor="middle" font-size="12">Saved forecasts</text>
+<rect x="732.0" y="42.0" width="120.0" height="68.0" rx="14" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<circle cx="792.0" cy="33.0" r="13.0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="792.0" y="65.7" text-anchor="middle" font-size="13" font-weight="bold">Household User</text>
+<text x="792.0" y="81.3" text-anchor="middle" font-size="12">Plans the next 24</text>
+<text x="792.0" y="97.3" text-anchor="middle" font-size="12">hours</text>
+<rect x="30.0" y="222.0" width="798.0" height="68.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="429.0" y="244.7" text-anchor="middle" font-size="13" font-weight="bold">User Interface</text>
+<text x="429.0" y="260.3" text-anchor="middle" font-size="12">[React and TypeScript]</text>
+<text x="429.0" y="276.3" text-anchor="middle" font-size="12">Next 24 hours, How accurate?, Usage patterns, Your data, How it works</text>
+<rect x="30.0" y="356.0" width="180.0" height="80.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="120.0" y="376.7" text-anchor="middle" font-size="13" font-weight="bold">Data Processing</text>
+<text x="120.0" y="392.3" text-anchor="middle" font-size="12">[JavaScript]</text>
+<text x="120.0" y="408.3" text-anchor="middle" font-size="12">Checks the CSV, builds</text>
+<text x="120.0" y="424.3" text-anchor="middle" font-size="12">hourly rows and patterns</text>
+<rect x="232.0" y="356.0" width="180.0" height="80.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="322.0" y="376.7" text-anchor="middle" font-size="13" font-weight="bold">Energy Planner</text>
+<text x="322.0" y="392.3" text-anchor="middle" font-size="12">[JavaScript]</text>
+<text x="322.0" y="408.3" text-anchor="middle" font-size="12">Solar, grid cost and</text>
+<text x="322.0" y="424.3" text-anchor="middle" font-size="12">appliance timing</text>
+<rect x="434.0" y="356.0" width="180.0" height="80.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="524.0" y="376.7" text-anchor="middle" font-size="13" font-weight="bold">Forecast Worker</text>
+<text x="524.0" y="392.3" text-anchor="middle" font-size="12">[Web Worker]</text>
+<text x="524.0" y="408.3" text-anchor="middle" font-size="12">Trains and tests models in</text>
+<text x="524.0" y="424.3" text-anchor="middle" font-size="12">the background</text>
+<path d="M688,360 A70.0,8 0 0 1 828,360 V432 A70.0,8 0 0 1 688,432 Z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M688,360 A70.0,8 0 0 0 828,360" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="758.0" y="384.7" text-anchor="middle" font-size="13" font-weight="bold">Browser Storage</text>
+<text x="758.0" y="400.3" text-anchor="middle" font-size="12">Settings</text>
+<text x="758.0" y="416.3" text-anchor="middle" font-size="12">(localStorage), results</text>
+<text x="758.0" y="432.3" text-anchor="middle" font-size="12">(IndexedDB)</text>
+<rect x="34.0" y="556.0" width="175.0" height="70.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="121.5" y="579.7" text-anchor="middle" font-size="13" font-weight="bold">Day-Ahead Features</text>
+<text x="121.5" y="595.3" text-anchor="middle" font-size="12">Past use, calendar, weather</text>
+<text x="121.5" y="611.3" text-anchor="middle" font-size="12">and activity</text>
+<rect x="241.0" y="556.0" width="175.0" height="70.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="328.5" y="579.7" text-anchor="middle" font-size="13" font-weight="bold">Three Learners</text>
+<text x="328.5" y="595.3" text-anchor="middle" font-size="12">Linear regression, forest,</text>
+<text x="328.5" y="611.3" text-anchor="middle" font-size="12">boosted trees</text>
+<rect x="448.0" y="556.0" width="175.0" height="70.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="535.5" y="579.7" text-anchor="middle" font-size="13" font-weight="bold">Time-of-Day Blend</text>
+<text x="535.5" y="595.3" text-anchor="middle" font-size="12">Own weights for each</text>
+<text x="535.5" y="611.3" text-anchor="middle" font-size="12">four-hour block</text>
+<rect x="653.0" y="556.0" width="175.0" height="70.0" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="740.5" y="579.7" text-anchor="middle" font-size="13" font-weight="bold">Ranges and Scores</text>
+<text x="740.5" y="595.3" text-anchor="middle" font-size="12">90% likely range, test on</text>
+<text x="740.5" y="611.3" text-anchor="middle" font-size="12">unseen data</text>
+<text x="176.0" y="64.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Vite build</text>
+<text x="206.0" y="152.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">page, scripts, sample CSV</text>
+<text x="358.0" y="152.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">forecast to save</text>
+<text x="530.0" y="152.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">saved forecasts</text>
+<text x="558.0" y="51.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">save</text>
+<text x="558.0" y="102.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">load</text>
+<text x="708.0" y="152.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">CSV, settings</text>
+<text x="824.0" y="152.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">plan, files</text>
+<text x="89.0" y="327.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">CSV text</text>
+<text x="176.0" y="327.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">hourly rows</text>
+<text x="297.0" y="327.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">forecast, tariff</text>
+<text x="394.0" y="327.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">cost plan</text>
+<text x="493.0" y="327.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">hourly rows</text>
+<text x="602.0" y="327.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">progress, result</text>
+<text x="758.0" y="325.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">settings</text>
+<text x="647.0" y="378.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">results</text>
+<text x="330.0" y="465.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">hourly rows</text>
+<text x="663.0" y="465.5" text-anchor="middle" font-size="12.5" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">forecast, scores</text>
 </svg>

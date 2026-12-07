@@ -2,10 +2,11 @@ import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode }
 import {
   Activity, ArrowDownToLine, ArrowRight, BookOpen, CalendarClock, CalendarDays, ChartColumn, ChartLine, Check,
   CircleHelp, Clock3, Database, Droplets, Gauge, House, Lightbulb, LoaderCircle, Play, PlugZap, RotateCcw,
-  ShieldCheck, SlidersHorizontal, Sparkles, Sun, Target, Thermometer, Upload, Wallet, X, Zap,
+  Save, ShieldCheck, SlidersHorizontal, Sparkles, Sun, Target, Thermometer, Trash2, Upload, Wallet, X, Zap,
 } from 'lucide-react';
 // @ts-ignore The forecasting module is shared with the browser worker.
 import { applianceOptions, defaultTariff, energyPlan, parseCSV, planCost, rateKind, seasonalSummary, seasons, solarProfile, summarizeRows, timeBlocks } from '../lib/engine.mjs';
+import { deleteForecast, listForecasts, saveForecast } from './database';
 
 type Page = 'Plan' | 'Accuracy' | 'Patterns' | 'Data' | 'How';
 type Tariff = typeof defaultTariff;
@@ -256,6 +257,24 @@ function GettingStarted({ onClose }: { onClose: () => void }) {
   </section>;
 }
 
+/* ---------- Saved forecasts (MongoDB) ---------- */
+
+function SavedForecasts() {
+  const [runs, setRuns] = useState<any[] | null>(null);
+  const [problem, setProblem] = useState('');
+  const load = () => listForecasts().then(found => { setRuns(found); setProblem(''); }, reason => setProblem(reason.message));
+  useEffect(() => { load(); }, []);
+  const remove = (id: string) => deleteForecast(id).then(load, reason => setProblem(reason.message));
+  return <Card title="Saved forecasts" icon={Save} subtitle="Forecasts you saved from this browser, kept in the GridLens database (MongoDB).">
+    {problem && <p className="hint" role="alert">{problem}</p>}
+    {!problem && !runs && <p className="hint">Loading…</p>}
+    {runs?.length === 0 && <p className="hint">Nothing saved yet. Press “Save forecast” on the “Next 24 hours” page.</p>}
+    {!!runs?.length && <div className="table-wrap"><table><thead><tr><th>Forecast</th><th>Saved</th><th>Data</th><th>Expected use</th><th>Expected cost</th><th>Average error</th><th aria-label="Delete" /></tr></thead>
+      <tbody>{runs.map(run => <tr key={run.id}><td><strong>{run.label}</strong></td><td>{new Date(run.createdAt).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</td><td>{run.dataset}</td><td>{fmt(run.plan.hours.reduce((sum: number, hour: any) => sum + hour.load, 0), 1)} kWh</td><td>{money(run.plan.cost.total)}</td><td>{fmt(run.metrics.find((m: any) => m.name === 'Time-of-day mix')?.mae, 3)} kWh</td><td><button className="icon-button" aria-label={`Delete ${run.label}`} onClick={() => remove(run.id)}><Trash2 size={15} /></button></td></tr>)}</tbody></table></div>}
+    <p className="hint">Saving sends the 24-hour plan, its cost, your rates and the accuracy scores. Your meter readings are never sent.</p>
+  </Card>;
+}
+
 /* ---------- How it works ---------- */
 
 function HowItWorks({ onExport, ready }: { onExport: () => void; ready: boolean }) {
@@ -283,7 +302,8 @@ function HowItWorks({ onExport, ready }: { onExport: () => void; ready: boolean 
       </Card>
       <Card title="Good to know" icon={CircleHelp}>
         <ul className="checks">
-          <li><Check size={16} /><span>Everything runs in your browser. Your data is never uploaded.</span></li>
+          <li><Check size={16} /><span>All the forecasting runs in your browser, and your meter readings are never uploaded.</span></li>
+          <li><Check size={16} /><span>Press “Save forecast” to keep a plan in the GridLens database (MongoDB). Only the plan, your rates and the scores are stored, and only this browser can list or delete them.</span></li>
           <li><Check size={16} /><span>Finished forecasts are saved in this browser, so the same data opens straight away next time without training again.</span></li>
           <li><Check size={16} /><span>The sample is one household’s readings from 2023–2024. Upload your own to plan your home.</span></li>
           <li><Check size={16} /><span>The sample’s solar readings come from a much larger system, are unusually low until mid-February 2023 and stop at the end of 2023. GridLens skips the low stretch and uses only the daily shape, scaled to your panel size.</span></li>
@@ -321,6 +341,7 @@ export default function App() {
   const [progress, setProgress] = useState({ stage: 'Loading the sample data', done: 0, total: 1 });
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
   const [windowSize, setWindowSize] = useState(168);
   const [showGuide, setShowGuide] = useState(() => localStorage.getItem('gridlens-guide') !== 'hidden');
   const [settings] = useState(loadSettings);
@@ -424,6 +445,26 @@ export default function App() {
     setMessage('24-hour plan downloaded as a spreadsheet (CSV).');
   }
 
+  async function savePlan() {
+    if (!result || !cost) return;
+    setSaving(true);
+    setError('');
+    try {
+      const saved = await saveForecast({
+        dataset: source === 'Sample household' ? source : 'Uploaded file',   // a file name can be personal, so it is not sent
+        hourlyRows: rows.length,
+        settings: { includeWeatherAndActivity: result.includeContext, solarPanelKw: solar ? systemKw : 0, tariff },
+        metrics: result.metrics.map(({ name, mae, rmse, r2, mape }: any) => ({ name, mae, rmse, r2, mape })),
+        likelyRange: { level: result.range.level, coverage: result.range.coverage, averageWidth: result.range.averageWidth },
+        plan: { hours: hours.map(({ timestamp, load, lower, upper, solar: pv, grid, exported }: any) => ({ timestamp, load, lower, upper, solar: pv, grid, exported })), cost },
+      });
+      setMessage(`Saved to the database as “${saved.label}”. See it under “Your data”.`);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'The forecast could not be saved.');
+    }
+    setSaving(false);
+  }
+
   function exportPredictions() {
     if (!result) return;
     const header = 'timestamp,actual_kwh,forecast_kwh,likely_low_kwh,likely_high_kwh,one_mix_kwh,trend_line_kwh,tree_forest_kwh,boosting_kwh\n';
@@ -488,7 +529,7 @@ export default function App() {
         <small>{rows.length ? `${rows.length.toLocaleString()} hours · ${summary ? `${shortDate(summary.first)} – ${shortDate(summary.last)}` : ''}` : 'Loading…'}</small>
         <button className="link-button" disabled={busy} onClick={() => fileInput.current?.click()}><Upload size={14} />Upload my own</button>
       </div>
-      <div className="privacy"><ShieldCheck size={15} />Runs only in your browser</div>
+      <div className="privacy"><ShieldCheck size={15} />Readings stay in your browser</div>
     </aside>
 
     <div className="main">
@@ -523,7 +564,7 @@ export default function App() {
           <Stat label="From the grid" value={fmt(cost.gridKwh, 1)} unit="kWh" note={`${fmt(hours.filter((hour: any) => rateKind(hour.hour, tariff) === 'peak').reduce((sum: number, hour: any) => sum + hour.grid, 0), 1)} kWh of it at peak rates`} icon={PlugZap} />
           <Stat label={<Term tip="How often the real value landed inside the likely range on recent test data.">Forecast reliability</Term>} value={fmt(result.range.coverage * 100, 0)} unit="%" note="of recent hours landed inside the likely range" icon={ShieldCheck} />
         </section>
-        <Card title="Hour by hour" icon={ChartLine} subtitle="The line is the expected use. The shaded band is the likely range." action={<button className="button small" onClick={exportPlan}><ArrowDownToLine size={15} />Download plan</button>}>
+        <Card title="Hour by hour" icon={ChartLine} subtitle="The line is the expected use. The shaded band is the likely range." action={<div className="card-actions"><button className="button small" disabled={saving || busy} onClick={savePlan}>{saving ? <LoaderCircle size={15} className="spin" /> : <Save size={15} />}{saving ? 'Saving…' : 'Save forecast'}</button><button className="button small" onClick={exportPlan}><ArrowDownToLine size={15} />Download plan</button></div>}>
           <div className="legend"><span><i className="key-line" />Expected use</span><span><i className="key-band" />Likely range (9 in 10)</span>{solar && systemKw > 0 && <span><i className="key-solar" />Solar output</span>}<span className="rate-keys"><i className="rate-peak" />Peak<i className="rate-normal" />Normal<i className="rate-offPeak" />Low rate</span></div>
           <PlanChart hours={hours} tariff={tariff} hasSolar={!!solar && systemKw > 0} />
         </Card>
@@ -630,6 +671,7 @@ export default function App() {
             <p className="hint">Gaps are filled with typical values from the learning period and flagged, so the methods aren’t misled.</p>
           </Card>
         </div>
+        <SavedForecasts />
         <Card title="A peek at the data" icon={ChartColumn} subtitle="The first few hours, as GridLens sees them. “—” means a reading is missing.">
           <div className="table-wrap"><table><thead><tr><th>Time</th><th>Use (kWh)</th><th>Temperature</th><th>Humidity</th><th>People at home</th><th>Solar (kWh)</th></tr></thead><tbody>{rows.slice(0, 8).map(row => <tr key={row.timestamp}><td>{clockLabel(row.timestamp)}</td><td>{fmt(row.load, 3)}</td><td>{row.temperature == null ? '—' : `${fmt(row.temperature, 1)} °C`}</td><td>{row.humidity == null ? '—' : `${fmt(row.humidity, 0)}%`}</td><td>{row.occupancy == null ? '—' : fmt(row.occupancy)}</td><td>{row.pv == null ? '—' : fmt(row.pv, 3)}</td></tr>)}</tbody></table></div>
         </Card>
@@ -641,7 +683,7 @@ export default function App() {
       </>}
 
       {page === 'How' && <HowItWorks onExport={exportReport} ready={!!result} />}
-      <footer><span><Zap size={13} /> GridLens</span><span>Everything runs privately in your browser</span></footer>
+      <footer><span><Zap size={13} /> GridLens</span><span>Forecasts run privately in your browser</span></footer>
     </div>
   </div>;
 }

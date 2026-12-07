@@ -10,12 +10,15 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node tests/engine.test.mjs && node --test tests/validation.test.mjs"
+    "test": "node tests/engine.test.mjs && node --test tests/validation.test.mjs tests/database.test.mjs",
+    "db:seed": "node --env-file=.env scripts/seed-db.mjs",
+    "db:show": "node --env-file=.env scripts/show-db.mjs"
   },
   "dependencies": {
     "react": "19.2.6",
     "react-dom": "19.2.6",
-    "lucide-react": "^1.31.0"
+    "lucide-react": "^1.31.0",
+    "mongodb": "^6.20.0"
   },
   "devDependencies": {
     "vite": "8.0.13",

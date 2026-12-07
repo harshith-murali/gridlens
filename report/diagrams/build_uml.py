@@ -45,18 +45,19 @@ def use_cases():
         pts = [clip_oval(V[a], via[0] if via else center(V[b])), *via, clip_oval(V[b], via[-1] if via else center(V[a]))]
         m.edge(d, f'UML{kind}View', o, V[a], V[b], pts, style=1, label_at=(PI2, 10))
 
-    actor('u', user, 10, 370); actor('h', host, 705, 37)
+    database = m.own(p, 'UMLActor', name='MongoDB')
+    actor('u', user, 10, 370); actor('h', host, 705, 37); actor('db', database, 705, 458)
     L, R = 290, 555
     rows = [('open', 'Open GridLens', 80), ('upload', 'Upload household CSV', 160), ('inspect', 'Inspect data quality', 240),
             ('cost', 'View electricity cost', 320), ('appl', 'Plan appliance timing', 395), ('view', 'View 24-hour forecast', 485),
             ('acc', 'View model accuracy', 595), ('pat', 'Analyse usage patterns', 680), ('how', 'Read how it works', 755)]
     for k, n, y in rows: uc(k, n, L, y)
     uc('load', 'Load built-in dataset', R, 80); uc('valid', 'Validate dataset', R, 160); uc('error', 'Show validation error', R, 240)
-    uc('setup', 'Set tariff and panel size', R, 320, 210); uc('solar', 'View solar estimate', R, 430)
+    uc('setup', 'Set tariff and panel size', R, 320, 210); uc('solar', 'View solar estimate', R, 430); uc('save', 'Save forecast', R, 485)
     uc('export', 'Export results', R, 540); uc('month', 'Run monthly check', R, 650)
     for k, *_ in rows: assoc('u', k, [(V[k]['left'] - 18, center(V[k])[1])])
-    assoc('h', 'load')
-    rel('Include', 'open', 'load'); rel('Include', 'upload', 'valid'); rel('Extend', 'error', 'valid'); rel('Extend', 'setup', 'cost')
+    assoc('h', 'load'); assoc('db', 'save')
+    rel('Include', 'open', 'load'); rel('Include', 'upload', 'valid'); rel('Extend', 'error', 'valid'); rel('Extend', 'setup', 'cost'); rel('Extend', 'save', 'view')
     for a, b in (('solar', 'view'), ('export', 'view'), ('export', 'acc'), ('month', 'acc')): rel('Extend', a, b, stub=True)
 
 
@@ -84,11 +85,11 @@ def classes():
         [(R, 'page', 'Page'), (R, 'rows', 'HourlyRow[*]'), (R, 'result', 'ForecastResult[0..1]'), (R, 'backtest', 'BacktestResult[0..1]'),
          (R, 'includeContext', 'boolean'), (R, 'systemKw', 'number'), (R, 'tariff', 'Tariff'), (R, 'busy', 'boolean')],
         [(R, 'startWorker', 'kind, data, useContext', ''), (R, 'runForecast', 'data, useContext', ''), (R, 'upload', 'file: File', ''),
-         (R, 'exportPlan', '', ''), (R, 'exportPredictions', '', ''), (R, 'exportReport', '', '')])
+         (R, 'savePlan', '', 'Promise'), (R, 'exportPlan', '', ''), (R, 'exportPredictions', '', ''), (R, 'exportReport', '', '')])
     kids = [('plan', 'PlanChart', 'hours'), ('hist', 'HistoryChart', 'points'), ('bars', 'MiniBars', 'values'),
-            ('appl', 'AppliancePlanner', 'hours'), ('setup', 'SetupPanel', 'tariff'), ('how', 'HowItWorks', 'ready')]
-    pos = [(10, 10), (150, 10), (290, 10), (10, 500), (150, 500), (290, 500)]
-    for (k, n, a), (x, y) in zip(kids, pos): cls(k, n, 'component', x, y, 128, [(P, a, {'hours': 'PlanHour[24]', 'points': 'TestPoint[*]', 'values': 'number[*]', 'tariff': 'Tariff', 'ready': 'boolean'}[a])])
+            ('appl', 'AppliancePlanner', 'hours'), ('setup', 'SetupPanel', 'tariff'), ('how', 'HowItWorks', 'ready'), ('saved', 'SavedForecasts', 'runs')]
+    pos = [(10, 10), (150, 10), (290, 10), (10, 515), (150, 515), (290, 515), (425, 515)]
+    for (k, n, a), (x, y) in zip(kids, pos): cls(k, n, 'component', x, y, 128, [(P, a, {'hours': 'PlanHour[24]', 'points': 'TestPoint[*]', 'values': 'number[*]', 'tariff': 'Tariff', 'ready': 'boolean', 'runs': 'SavedRun[*]'}[a])])
     cls('worker', 'forecast-worker.mjs', 'module', 340, 140, 170, [], [(P, 'onmessage', 'event', '')])
     cls('engine', 'engine.mjs', 'module', 575, 10, 420,
         [(P, 'RANGE_LEVEL', 'number'), (P, 'timeBlocks', 'TimeBlock[6]'), (P, 'defaultTariff', 'Tariff'), (P, 'seasons', 'Season[4]'),
@@ -105,6 +106,10 @@ def classes():
     cls('row', 'HourlyRow', 'dataType', 400, 305, 150, [(P, 'timestamp', 'string'), (P, 'load', 'number'), (P, 'temperature', 'number?'), (P, 'humidity', 'number?'), (P, 'occupancy', 'number?'), (P, 'irradiance', 'number?'), (P, 'pv', 'number?')])
     cls('result', 'ForecastResult', 'dataType', 640, 490, 200, [(P, 'weights', 'number[3]'), (P, 'blockWeights', 'number[6][3]'), (P, 'range', 'RangeInfo'), (P, 'split', 'Split'), (P, 'settings', 'Settings'), (P, 'tuning', 'Tuning[0..1]')])
     cls('cache', 'forecast-cache.mjs', 'module', 400, 640, 280, [], [(P, 'cacheKey', 'kind, rows, includeContext', 'string'), (P, 'readSaved', 'key', 'Promise'), (P, 'save', 'key, result', 'Promise')])
+    cls('client', 'database.ts', 'module', 10, 640, 270, [], [(P, 'listForecasts', '', 'Promise'), (P, 'saveForecast', 'run', 'Promise'), (P, 'deleteForecast', 'id', 'Promise')])
+    cls('api', 'api/forecasts.mjs', 'module', 330, 765, 220, [], [(P, 'handle', 'req, res, connect', 'Promise')])
+    cls('server', 'server/forecasts.mjs', 'module', 715, 690, 270, [], [(P, 'ownerOf', 'key', 'string'), (P, 'cleanRun', 'body', 'SavedRun'), (P, 'saveRun', 'db, owner, body', 'Promise'), (P, 'listRuns', 'db, owner', 'Promise'), (P, 'deleteRun', 'db, owner, id', 'Promise')])
+    cls('run', 'SavedRun', 'dataType', 1045, 685, 150, [(P, 'owner', 'string'), (P, 'label', 'string'), (P, 'settings', 'Settings'), (P, 'metrics', 'Metric[7]'), (P, 'plan', 'PlanHour[24]'), (P, 'createdAt', 'Date')])
     cls('metric', 'Metric', 'dataType', 1045, 470, 130, [(P, 'name', 'string'), (P, 'mae', 'number'), (P, 'rmse', 'number'), (P, 'r2', 'number'), (P, 'mape', 'number')])
     cls('hour', 'PlanHour', 'dataType', 1045, 10, 130, [(P, 'timestamp', 'string'), (P, 'hour', 'number'), (P, 'load', 'number'), (P, 'lower', 'number'), (P, 'upper', 'number'), (P, 'solar', 'number'), (P, 'grid', 'number'), (P, 'exported', 'number')])
     cls('tar', 'Tariff', 'dataType', 1045, 190, 130, [(P, 'normal', 'number'), (P, 'peak', 'number'), (P, 'offPeak', 'number'), (P, 'exportRate', 'number'), (P, 'peakFrom', 'hour'), (P, 'peakTo', 'hour')])
@@ -121,10 +126,10 @@ def classes():
         m.edge(d, 'UMLAssociationView', o, V[a], V[b], pts, ends=True)
 
     ax, ay = center(V['app'])
-    for k, t in (('plan', 74), ('hist', 200)): whole('app', k, [(t, 190), (t, 79)])
-    whole('app', 'bars', [(262, 190), (262, 130), (354, 130), (354, 79)])
-    for k, t in (('appl', 74), ('setup', 200)): whole('app', k, [(t, 448), (t, 500)])
-    whole('app', 'how', [(262, 448), (262, 475), (354, 475), (354, 500)])
+    for k, t in (('plan', 74), ('hist', 200)): whole('app', k, [(t, 190), (t, 71)])
+    whole('app', 'bars', [(262, 190), (262, 130), (354, 130), (354, 71)])
+    for k, t in (('appl', 74), ('setup', 200)): whole('app', k, [(t, 463), (t, 515)])
+    whole('app', 'how', [(255, 463), (255, 495), (354, 495), (354, 515)]); whole('app', 'saved', [(270, 463), (270, 478), (489, 478), (489, 515)])
     line('Dependency', 'app', 'worker', [(278, 240), (340, 182)], 'create', at=(PI2, 14))
     line('Dependency', 'worker', 'engine', [(510, 165), (575, 165)], 'import')
     line('Dependency', 'worker', 'cache', [(510, 190), (560, 190), (560, 600), (560, 620), (560, 640)], 'import')
@@ -134,6 +139,11 @@ def classes():
     whole('result', 'metric', [(840, 550), (1045, 550)], mb='7')
     whole('result', 'point', [(840, 525), (1025, 525), (1025, 390), (1045, 390)], mb='1..*')
     whole('result', 'hour', [(840, 505), (1008, 505), (1008, 90), (1045, 90)], mb='24')
+    line('Dependency', 'app', 'client', [(10, 430), (-8, 430), (-8, 685), (10, 685)], 'import', at=(.569, 59))
+    line('Dependency', 'saved', 'client', [(489, 576), (489, 608), (145, 608), (145, 640)], 'import', at=(-PI2, 10))
+    line('Dependency', 'client', 'api', [(145, 731), (145, 795), (330, 795)], 'HTTPS', at=(PI2, 12))
+    line('Dependency', 'api', 'server', [(550, 795), (715, 795)], 'import')
+    line('Dependency', 'server', 'run', [(985, 750), (1045, 750)], 'create')
     line('Dependency', 'engine', 'tar', [(995, 245), (1045, 245)], 'use')
 
 
@@ -371,16 +381,18 @@ def components():
     def dep(a, b, pts, st):
         o = m.own(M[a], 'UMLDependency', source=ref(M[a]), target=ref(M[b]), stereotype=st); m.edge(d, 'UMLDependencyView', o, V[a], V[b], pts, label_at=(PI2, 12))
 
-    comp('browser', 'Browser File and Download APIs', 20, 20, 262); comp('ui', 'GridLens UI (App)', 20, 200); comp('charts', 'Dashboard and Chart Views', 20, 500, 230)
+    comp('browser', 'Browser File and Download APIs', 20, 20, 262); comp('ui', 'GridLens UI (App)', 20, 200); comp('charts', 'Dashboard and Chart Views', 20, 610, 230)
     comp('data', 'CSV and Data Processing', 330, 90, 210); comp('worker', 'Forecast Worker', 330, 200, 165); comp('eval', 'Ensemble and Evaluation', 600, 200, 210)
     comp('learn', 'Machine Learning Models', 330, 310, 210); comp('plan', 'Solar and Cost Planner', 330, 420, 200)
+    comp('api', 'Forecast API', 330, 520, 165); comp('mongo', 'MongoDB', 600, 520, 210)
     M['csv'] = m.own(p, 'UMLArtifact', name='household-hourly.csv'); V['csv'] = m.node(d, 'UMLArtifactView', M['csv'], 630, 92, 160, 52, **flat)
-    dep('ui', 'browser', [(60, 200), (60, 76)], 'use'); dep('ui', 'charts', [(90, 256), (90, 500)], 'use'); dep('data', 'csv', [(540, 118), (630, 118)], 'read')
+    dep('ui', 'browser', [(60, 200), (60, 76)], 'use'); dep('ui', 'charts', [(90, 256), (90, 610)], 'use'); dep('api', 'mongo', [(495, 548), (600, 548)], 'use'); dep('data', 'csv', [(540, 118), (630, 118)], 'read')
     iface('i1', 'IForecast', 265, 228); provide('worker', 'i1', [(330, 228), (275, 228)]); need('ui', 'i1', [(200, 228), (255, 228)])
     iface('i2', 'IEngine', 550, 228); provide('eval', 'i2', [(600, 228), (560, 228)]); need('worker', 'i2', [(495, 228), (540, 228)])
     iface('i3', 'ILearner', 620, 338); provide('learn', 'i3', [(540, 338), (610, 338)]); need('eval', 'i3', [(705, 256), (705, 338), (630, 338)])
     iface('i4', 'IData', 265, 118); provide('data', 'i4', [(330, 118), (275, 118)]); need('ui', 'i4', [(160, 200), (160, 118), (255, 118)])
     iface('i5', 'IPlan', 265, 448); provide('plan', 'i5', [(330, 448), (275, 448)]); need('ui', 'i5', [(192, 256), (192, 448), (255, 448)])
+    iface('i6', 'ISaved', 265, 548); provide('api', 'i6', [(330, 548), (275, 548)]); need('ui', 'i6', [(145, 256), (145, 548), (255, 548)])
 
 
 # ================================================================ deployment diagram
@@ -403,14 +415,16 @@ def deployment():
         o['end1'] = m.obj('UMLAssociationEnd', o, reference=ref(a[0])); o['end2'] = m.obj('UMLAssociationEnd', o, reference=ref(b[0]))
         m.edge(d, 'UMLCommunicationPathView', o, a[1], b[1], pts, label=label, ends=True, label_at=at)
 
-    h = node('Static Web Host', 'device', 10, 10, 190, 350)
-    for i, n in enumerate(['index.html', 'index.js', 'index.css', 'forecast-worker.js', 'household-hourly.csv']): art(n, 28, 78 + i * 54, 150, h)
+    h = node('Web Host (Vercel)', 'device', 10, 10, 190, 405)
+    for i, n in enumerate(['index.html', 'index.js', 'index.css', 'forecast-worker.js', 'household-hourly.csv', 'forecasts.mjs (API)']): art(n, 28, 78 + i * 54, 150, h)
     pc = node("User's Computer", 'device', 290, 10, 480, 470)
     b = node('Web Browser', 'executionEnvironment', 310, 75, 448, 295, pc)
     t = node('Main Thread', 'executionEnvironment', 328, 140, 170, 215, b); w = node('Worker Thread', 'executionEnvironment', 600, 140, 140, 120, b)
     art('React UI', 344, 200, 130, t); art('engine functions', 344, 250, 130, t); art('rows and results', 344, 300, 130, t)
     art('engine functions', 610, 200, 120, w); s = art('localStorage', 515, 300, 110, b); art('IndexedDB', 637, 300, 110, b)
     f = art('meter readings (CSV)', 325, 400, 170, pc); x = art('downloads (CSV, JSON)', 520, 400, 180, pc)
+    mg = node('MongoDB Atlas', 'device', 10, 480, 190, 100); art('gridlens database', 28, 528, 150, mg)
+    path(h, mg, [(105, 415), (105, 470)], '«TLS»', at=(PI2, 26))
     path(h, pc, [(200, 160), (290, 160)], '«HTTPS»'); path(t, w, [(505, 215), (600, 215)], 'postMessage', at=(PI2, 12))
 
 
@@ -431,23 +445,24 @@ def architecture():
 
     a = pack('Presentation layer (src/App.tsx)', 10, 10, 780, 130); parts(a, ['Next 24 hours', 'How accurate?', 'Usage patterns', 'Your data', 'How it works'], 24, 70, 142, 5, gap=10, h=40)
     b = pack('Concurrency layer (lib/forecast-worker.mjs)', 10, 190, 412, 110); parts(b, ['Forecast request', 'Monthly check request'], 24, 245, 182, 2, gap=8)
+    s = pack('Server layer (api/, server/)', 530, 190, 260, 110); parts(s, ['Forecast API', 'MongoDB'], 540, 245, 115, 2, gap=10)
     c = pack('Analytics layer (lib/engine.mjs)', 10, 350, 780, 170); parts(c, ['CSV processing', 'Feature engineering', 'Learners and tuning', 'Ensemble and range', 'Evaluation', 'Usage patterns', 'Solar estimate', 'Cost and appliances'], 24, 405, 182, 4, gap=8, h=42)
-    e = pack('Data layer (browser memory and storage)', 10, 570, 780, 115); parts(e, ['Built-in hourly CSV', 'Uploaded CSV', 'Hourly rows', 'Saved settings', 'Saved forecasts'], 24, 625, 142, 5, gap=10, h=42)
+    e = pack('Data layer (browser memory and storage)', 10, 570, 780, 115); parts(e, ['Built-in CSV', 'Uploaded CSV', 'Hourly rows', 'Saved settings', 'Cached results'], 24, 625, 142, 5, gap=10, h=42)
 
     def dep(x, y, pts, st):
         o = m.own(x[0], 'UMLDependency', source=ref(x[0]), target=ref(y[0]), stereotype=st); m.edge(d, 'UMLDependencyView', o, x[1], y[1], pts, label_at=(PI2, 34))
 
-    dep(a, b, [(200, 140), (200, 190)], 'use'); dep(b, c, [(200, 300), (200, 350)], 'import'); dep(a, c, [(600, 140), (600, 350)], 'import'); dep(c, e, [(400, 520), (400, 570)], 'use')
+    dep(a, b, [(200, 140), (200, 190)], 'use'); dep(b, c, [(200, 300), (200, 350)], 'import'); dep(a, c, [(450, 140), (450, 372)], 'import'); dep(a, s, [(620, 140), (620, 190)], 'HTTPS'); dep(c, e, [(400, 520), (400, 592)], 'use')
 
 
 # ================================================================ data-flow diagrams (Gane-Sarson)
 def dfds():
     model = m.own(m.root, 'DFDDataFlowModel', name='Data Flow Model')
     b = Boxes(m, model, 'DFDDiagram', 'DFD Level 0', 'DFDDataFlow')
-    b.box('u', 'DFDExternalEntity', 'Household User', 80, 130, 130, 170); b.box('g', 'DFDProcess', 'GridLens', 375, 130, 150, 190, '0'); b.box('h', 'DFDExternalEntity', 'Static Web Host', 640, 130, 130, 70)
+    b.box('u', 'DFDExternalEntity', 'Household User', 80, 130, 130, 170); b.box('g', 'DFDProcess', 'GridLens', 375, 130, 150, 190, '0'); b.box('h', 'DFDExternalEntity', 'Static Web Host', 660, 75, 130, 60); b.box('db', 'DFDExternalEntity', 'MongoDB', 660, 190, 130, 80)
     for y, lab, way in ((70, 'meter readings CSV', 1), (110, 'tariff and panel size', 1), (150, 'plan, accuracy, patterns', 0), (190, 'exported files, errors', 0)):
         (b.flow('u', 'g', lab, out=(145, y), into=(300, y)) if way else b.flow('g', 'u', lab, out=(300, y), into=(145, y), at=(-PI2, 10)))
-    b.flow('h', 'g', 'sample CSV', at=(-PI2, 10))
+    b.flow('h', 'g', 'sample CSV', out=(595, 75), into=(450, 75), at=(-PI2, 10)); b.flow('g', 'db', 'forecast to save', out=(450, 170), into=(595, 170)); b.flow('db', 'g', 'saved forecasts', out=(595, 210), into=(450, 210), at=(-PI2, 10))
 
     b = Boxes(m, model, 'DFDDiagram', 'DFD Level 1', 'DFDDataFlow')
     b.box('u', 'DFDExternalEntity', 'Household User', 80, 80, 120, 70); b.box('h', 'DFDExternalEntity', 'Static Web Host', 80, 230, 120, 60)
@@ -455,10 +470,10 @@ def dfds():
     b.box('p2', 'DFDProcess', 'Train and test models', 580, 225, 130, 90, '2', wrap=True); b.box('d2', 'DFDDataStore', 'Forecast result', 580, 370, 150, 40, 'D2')
     b.box('p5', 'DFDProcess', 'Analyse usage patterns', 320, 225, 130, 90, '5', wrap=True)
     b.box('p3', 'DFDProcess', 'Plan solar and cost', 320, 510, 130, 90, '3', wrap=True); b.box('p4', 'DFDProcess', 'Show and export', 320, 370, 130, 90, '4', wrap=True)
-    b.box('d3', 'DFDDataStore', 'Home settings', 85, 510, 150, 40, 'D3'); b.box('u2', 'DFDExternalEntity', 'Household User', 80, 370, 120, 70)
+    b.box('d3', 'DFDDataStore', 'Home settings', 85, 510, 150, 40, 'D3'); b.box('d4', 'DFDDataStore', 'MongoDB', 480, 455, 130, 40, 'D4'); b.box('u2', 'DFDExternalEntity', 'Household User', 80, 370, 120, 70)
     b.flow('u', 'p1', 'meter CSV'); b.flow('h', 'p1', 'sample CSV', via=[(200, 230), (200, 105)], into=(255, 105), at=(PI2, 44)); b.flow('p1', 'd1', 'hourly rows'); b.flow('d1', 'p2', 'rows', out=(580, 100), into=(580, 180), at=(PI2, 22)); b.flow('p2', 'd2', 'metrics, plan', at=(PI2, 44))
     b.flow('d1', 'p5', 'rows', via=[(495, 225)], out=(495, 100), at=(-.25, 50)); b.flow('p5', 'p4', 'averages', at=(PI2, 34)); b.flow('d2', 'p4', 'metrics, points'); b.flow('d2', 'p3', 'plan', via=[(580, 510)], at=(-.19, 53)); b.flow('p3', 'p4', 'cost, solar', at=(-PI2, 36))
-    b.flow('p4', 'u2', 'pages, files', at=(-PI2, 10)); b.flow('u2', 'd3', 'settings', out=(80, 405), into=(80, 490), at=(PI2, 32)); b.flow('d3', 'p3', 'tariff, kW')
+    b.flow('p4', 'u2', 'pages, files', at=(-PI2, 10)); b.flow('u2', 'd3', 'settings', out=(80, 405), into=(80, 490), at=(PI2, 32)); b.flow('d3', 'p3', 'tariff, kW'); b.flow('p4', 'd4', 'saved plan', via=[(480, 400)], out=(385, 400), at=(-.29, 50), pos=2)
 
 
 # ================================================================ flowcharts (ISO 5807)
@@ -512,27 +527,31 @@ def overview():
         v['descriptionLabel'] = ref(m.edge_label(v, o, text, alpha, dist, visible=bool(text))); v['technologyLabel'] = ref(m.edge_label(v, o, '', visible=False))
         d['ownedViews'].append(v)
 
-    boundary("Web browser on the user's computer", 8, 140, 816, 486); boundary('Forecasting pipeline', 20, 466, 792, 148)
-    box('repo', 'C4SoftwareSystem', 'Source Repository', 'GitHub', 'Code, tests and sample data', 30, 6, 170)
-    box('host', 'C4SoftwareSystem', 'Static Web Host', 'Vercel or similar', 'Serves files only; runs no code', 315, 6, 200)
-    box('user', 'C4Person', 'Household User', '', 'Plans the next 24 hours', 620, 6, 180)
-    box('ui', 'C4Container', 'User Interface', 'React and TypeScript', 'Next 24 hours, How accurate?, Usage patterns, Your data, How it works', 30, 186, 770, 68, role='client-webapp')
-    box('data', 'C4Container', 'Data Processing', 'JavaScript', 'Checks the CSV, builds hourly rows and patterns', 30, 320, 175, role='client-webapp')
-    box('plan', 'C4Container', 'Energy Planner', 'JavaScript', 'Solar, grid cost and appliance timing', 225, 320, 175, role='client-webapp')
-    box('work', 'C4Container', 'Forecast Worker', 'Web Worker', 'Trains and tests models in the background', 420, 320, 175, role='client-webapp')
-    box('store', 'C4Container', 'Browser Storage', '', 'Settings (localStorage), forecasts (IndexedDB)', 660, 316, 140, 88, role='database')
-    for k, name, text, x in (('p1', 'Day-Ahead Features', 'Past use, calendar, weather and activity', 34), ('p2', 'Three Learners', 'Linear regression, forest, boosted trees', 234),
-                             ('p3', 'Time-of-Day Blend', 'Own weights for each four-hour block', 434), ('p4', 'Ranges and Scores', '90% likely range, test on unseen data', 630)):
-        box(k, 'C4Component', name, '', text, x, 520, 170, 70)
-    rel('repo', 'host', [(200, 46), (315, 46)], 'Vite build', (257, 36)); rel('host', 'ui', [(415, 86), (415, 186)], 'page, scripts, sample CSV', (500, 113))
-    rel('user', 'ui', [(690, 86), (690, 186)], 'CSV, settings', (644, 113)); rel('ui', 'user', [(740, 186), (740, 86)], 'plan, files', (777, 113))
-    rel('ui', 'data', [(55, 254), (55, 320)], 'CSV text', (89, 287)); rel('data', 'ui', [(130, 320), (130, 254)], 'hourly rows', (171, 287))
-    rel('ui', 'plan', [(240, 254), (240, 320)], 'forecast, tariff', (290, 287)); rel('plan', 'ui', [(350, 320), (350, 254)], 'cost plan', (386, 287))
-    rel('ui', 'work', [(440, 254), (440, 320)], 'hourly rows', (481, 287)); rel('work', 'ui', [(535, 320), (535, 254)], 'progress, result', (589, 287))
-    rel('ui', 'store', [(697, 254), (697, 316)]); rel('store', 'ui', [(765, 316), (765, 254)], 'settings', (731, 285))
-    rel('work', 'store', [(595, 350), (660, 350)], 'forecasts', (625, 337)); rel('store', 'work', [(660, 375), (595, 375)])
-    rel('work', 'p1', [(445, 400), (445, 436), (198, 436), (198, 520)], 'hourly rows', (320, 425)); rel('p4', 'work', [(715, 520), (715, 436), (565, 436), (565, 400)], 'forecast, scores', (642, 425))
-    rel('p1', 'p2', [(204, 555), (234, 555)]); rel('p2', 'p3', [(404, 555), (434, 555)]); rel('p3', 'p4', [(604, 555), (630, 555)])
+    boundary('Web host (Vercel)', 212, 0, 310, 122); boundary("Web browser on the user's computer", 8, 176, 842, 486); boundary('Forecasting pipeline', 20, 502, 818, 148)
+    box('repo', 'C4SoftwareSystem', 'Source Repository', 'GitHub', 'Code and tests', 4, 34, 138, 74)
+    box('site', 'C4Container', 'Static Site', 'Built files', 'Page and sample data', 226, 34, 130, 74)
+    box('api', 'C4Container', 'Forecast API', 'Node.js', 'Saves and lists forecasts', 378, 34, 130, 74, role='serverless-function')
+    box('mongo', 'C4Container', 'MongoDB', 'Atlas database', 'Saved forecasts', 596, 28, 120, 84, role='database')
+    box('user', 'C4Person', 'Household User', '', 'Plans the next 24 hours', 732, 20, 120, 90)
+    box('ui', 'C4Container', 'User Interface', 'React and TypeScript', 'Next 24 hours, How accurate?, Usage patterns, Your data, How it works', 30, 222, 798, 68, role='client-webapp')
+    box('data', 'C4Container', 'Data Processing', 'JavaScript', 'Checks the CSV, builds hourly rows and patterns', 30, 356, 180, role='client-webapp')
+    box('plan', 'C4Container', 'Energy Planner', 'JavaScript', 'Solar, grid cost and appliance timing', 232, 356, 180, role='client-webapp')
+    box('work', 'C4Container', 'Forecast Worker', 'Web Worker', 'Trains and tests models in the background', 434, 356, 180, role='client-webapp')
+    box('store', 'C4Container', 'Browser Storage', '', 'Settings (localStorage), results (IndexedDB)', 688, 352, 140, 88, role='database')
+    for k, name, text, x in (('p1', 'Day-Ahead Features', 'Past use, calendar, weather and activity', 34), ('p2', 'Three Learners', 'Linear regression, forest, boosted trees', 241),
+                             ('p3', 'Time-of-Day Blend', 'Own weights for each four-hour block', 448), ('p4', 'Ranges and Scores', '90% likely range, test on unseen data', 653)):
+        box(k, 'C4Component', name, '', text, x, 556, 175, 70)
+    rel('repo', 'site', [(142, 71), (226, 71)], 'Vite build', (176, 60)); rel('site', 'ui', [(291, 108), (291, 222)], 'page, scripts, sample CSV', (206, 148))
+    rel('ui', 'api', [(415, 222), (415, 108)], 'forecast to save', (358, 148)); rel('api', 'ui', [(475, 108), (475, 222)], 'saved forecasts', (530, 148))
+    rel('api', 'mongo', [(508, 58), (596, 58)], 'save', (558, 47)); rel('mongo', 'api', [(596, 86), (508, 86)], 'load', (558, 98))
+    rel('user', 'ui', [(757, 110), (757, 222)], 'CSV, settings', (708, 148)); rel('ui', 'user', [(787, 222), (787, 110)], 'plan, files', (824, 148))
+    rel('ui', 'data', [(55, 290), (55, 356)], 'CSV text', (89, 323)); rel('data', 'ui', [(135, 356), (135, 290)], 'hourly rows', (176, 323))
+    rel('ui', 'plan', [(247, 290), (247, 356)], 'forecast, tariff', (297, 323)); rel('plan', 'ui', [(358, 356), (358, 290)], 'cost plan', (394, 323))
+    rel('ui', 'work', [(452, 290), (452, 356)], 'hourly rows', (493, 323)); rel('work', 'ui', [(548, 356), (548, 290)], 'progress, result', (602, 323))
+    rel('ui', 'store', [(722, 290), (722, 352)]); rel('store', 'ui', [(795, 352), (795, 290)], 'settings', (758, 321))
+    rel('work', 'store', [(614, 386), (688, 386)], 'results', (647, 374)); rel('store', 'work', [(688, 411), (614, 411)])
+    rel('work', 'p1', [(460, 436), (460, 472), (203, 472), (203, 556)], 'hourly rows', (330, 461)); rel('p4', 'work', [(740, 556), (740, 472), (585, 472), (585, 436)], 'forecast, scores', (663, 461))
+    rel('p1', 'p2', [(209, 591), (241, 591)]); rel('p2', 'p3', [(416, 591), (448, 591)]); rel('p3', 'p4', [(623, 591), (653, 591)])
 
 
 use_cases(); classes(); sequences(); activities(); components(); deployment(); architecture(); dfds(); flowcharts(); overview()

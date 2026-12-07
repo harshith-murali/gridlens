@@ -234,7 +234,7 @@ class Renderer:
         if h >= 50:
             svg.lines(x + w / 2 - 6, y + h / 2, [('«component»', False, 11.5), (name, True, FONT)])
         else:
-            svg.text(x + w / 2 - 6, y + h / 2 + 4.5, name, bold=True, size=12.5)
+            svg.text(x + (w - 24) / 2, y + h / 2 + 4.5, name, bold=True, size=12.5)   # clear of the icon
 
     def artifact(self, svg, v):
         x, y, w, h = v['left'], v['top'], v['width'], v['height']

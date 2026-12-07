@@ -1,0 +1,17 @@
+{
+ "log": [
+  "PASS the API is connected to MongoDB",
+  "PASS opening the app and forecasting sends nothing to the database",
+  "PASS saving sends one small request without meter readings (5588 bytes)",
+  "PASS MongoDB holds one more forecast",
+  "PASS the saved forecast is listed with the same cost (\u20b941.85)",
+  "PASS it is still listed after a reload",
+  "PASS the database page lists the forecast saved in this browser",
+  "PASS another browser cannot see it",
+  "PASS a request without a key is refused",
+  "PASS deleting it removes it from MongoDB",
+  "PASS no horizontal page overflow on a phone with a saved forecast",
+  "PASS no console or page errors ([])"
+ ],
+ "problems": []
+}

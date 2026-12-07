@@ -11,6 +11,7 @@
 <polyline points="75.0,397.0 179.0,680.0 197.0,680.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
 <polyline points="75.0,397.0 179.0,755.0 197.0,755.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
 <polyline points="730.0,64.0 648.0,80.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="730.0,485.0 643.0,492.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
 <polyline points="383.0,80.0 461.0,80.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
 <polyline points="451.0,74.5 462.0,80.0 451.0,85.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
 <polyline points="383.0,160.0 461.0,160.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
@@ -19,6 +20,8 @@
 <polyline points="549.5,191.0 555.0,180.0 560.5,191.0" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
 <polyline points="450.0,320.0 384.0,320.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
 <polyline points="394.0,325.5 383.0,320.0 394.0,314.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="462.0,485.0 384.0,485.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polyline points="394.0,490.5 383.0,485.0 394.0,479.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
 <polyline points="462.0,430.0 448.0,430.0 419.0,485.0 384.0,485.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
 <polyline points="394.0,490.5 383.0,485.0 394.0,479.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
 <polyline points="462.0,540.0 448.0,540.0 419.0,485.0 384.0,485.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
@@ -35,6 +38,10 @@
 <polyline points="750.0,56.6 750.0,80.2" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
 <polyline points="733.3,64.5 766.7,64.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
 <polyline points="735.3,101.7 750.0,80.2 764.7,101.7" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="750.0" cy="468.8" r="8.8" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="750.0,477.6 750.0,501.2" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="733.3,485.5 766.7,485.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="735.3,522.7 750.0,501.2 764.7,522.7" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
 <ellipse cx="290.0" cy="80.0" rx="93.0" ry="20.0" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="290.0" y="84.5" text-anchor="middle" font-size="13">Open GridLens</text>
 <ellipse cx="290.0" cy="160.0" rx="93.0" ry="20.0" fill="#fff" stroke="#000" stroke-width="1.2"/>
@@ -63,6 +70,8 @@
 <text x="555.0" y="324.5" text-anchor="middle" font-size="13">Set tariff and panel size</text>
 <ellipse cx="555.0" cy="430.0" rx="93.0" ry="20.0" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="555.0" y="434.5" text-anchor="middle" font-size="13">View solar estimate</text>
+<ellipse cx="555.0" cy="485.0" rx="93.0" ry="20.0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="555.0" y="489.5" text-anchor="middle" font-size="13">Save forecast</text>
 <ellipse cx="555.0" cy="540.0" rx="93.0" ry="20.0" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="555.0" y="544.5" text-anchor="middle" font-size="13">Export results</text>
 <ellipse cx="555.0" cy="650.0" rx="93.0" ry="20.0" fill="#fff" stroke="#000" stroke-width="1.2"/>
@@ -71,10 +80,12 @@
 <text x="422.5" y="154.7" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">«include»</text>
 <text x="545.0" y="204.7" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">«extend»</text>
 <text x="416.5" y="334.7" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">«extend»</text>
+<text x="422.5" y="499.7" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">«extend»</text>
 <text x="442.3" y="466.8" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">«extend»</text>
 <text x="424.7" y="521.8" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">«extend»</text>
 <text x="442.3" y="576.8" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">«extend»</text>
 <text x="424.7" y="631.8" text-anchor="middle" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">«extend»</text>
 <text x="55.0" y="456.0" text-anchor="middle" font-size="13" font-weight="bold" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Household User</text>
 <text x="750.0" y="123.0" text-anchor="middle" font-size="13" font-weight="bold" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Static Web Host</text>
+<text x="750.0" y="544.0" text-anchor="middle" font-size="13" font-weight="bold" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">MongoDB</text>
 </svg>

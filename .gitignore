@@ -18,3 +18,10 @@ report/*.blg
 report/*.aux
 __pycache__/
 *.pyc
+
+# Backup of the long report (contains names and USNs)
+report/full_version/
+GridLens_Presentation.pptx
+
+# but keep the template that shows which variables are needed
+!.env.example
